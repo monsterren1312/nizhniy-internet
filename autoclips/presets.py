@@ -37,6 +37,14 @@ DEFAULT = {
          "bg": "#000000", "margin": 3, "start": 0, "end": 0},
     ],
     "progress": {"enabled": False, "color": "#FFE500", "height": 10},
+    "effects": {
+        "cut_pauses": True,       # вырезать паузы внутри клипа
+        "min_pause": 0.6,         # паузы длиннее N сек
+        "fillers": True,          # вырезать «эээ», «ммм», «uh»
+        "punch_zoom": True,       # наезд камеры на эмоциях
+        "zoom_strength": 12,      # сила наезда, %
+        "emoji": True,            # цветные эмодзи над субтитрами по ключевым словам
+    },
     "music": {"file": "", "volume": 12, "duck": True},
     "voice": {
         "enabled": False, "provider": "edge", "voice": "ru-RU-DmitryNeural",
@@ -116,3 +124,82 @@ def from_form(form) -> dict:
 
 def dumps(p: dict) -> str:
     return json.dumps(p, ensure_ascii=False)
+
+
+# ---------- Готовые стили (галерея «одним кликом») ----------
+# fonts: ключ → (семейство Google Fonts, насыщенность); в overrides на место "{ключ}" подставится имя шрифта.
+STYLES = {
+    "gaming": {
+        "title": "🎮 Игровой", "desc": "Слова выпрыгивают, камера следит за лицом, сильный наезд на эмоциях",
+        "fonts": {"main": ("Russo One", 400)},
+        "css": {"font": "'Russo One'", "color": "#FFFFFF", "hl": "#39FF14", "outline": "#000000"},
+        "overrides": {
+            "layout": {"mode": "crop", "track": True},
+            "subs": {"style": "pop", "font": "{main}", "size": 92, "color": "#FFFFFF", "highlight": "#39FF14",
+                     "outline": "#000000", "outline_width": 7, "uppercase": True, "position": 24},
+            "hook": {"font": "{main}", "color": "#000000", "bg": "#39FF14"},
+            "effects": {"cut_pauses": True, "punch_zoom": True, "zoom_strength": 15, "emoji": True},
+            "progress": {"enabled": True, "color": "#39FF14", "height": 10},
+        }},
+    "mrbeast": {
+        "title": "💥 Как у MrBeast", "desc": "Крупные жёлтые слова по 2, толстая обводка, максимум динамики",
+        "fonts": {"main": ("Montserrat", 900)},
+        "css": {"font": "'Montserrat'", "color": "#FFFFFF", "hl": "#FFE500", "outline": "#000000"},
+        "overrides": {
+            "layout": {"mode": "crop", "track": True},
+            "subs": {"style": "karaoke", "font": "{main}", "size": 104, "words": 2, "color": "#FFFFFF",
+                     "highlight": "#FFE500", "outline": "#000000", "outline_width": 9, "shadow": 4,
+                     "uppercase": True, "position": 30},
+            "hook": {"font": "{main}", "size": 70, "color": "#FFFFFF", "bg": "#E50914"},
+            "effects": {"cut_pauses": True, "min_pause": 0.4, "punch_zoom": True, "zoom_strength": 18, "emoji": True},
+        }},
+    "podcast": {
+        "title": "🎙 Подкаст", "desc": "Спокойные фразы на плашке, видео целиком, без лишних эффектов",
+        "fonts": {"main": ("Manrope", 800)},
+        "css": {"font": "'Manrope'", "color": "#FFFFFF", "hl": "#FFFFFF", "outline": "#111111", "box": True},
+        "overrides": {
+            "layout": {"mode": "blur"},
+            "subs": {"style": "box", "font": "{main}", "size": 70, "color": "#FFFFFF", "outline": "#111111",
+                     "uppercase": False, "position": 18},
+            "hook": {"font": "{main}", "color": "#111111", "bg": "#FFFFFF"},
+            "effects": {"cut_pauses": True, "min_pause": 0.8, "punch_zoom": False, "emoji": False},
+        }},
+    "minimal": {
+        "title": "🤍 Минимализм", "desc": "Тонкий аккуратный текст, без заголовка и эмодзи",
+        "fonts": {"main": ("Montserrat", 600)},
+        "css": {"font": "'Montserrat'", "color": "#FFFFFF", "hl": "#FFFFFF", "outline": "#000000", "thin": True},
+        "overrides": {
+            "layout": {"mode": "blur"},
+            "subs": {"style": "phrase", "font": "{main}", "size": 76, "color": "#FFFFFF", "outline": "#000000",
+                     "outline_width": 2, "shadow": 1, "uppercase": False, "position": 15},
+            "hook": {"enabled": False},
+            "effects": {"cut_pauses": True, "punch_zoom": False, "emoji": False},
+        }},
+    "neon": {
+        "title": "💜 Неон", "desc": "Розово-фиолетовая подсветка, выпрыгивающие слова, прогресс-бар",
+        "fonts": {"main": ("Unbounded", 800)},
+        "css": {"font": "'Unbounded'", "color": "#FFFFFF", "hl": "#FF3CAC", "outline": "#2B00FF"},
+        "overrides": {
+            "layout": {"mode": "blur"},
+            "subs": {"style": "karaoke", "font": "{main}", "size": 78, "words": 3, "color": "#FFFFFF",
+                     "highlight": "#FF3CAC", "outline": "#2B00FF", "outline_width": 6, "uppercase": True},
+            "hook": {"font": "{main}", "color": "#FFFFFF", "bg": "#7B2FF7"},
+            "effects": {"cut_pauses": True, "punch_zoom": True, "zoom_strength": 10, "emoji": True},
+            "progress": {"enabled": True, "color": "#FF3CAC", "height": 8},
+        }},
+}
+
+
+def from_style(key: str, font_names: dict[str, str]) -> dict:
+    """Шаблон из готового стиля. font_names: ключ шрифта → установленное имя."""
+    st = STYLES[key]
+
+    def sub(v):
+        if isinstance(v, dict):
+            return {k: sub(x) for k, x in v.items()}
+        if isinstance(v, str) and v.startswith("{") and v.endswith("}"):
+            return font_names.get(v[1:-1], DEFAULT["subs"]["font"])
+        return v
+    p = full(sub(st["overrides"]))
+    p["name"] = st["title"].split(" ", 1)[1]
+    return p

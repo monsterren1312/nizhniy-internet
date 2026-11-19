@@ -13,7 +13,7 @@ from pathlib import Path
 import config
 import db
 import presets
-from pipeline import ai, download, media, reframe, render, subtitles, transcribe, tts
+from pipeline import ai, download, effects, media, reframe, render, subtitles, transcribe, tts
 from publishers import PLATFORMS
 
 log = logging.getLogger("jobs")
@@ -265,10 +265,11 @@ def clip_segments(tr: dict, start: float, end: float, texts: dict | None = None,
 
 def render_clip(video: Path, info: dict, work: Path, name: str, preset: dict, tr: dict, start: float,
                 end: float, hook: str, uid: int, texts: dict | None = None, overrides: dict | None = None,
-                need_translate: bool = False) -> tuple[Path, Path, dict]:
+                need_translate: bool = False, allow_cuts: bool = True) -> tuple[Path, Path, dict]:
     """Рендерит клип. Возвращает (видео, обложка, тексты перевода {idx: текст})."""
     dur = end - start
     S, V, T = preset["subs"], preset["voice"], preset["translate"]
+    E = preset.get("effects") or {}
     texts = dict(texts or {})
     if need_translate and not texts:
         raw, _ = clip_segments(tr, start, end)
@@ -276,19 +277,40 @@ def render_clip(video: Path, info: dict, work: Path, name: str, preset: dict, tr
             res = ai.translate({"segments": raw}, T["target"]).segments
             texts = {str(s["idx"]): r.ru for s, r in zip(raw, res)}
     segs, word_timing = clip_segments(tr, start, end, texts, overrides)
+
+    # 1. вырезаем паузы и «эээ» (не для озвучки: голос привязан к исходному таймингу)
+    src, s0, d0 = video, start, dur
+    if allow_cuts and E.get("cut_pauses") and not (V["enabled"] and texts):
+        raw, _ = clip_segments(tr, start, end)
+        keep = effects.plan_cuts(raw, dur, float(E.get("min_pause", 0.6)), bool(E.get("fillers", True)))
+        if keep:
+            src = effects.cut_video(video, start, dur, keep, work / f"{name}_cut.mp4", info["has_audio"])
+            s0, d0 = 0.0, sum(b - a for a, b in keep)
+            segs = effects.remap_segments(segs, keep, drop_fillers=bool(E.get("fillers", True)) and word_timing)
+            log.info("Паузы: %.1f → %.1f с", dur, d0)
+
     vertical = preset["layout"]["mode"] != "original"
     w, h = (1080, 1920) if vertical else (info["width"] // 2 * 2, info["height"] // 2 * 2)
     ass = work / f"{name}.ass"
-    subtitles.build_ass(ass, segs, dur, preset, hook=hook, w=w, h=h, has_word_timing=word_timing)
+    subtitles.build_ass(ass, segs, d0, preset, hook=hook, w=w, h=h, has_word_timing=word_timing)
+    # 2. цветные эмодзи (из заголовка и по ключевым словам фраз)
+    overlays = effects.emoji_overlays(segs, hook, preset, w, h, d0, auto=bool(E.get("emoji", True)))
     dub = None
     if V["enabled"] and texts:
-        dub = tts.dub_track(segs, [s["text"] for s in segs], dur, work / f"{name}_tts", V)
+        dub = tts.dub_track(segs, [s["text"] for s in segs], d0, work / f"{name}_tts", V)
     track = None
     if preset["layout"]["mode"] == "crop" and preset["layout"].get("track"):
-        track = reframe.track(video, start, dur, info["width"], info["height"])
+        track = reframe.track(src, s0, d0, info["width"], info["height"])
+    # 5. наезд камеры на эмоциях
+    zoom = None
+    if E.get("punch_zoom") and d0 < 300:
+        zoom = effects.emphasis_moments(segs, media.loudness_window(src, s0, d0), d0)
     out = work / f"{name}.mp4"
-    render.compose(video, out, preset, start, dur, ass, info["has_audio"], dub=dub,
-                   src_size=(info["width"], info["height"]), user_id=uid, track=track)
+    render.compose(src, out, preset, s0, d0, ass, info["has_audio"], dub=dub,
+                   src_size=(info["width"], info["height"]), user_id=uid, track=track,
+                   zoom=zoom, zoom_strength=float(E.get("zoom_strength", 12)) / 100, overlays=overlays)
+    if src != video:
+        Path(src).unlink(missing_ok=True)
     t_cover = min(dur / 3, 4)
     cx = min(track, key=lambda p: abs(p[0] - t_cover))[1] if track else None
     cover = render.cover(video, work / f"{name}_cover.jpg", preset, start + t_cover, hook,
@@ -396,7 +418,7 @@ def run_translate(job: dict):
     texts = {str(i): s.ru for i, s in enumerate(t.segments)}
     prog(55, "Озвучиваю и свожу видео…" if preset["voice"]["enabled"] else "Свожу видео…")
     out, cover, texts = render_clip(video, info, work, "translated", preset, tr, 0, info["duration"], "",
-                                    job["user_id"], texts=texts)
+                                    job["user_id"], texts=texts, allow_cuts=False)
     segs, _ = clip_segments(tr, 0, info["duration"], texts)
     (work / "subtitles.srt").write_text(_srt(segs), encoding="utf-8")
     thumb = render.thumbnail(out, work / "translated.jpg", at=min(2.0, info["duration"] / 2))
@@ -432,7 +454,7 @@ def run_rerender(job: dict):
     need_tr = bool(texts) or ((V["enabled"] or S["lang"] == "translate") and tr.get("language") != T["target"])
     out, cover, texts = render_clip(src, info, work, name, preset, tr, clip["start"], clip["end_"], clip["hook"],
                                     job["user_id"], texts=texts, overrides=meta.get("overrides"),
-                                    need_translate=need_tr)
+                                    need_translate=need_tr, allow_cuts=meta.get("kind") != "translate")
     thumb = render.thumbnail(out, work / f"{name}.jpg")
     old = [clip["path"], clip["thumb"], clip.get("cover")]
     meta.update(texts=texts, version=ver)

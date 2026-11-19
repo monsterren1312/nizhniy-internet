@@ -69,7 +69,10 @@ def save_upload(filename: str, data: bytes) -> str:
 
 
 def install_google(family: str, weight: int = 400) -> str:
-    """Скачивает шрифт из Google Fonts (ttf), возвращает имя для субтитров."""
+    """Скачивает шрифт из Google Fonts (ttf), возвращает имя для субтитров. Уже установленный не качает."""
+    existing = FONTS_DIR / f"{family.replace(' ', '')}-{weight}.ttf"
+    if existing.exists() and existing.stat().st_size > 10000:
+        return _family_of(existing)
     url = f"https://fonts.googleapis.com/css2?family={family.replace(' ', '+')}:wght@{weight}"
     # Без браузерного User-Agent Google отдаёт ссылки на .ttf
     css = requests.get(url, headers={"User-Agent": "Wget/1.21"}, timeout=30)

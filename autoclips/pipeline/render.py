@@ -66,7 +66,8 @@ def _window(start: float, end: float, dur: float) -> tuple[float, float]:
 
 def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: Path | None,
             has_audio: bool, dub: Path | None = None, src_size: tuple[int, int] = (1920, 1080),
-            user_id=None, track=None) -> Path:
+            user_id=None, track=None, zoom: list[float] | None = None, zoom_strength: float = 0.12,
+            overlays: list[dict] | None = None) -> Path:
     MEDIA_DIR = media_dir(user_id)
     L = preset["layout"]
     mode = L["mode"]
@@ -92,6 +93,11 @@ def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: P
             inputs += ["-loop", "1", "-i", f]
         banner_inputs.append((idx, b))
         idx += 1
+    ov_inputs = []
+    for o in overlays or []:
+        inputs += ["-loop", "1", "-i", o["file"]]
+        ov_inputs.append((idx, o))
+        idx += 1
     M = preset.get("music", {})
     mf = MEDIA_DIR / Path(M.get("file") or "").name
     if M.get("file") and mf.exists():
@@ -101,6 +107,11 @@ def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: P
     # ---- видео ----
     vf = [_layout(mode, L, w, h, track)]
     cur = "base"
+    if zoom:  # «наезд» камеры на эмоциональных моментах
+        from .effects import zoom_expr
+        z = zoom_expr(zoom, zoom_strength)
+        vf.append(f"[base]scale=w='trunc(iw*{z}/2)*2':h='trunc(ih*{z}/2)*2':eval=frame,crop={w}:{h}[bz]")
+        cur = "bz"
     for n, (i, b) in enumerate(banner_inputs):
         bw = int(w * b["size"] / 100) // 2 * 2
         op = max(0, min(100, b["opacity"])) / 100
@@ -110,6 +121,10 @@ def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: P
         vf.append(f"[{cur}][bn{n}]overlay={x}:{y}:eof_action=pass:shortest=0:"
                   f"enable='between(t,{s:.2f},{e:.2f})'[v{n}]")
         cur = f"v{n}"
+    for n, (i, o) in enumerate(ov_inputs):
+        vf.append(f"[{cur}][{i}:v]overlay={o['x']}:{o['y']}:shortest=0:eof_action=pass:"
+                  f"enable='between(t,{o['start']:.2f},{o['end']:.2f})'[e{n}]")
+        cur = f"e{n}"
     P = preset.get("progress", {})
     if P.get("enabled"):
         ph = max(2, int(P["height"]))

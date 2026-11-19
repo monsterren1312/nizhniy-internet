@@ -4,6 +4,7 @@ import smtplib
 import ssl
 import threading
 from email.message import EmailMessage
+from pathlib import Path
 from email.utils import formataddr
 
 import config
@@ -20,7 +21,7 @@ def _base() -> str:
     return config.PUBLIC_BASE_URL or "http://localhost:8000"
 
 
-def send(to: str, subject: str, text: str, html: str | None = None, sync: bool = False):
+def send(to: str, subject: str, text: str, html: str | None = None, sync: bool = False, attachments=None):
     if not enabled():
         log.info("SMTP не настроен — письмо «%s» для %s не отправлено", subject, to)
         return False
@@ -33,6 +34,8 @@ def send(to: str, subject: str, text: str, html: str | None = None, sync: bool =
         msg.set_content(text)
         if html:
             msg.add_alternative(html, subtype="html")
+        for f in attachments or []:
+            msg.add_attachment(Path(f).read_bytes(), maintype="application", subtype="zip", filename=Path(f).name)
         ctx = ssl.create_default_context()
         if config.SMTP_PORT == 465:
             with smtplib.SMTP_SSL(config.SMTP_HOST, 465, context=ctx, timeout=30) as s:

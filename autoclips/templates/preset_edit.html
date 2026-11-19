@@ -130,6 +130,20 @@ legend{padding:0 8px;font-weight:600}
     {% endfor %}
   </fieldset>
 
+  <fieldset><legend>⚡ Динамика монтажа</legend>
+    <div class="row">
+      {{ chk("effects.cut_pauses", p.effects.cut_pauses, "✂️ Вырезать паузы") }}
+      {{ chk("effects.fillers", p.effects.fillers, "Вырезать «эээ», «ммм»") }}
+      {{ num("effects.min_pause", p.effects.min_pause, "Паузы длиннее, сек", 0.3, 3, 0.1) }}
+    </div>
+    <div class="row">
+      {{ chk("effects.punch_zoom", p.effects.punch_zoom, "🎥 Наезд камеры на эмоциях") }}
+      {{ num("effects.zoom_strength", p.effects.zoom_strength, "Сила наезда, %", 3, 30) }}
+    </div>
+    <div class="row">{{ chk("effects.emoji", p.effects.emoji, "😂 Цветные эмодзи над субтитрами (по смыслу фразы)") }}</div>
+    <div class="hint">Паузы не вырезаются, если включена озвучка переводом (голос привязан к исходному таймингу). Эмодзи из заголовка ИИ показываются всегда.</div>
+  </fieldset>
+
   <fieldset><legend>🎵 Музыка и прогресс-бар</legend>
     <div class="row">
       <div style="flex:2"><label>Фоновая музыка</label><select name="music.file">

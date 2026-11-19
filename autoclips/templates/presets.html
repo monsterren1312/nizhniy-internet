@@ -4,6 +4,32 @@
   <div><h1>Шаблоны</h1><div class="muted">Стиль канала: шрифты, субтитры, баннеры, музыка, голос и правила публикации.</div></div>
   <div style="flex:0"><a class="btn" href="/presets/0">+ Новый шаблон</a></div>
 </div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@600;900&family=Manrope:wght@800&family=Unbounded:wght@800&display=swap">
+<style>
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 26px}
+.style-card{background:#111118;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.style-card .mock{height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+  background:linear-gradient(160deg,#2a2a3a,#0d0d14);padding:10px;text-align:center}
+.style-card .b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.style-card .b form{margin-top:auto}
+</style>
+<h2 style="margin-top:20px">✨ Готовые стили — в один клик</h2>
+<div class="styles">
+  {% for key, st in styles.items() %}{% set c = st.css %}
+  <div class="style-card">
+    <div class="mock">
+      {% if st.overrides.hook.enabled is not defined or st.overrides.hook.enabled %}
+      <span style="background:{{st.overrides.hook.bg}};color:{{st.overrides.hook.color}};font:700 11px {{c.font}},sans-serif;padding:3px 8px;border-radius:3px">ЗАГОЛОВОК</span>{% endif %}
+      <span style="font:{{ '600' if c.thin else '900' }} 20px {{c.font}},sans-serif;color:{{c.color}};
+        {% if c.box %}background:{{c.outline}};padding:4px 10px;border-radius:6px;{% else %}text-shadow:-2px -2px 0 {{c.outline}},2px -2px 0 {{c.outline}},-2px 2px 0 {{c.outline}},2px 2px 0 {{c.outline}};{% endif %}">
+        {% if st.overrides.subs.uppercase %}ЭТО <span style="color:{{c.hl}}">ЖЕСТЬ</span>{% else %}это просто жесть{% endif %}</span>
+    </div>
+    <div class="b"><b>{{st.title}}</b><span class="muted" style="font-size:13px">{{st.desc}}</span>
+      <form method="post" action="/presets/style/{{key}}"><button class="small" style="width:100%">+ Добавить</button></form></div>
+  </div>
+  {% endfor %}
+</div>
+<h2>Мои шаблоны</h2>
 <div class="grid">
   {% for p in presets %}
   <div class="card">

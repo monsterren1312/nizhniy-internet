@@ -10,6 +10,8 @@ def _ts(t: float) -> str:
 
 
 def _esc(s: str) -> str:
+    from .effects import strip_emoji
+    s = strip_emoji(s)
     return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 

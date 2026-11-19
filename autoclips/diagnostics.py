@@ -204,7 +204,20 @@ def _check_fonts():
                "" if ok else "Открой «Шрифты · Медиа · Голоса» и нажми «+ Montserrat ExtraBold»")]
 
 
-CHECKS = [_check_server, _check_tools, _check_fonts, _check_ai, _check_tts, _check_whisper,
+def _check_backup():
+    import backup
+    items = backup.listing()
+    if not items:
+        return [_r("Сервер", "Резервные копии", "warn", "копий ещё нет",
+                   "Первая копия создаётся через пару минут после запуска; можно сделать вручную в Админке → Копии")]
+    age_h = (time.time() - items[0]["time"]) / 3600
+    off = "" if config.BACKUP_EMAIL else " · копии только на сервере"
+    return [_r("Сервер", "Резервные копии", "ok" if age_h < config.BACKUP_EVERY_HOURS * 2 else "warn",
+               f"последняя {age_h:.0f} ч назад, всего {len(items)}{off}",
+               "" if config.BACKUP_EMAIL else "Впиши BACKUP_EMAIL, чтобы копии уходили тебе на почту")]
+
+
+CHECKS = [_check_server, _check_backup, _check_tools, _check_fonts, _check_ai, _check_tts, _check_whisper,
           _check_payments, _check_email, _check_socials]
 
 

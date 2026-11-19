@@ -63,3 +63,27 @@ def loudness_peaks(video: Path, window: float = 5.0) -> list[tuple[float, float]
             if db > -200:
                 res.append((t, db))
     return res
+
+
+def loudness_window(video: Path, start: float, dur: float, window: float = 0.5) -> list[tuple[float, float]]:
+    """Громкость по окнам внутри куска [start, start+dur): время от начала куска."""
+    p = subprocess.run(
+        ["ffmpeg", "-v", "info", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(video), "-vn", "-af",
+         f"aresample=16000,asetnsamples=n={int(16000 * window)},astats=metadata=1:reset=1,"
+         "ametadata=print:key=lavfi.astats.Overall.RMS_level", "-ac", "1", "-f", "null", "-"],
+        capture_output=True, text=True)
+    res, t = [], None
+    for line in p.stderr.splitlines():
+        if "pts_time:" in line:
+            try:
+                t = float(line.split("pts_time:")[1].split()[0])
+            except ValueError:
+                t = None
+        elif "RMS_level=" in line and t is not None:
+            try:
+                db = float(line.split("RMS_level=")[1])
+            except ValueError:
+                continue
+            if db > -200:
+                res.append((t, db))
+    return res

@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
 import auth
+import backup
 import billing
 import config
 import db
@@ -54,6 +55,7 @@ def _startup():
     scheduler.start()
     billing.start()
     stats.start()
+    backup.start()
     threading.Thread(target=fonts.ensure_defaults, daemon=True).start()
 
 
@@ -505,7 +507,7 @@ def reject(clip_id: int, user=U):
 @app.get("/presets", response_class=HTMLResponse)
 def presets_list(request: Request, user=U):
     _ensure_preset(user["id"])
-    return page(request, "presets.html", user, presets=db.list_presets(user["id"]))
+    return page(request, "presets.html", user, presets=db.list_presets(user["id"]), styles=presets.STYLES)
 
 
 @app.get("/presets/{pid}", response_class=HTMLResponse)
@@ -526,6 +528,21 @@ async def preset_save(request: Request, pid: int, user=U):
     data["clips"]["count"] = max(1, min(30, data["clips"]["count"]))
     pid = db.save_preset(user["id"], pid, data)
     return back(f"/presets/{pid}#preview")
+
+
+@app.post("/presets/style/{key}")
+def preset_from_style(key: str, user=U):
+    """Создать шаблон из готового стиля (нужные шрифты ставятся автоматически)."""
+    if key not in presets.STYLES:
+        raise HTTPException(404)
+    names = {}
+    for k, (family, weight) in presets.STYLES[key]["fonts"].items():
+        try:
+            names[k] = fonts.install_google(family, weight)
+        except Exception as e:
+            log.warning("Шрифт %s не установлен: %s", family, e)
+    pid = db.save_preset(user["id"], 0, presets.from_style(key, names))
+    return back(f"/presets/{pid}", "Стиль добавлен — можно сразу выбрать его при нарезке или подправить здесь")
 
 
 @app.post("/presets/{pid}/duplicate")
@@ -573,6 +590,14 @@ def preset_preview(pid: int, user=U):
         raise HTTPException(404)
     p = presets.full(row["data"])
     src, info = _preview_source(user["id"])
+    # кэш: пересчитываем только после изменения шаблона или смены исходника
+    cache = config.DATA_DIR / "cache" / "previews"
+    cache.mkdir(parents=True, exist_ok=True)
+    cached = cache / f"{user['id']}_{pid}_{int(row['updated'] or 0)}_{abs(hash(str(src))) % 10**8}.jpg"
+    if cached.exists():
+        return FileResponse(cached, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+    for old in cache.glob(f"{user['id']}_{pid}_*.jpg"):
+        old.unlink(missing_ok=True)
     at = min(info["duration"] / 2, 30)
     vertical = p["layout"]["mode"] != "original"
     w, h = (1080, 1920) if vertical else (info["width"] // 2 * 2, info["height"] // 2 * 2)
@@ -585,10 +610,9 @@ def preset_preview(pid: int, user=U):
     ass = subtitles.build_ass(out / f"preview_{tag}.ass", segs, 3.0, p, hook="ПРИМЕР ЗАГОЛОВКА", w=w, h=h)
     img = render.preview_frame(src, out / f"preview_{tag}.jpg", p, ass, at, info["has_audio"],
                                (info["width"], info["height"]), user_id=user["id"])
-    data = img.read_bytes()
-    img.unlink(missing_ok=True)
+    img.replace(cached)
     ass.unlink(missing_ok=True)
-    return Response(data, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+    return FileResponse(cached, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
 
 
 # ================= Библиотека: шрифты, медиа, голоса =================
@@ -956,6 +980,29 @@ def admin_user(uid: int, user=Depends(auth.require_admin), minutes_limit: str = 
                 jobs.stop(j["id"])
                 db.update_job(j["id"], status="cancelled", progress="Пользователь заблокирован")
     return back("/admin", "Сохранено")
+
+
+@app.get("/admin/backups", response_class=HTMLResponse)
+def admin_backups(request: Request, user=Depends(auth.require_admin)):
+    return page(request, "backups.html", user, backups=backup.listing(), every=config.BACKUP_EVERY_HOURS,
+                keep=config.BACKUP_KEEP, email=config.BACKUP_EMAIL)
+
+
+@app.post("/admin/backups")
+def admin_backup_now(user=Depends(auth.require_admin)):
+    try:
+        f = backup.make()
+        return back("/admin/backups", f"Копия создана: {f.name}")
+    except Exception as e:
+        return back("/admin/backups", f"Ошибка: {e}")
+
+
+@app.get("/admin/backups/{name}")
+def admin_backup_get(name: str, user=Depends(auth.require_admin)):
+    p = backup.path_of(name)
+    if not p:
+        raise HTTPException(404)
+    return FileResponse(p, media_type="application/zip", filename=p.name)
 
 
 @app.get("/admin/diagnostics", response_class=HTMLResponse)

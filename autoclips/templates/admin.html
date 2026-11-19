@@ -2,6 +2,7 @@
 {% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
 {% block content %}
 <div class="row" style="align-items:center;justify-content:space-between"><h1 style="flex:3">Админка</h1>
+  <a class="btn ghost" href="/admin/backups" style="flex:0 0 auto">💾 Копии</a>
   <a class="btn" href="/admin/diagnostics" style="flex:0 0 auto">🩺 Диагностика</a></div>
 <div class="muted">Пользователей: {{users|length}} · задач в очереди сервера: {{queue_size}} · бесплатный лимит: {{default_limit}} мин/сутки</div>
 <div class="grid">

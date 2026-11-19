@@ -108,3 +108,8 @@ REF_FRIEND_DAYS = int(os.environ.get("REF_FRIEND_DAYS", "7"))     # Pro друг
 REF_INVITER_DAYS = int(os.environ.get("REF_INVITER_DAYS", "7"))   # бонус пригласившему
 REF_MAX_REWARDS = int(os.environ.get("REF_MAX_REWARDS", "20"))    # максимум наград одному человеку
 STATS_REFRESH_HOURS = int(os.environ.get("STATS_REFRESH_HOURS", "6"))
+
+# --- Резервные копии ---
+BACKUP_EVERY_HOURS = int(os.environ.get("BACKUP_EVERY_HOURS", "24"))
+BACKUP_KEEP = int(os.environ.get("BACKUP_KEEP", "14"))
+BACKUP_EMAIL = os.environ.get("BACKUP_EMAIL", "")      # куда слать копию письмом (нужен SMTP)

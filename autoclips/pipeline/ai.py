@@ -151,7 +151,7 @@ class Highlight(BaseModel):
     start: float = Field(description="Начало клипа, секунды от начала видео")
     end: float = Field(description="Конец клипа, секунды")
     score: int = Field(description="Насколько вирусный момент, 1-10")
-    hook: str = Field(description="Короткий цепляющий заголовок на экране, по-русски, до 50 символов, БЕЗ эмодзи")
+    hook: str = Field(description="Короткий цепляющий заголовок на экране, по-русски, до 50 символов; можно 1 подходящий эмодзи в конце")
     alt_hooks: list[str] = Field(description="2 альтернативных варианта заголовка в другом стиле, до 50 символов, без эмодзи")
     title: str = Field(description="Название ролика для YouTube Shorts, по-русски, до 90 символов")
     description: str = Field(description="Подпись к посту для TikTok/Instagram по-русски, 1-2 предложения")

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/admin" class="muted">← Админка</a>
+<div class="row" style="align-items:center;justify-content:space-between;margin-top:8px">
+  <div style="flex:3"><h1>💾 Резервные копии</h1>
+    <div class="muted">Автоматически каждые {{every}} ч, хранятся последние {{keep}}.
+      {% if email %}Копия также уходит письмом на {{email}}.{% else %}Чтобы копии хранились не только на сервере — впиши BACKUP_EMAIL в .env.{% endif %}</div></div>
+  <form method="post" action="/admin/backups" style="flex:0 0 auto"><button>Сделать копию сейчас</button></form>
+</div>
+<div class="card" style="margin-top:16px">
+<table>
+  <tr><th>Файл</th><th>Размер</th><th>Создан</th><th></th></tr>
+  {% for b in backups %}
+  <tr><td>{{b.name}}</td><td>{{ "%.2f"|format(b.size / 1048576) }} МБ</td><td class="muted">{{b.time|dt}}</td>
+    <td style="text-align:right"><a class="btn ghost small" href="/admin/backups/{{b.name}}">Скачать</a></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">Копий пока нет — первая создастся через пару минут после запуска.</td></tr>{% endfor %}
+</table>
+</div>
+<div class="card muted" style="margin-top:16px;font-size:14px">
+  <b>Как восстановить:</b> останови сайт (<code>docker compose down</code>), распакуй из архива <code>jobs.sqlite3</code> и <code>secret_key</code>
+  в папку <code>data/</code> (с заменой), запусти сайт (<code>docker compose up -d</code>). Готовые клипы хранятся отдельно в <code>data/jobs</code> и в копию не входят.
+</div>
+{% endblock %}
