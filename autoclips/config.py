@@ -66,13 +66,17 @@ PRICE_CURRENCY = os.environ.get("PRICE_CURRENCY", "USD")       # валюта с
 PLANS = {
     "free": {"name": "Free", "price": 0,
              "minutes": int(os.environ.get("FREE_MINUTES_PER_DAY", "20")), "jobs": 1, "watchers": 1,
-             "live": False, "watermark": True, "media_mb": 50},
-    "pro": {"name": "Pro", "price": float(os.environ.get("PRO_PRICE", "9")),
-            "minutes": int(os.environ.get("PRO_MINUTES_PER_DAY", "300")), "jobs": 3, "watchers": 5,
-            "live": True, "watermark": False, "media_mb": 500},
-    "business": {"name": "Business", "price": float(os.environ.get("BUSINESS_PRICE", "29")),
-                 "minutes": int(os.environ.get("BUSINESS_MINUTES_PER_DAY", "1500")), "jobs": 6, "watchers": 20,
-                 "live": True, "watermark": False, "media_mb": 2000},
+             "live": False, "watermark": True, "media_mb": 50, "soon": False},
+    "basic": {"name": "Basic", "price": float(os.environ.get("BASIC_PRICE", "5")),
+              "minutes": int(os.environ.get("BASIC_MINUTES_PER_DAY", "120")), "jobs": 2, "watchers": 2,
+              "live": False, "watermark": False, "media_mb": 200, "soon": False},
+    "pro": {"name": "Pro", "price": float(os.environ.get("PRO_PRICE", "12")),
+            "minutes": int(os.environ.get("PRO_MINUTES_PER_DAY", "400")), "jobs": 3, "watchers": 5,
+            "live": True, "watermark": False, "media_mb": 500, "soon": False},
+    "max": {"name": "Max", "price": float(os.environ.get("MAX_PRICE", "60")),
+            "minutes": int(os.environ.get("MAX_MINUTES_PER_DAY", "2000")), "jobs": 6, "watchers": 20,
+            "live": True, "watermark": False, "media_mb": 2000,
+            "soon": os.environ.get("MAX_AVAILABLE", "0") != "1"},   # «в разработке» — купить нельзя
 }
 PERIODS = {1: 0, 3: 10, 12: 25}          # месяцев: скидка %
 WATERMARK_TEXT = os.environ.get("WATERMARK_TEXT", "")  # пусто = название сайта

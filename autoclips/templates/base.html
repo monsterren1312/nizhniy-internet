@@ -53,7 +53,7 @@ code{background:#111118;padding:1px 5px;border-radius:4px}
     {% endfor %}
     <span style="flex:1"></span>
     {% if usage %}<a href="/billing" title="Тариф и минуты за последние 24 часа" style="white-space:nowrap">
-      <span class="status {{ 'done' if usage.plan in ('pro','business','admin') else '' }}">{{ usage.plan|capitalize }}</span>
+      <span class="status {{ 'done' if usage.plan != 'free' else '' }}">{{ usage.plan|capitalize }}</span>
       ⏱ {{usage.used}}{% if usage.limit is not none %} / {{usage.limit}}{% endif %} мин</a>{% endif %}
     <a href="/logout" title="{{user.email}}">Выйти</a>
   {% else %}

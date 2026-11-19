@@ -61,6 +61,8 @@ def create_invoice(u: dict, plan: str, months: int) -> str:
     """Создаёт счёт и возвращает ссылку на страницу оплаты CryptoCloud."""
     if plan not in config.PLANS or plan == "free" or months not in config.PERIODS:
         raise ValueError("Неизвестный тариф")
+    if config.PLANS[plan].get("soon"):
+        raise ValueError(f"Тариф {config.PLANS[plan]['name']} ещё в разработке")
     if not enabled():
         raise RuntimeError("Оплата ещё не настроена администратором")
     amount = price(plan, months)
