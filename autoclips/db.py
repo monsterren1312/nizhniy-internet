@@ -49,6 +49,10 @@ def init():
             attempts INTEGER DEFAULT 0, created REAL);
         CREATE TABLE IF NOT EXISTS accounts(
             user_id INTEGER, platform TEXT, data TEXT, updated REAL, PRIMARY KEY(user_id, platform));
+        CREATE TABLE IF NOT EXISTS payments(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, plan TEXT, months INTEGER,
+            amount REAL, currency TEXT, invoice TEXT, link TEXT, status TEXT DEFAULT 'created',
+            created REAL, paid_at REAL);
         """)
 
         def add_col(table, col, decl):
@@ -59,6 +63,8 @@ def init():
         add_col("jobs", "minutes", "REAL DEFAULT 0")
         for t in ("jobs", "presets", "watchers"):
             add_col(t, "user_id", "INTEGER")
+        add_col("users", "plan", "TEXT DEFAULT 'free'")
+        add_col("users", "plan_until", "REAL DEFAULT 0")
         c.execute("CREATE INDEX IF NOT EXISTS jobs_user ON jobs(user_id, id)")
 
 
@@ -303,3 +309,37 @@ def posts_on_day(user_id, platform, day_start, day_end) -> int:
 
 def delete_post(post_id):
     _exec("DELETE FROM posts WHERE id=? AND status!='done'", post_id)
+
+
+# ---- payments ----
+def add_payment(**kw) -> int:
+    return _insert("payments", created=time.time(), **kw)
+
+
+def update_payment(pid, **kw):
+    _update("payments", pid, **kw)
+
+
+def get_payment(pid):
+    return _get("payments", pid)
+
+
+def payment_by_invoice(invoice):
+    r = _query("SELECT * FROM payments WHERE invoice=?", invoice)
+    return r[0] if r else None
+
+
+def list_payments(user_id=None, limit=100):
+    if user_id is None:
+        return _query("""SELECT p.*, u.email FROM payments p LEFT JOIN users u ON u.id=p.user_id
+                         ORDER BY p.id DESC LIMIT ?""", limit)
+    return _query("SELECT * FROM payments WHERE user_id=? ORDER BY id DESC LIMIT ?", user_id, limit)
+
+
+def pending_payments(since: float):
+    return _query("SELECT * FROM payments WHERE status='created' AND invoice!='' AND created>?", since)
+
+
+def revenue():
+    return _query("""SELECT currency, SUM(amount) AS total, COUNT(*) AS n FROM payments
+                     WHERE status='paid' GROUP BY currency""")

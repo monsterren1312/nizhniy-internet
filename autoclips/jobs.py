@@ -42,8 +42,11 @@ def check_quota(user: dict):
     """Проверка лимитов перед запуском задачи."""
     if user["is_admin"]:
         return
-    if db.active_jobs(user["id"]) >= config.MAX_ACTIVE_JOBS:
-        raise QuotaError(f"Одновременно можно запустить не больше {config.MAX_ACTIVE_JOBS} задач — дождись окончания")
+    import billing
+    lim = billing.limits(user)
+    if db.active_jobs(user["id"]) >= lim["jobs"]:
+        raise QuotaError(f"На тарифе {lim['plan'].capitalize()} одновременно можно запустить {lim['jobs']} "
+                         f"задач(и) — дождись окончания или улучши тариф")
     import auth
     lim = auth.minutes_limit(user)
     if lim is not None and db.minutes_today(user["id"]) >= lim:
@@ -155,9 +158,12 @@ def _route(clip_id: int, preset: dict):
 
 
 def _job_preset(job: dict) -> dict:
+    import billing
     p = presets.full(job["options"].get("preset"))
     u = db.get_user(job["user_id"]) or {}
     p["voice"]["eleven_key"] = u.get("eleven_key", "")
+    if u and billing.limits(u)["watermark"]:
+        p["_watermark"] = config.WATERMARK_TEXT or config.SITE_NAME
     return p
 
 
@@ -242,8 +248,9 @@ def run_clips(job: dict):
     src = job["source"]
     if not src.startswith("file:") and download.is_live(src):
         flag = _stop_flags.setdefault(job["id"], threading.Event())
-        if not config.LIVE_ALLOWED and not (db.get_user(job["user_id"]) or {}).get("is_admin"):
-            raise QuotaError("Запись live-стримов отключена — используй ссылку на запись стрима (VOD)")
+        import billing
+        if not billing.limits(db.get_user(job["user_id"]) or {})["live"]:
+            raise QuotaError("Запись live-стримов доступна на тарифе Pro — или вставь ссылку на запись стрима (VOD)")
         total = 0
         chunk_min = config.LIVE_CHUNK_MINUTES
         for k, chunk in enumerate(download.record_live_chunks(src, work / "live", chunk_min, flag.is_set)):

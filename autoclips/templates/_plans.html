@@ -1,0 +1,50 @@
+{# Карточки тарифов. Нужны: plans, periods, currency, price, pay_enabled, user, current #}
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.plan{position:relative;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.plan .badge{position:absolute;top:-11px;right:16px;background:var(--acc);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px}
+.plan .price{font-size:34px;font-weight:700;margin:6px 0 2px}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;padding:0;margin:12px 0 16px;flex:1}
+.plan li{padding:4px 0;font-size:14px}
+.plan li.no{color:var(--muted)}
+.plan select{margin-bottom:8px}
+</style>
+<div class="plans">
+{% for key, p in plans.items() %}
+  <div class="card plan {% if key=='pro' %}hot{% endif %}">
+    {% if key=='pro' %}<span class="badge">Популярный</span>{% endif %}
+    <h2 style="margin:0">{{p.name}}</h2>
+    <div class="price">{% if p.price %}{{ "%g"|format(p.price) }} {{currency}}<small> / мес</small>{% else %}0<small> навсегда</small>{% endif %}</div>
+    <ul>
+      <li>⏱ {{p.minutes}} мин видео в сутки</li>
+      <li>⚙️ {{p.jobs}} задач(и) одновременно</li>
+      <li>🤖 Автопилот: {{p.watchers}} канал(ов)</li>
+      <li class="{{ '' if p.live else 'no' }}">{{ "🔴 Запись live-стримов" if p.live else "✕ Без записи live-стримов" }}</li>
+      <li class="{{ 'no' if p.watermark else '' }}">{{ "✕ С водяным знаком" if p.watermark else "✨ Без водяного знака" }}</li>
+      <li>🖼 Медиатека {{p.media_mb}} МБ</li>
+      <li>🎨 Все шаблоны, шрифты, голоса</li>
+    </ul>
+    {% if key == 'free' %}
+      {% if not user %}<a class="btn ghost" href="/register" style="text-align:center">Начать бесплатно</a>
+      {% elif current == 'free' %}<button class="ghost" disabled>Твой тариф</button>{% endif %}
+    {% elif not user %}
+      <a class="btn" href="/register" style="text-align:center">Попробовать</a>
+    {% elif pay_enabled %}
+      <form method="post" action="/billing/buy">
+        <input type="hidden" name="plan" value="{{key}}">
+        <select name="months">
+          {% for m, disc in periods.items() %}
+          <option value="{{m}}">{{m}} мес — {{ "%g"|format(price(key, m)) }} {{currency}}{% if disc %} (−{{disc}}%){% endif %}</option>
+          {% endfor %}
+        </select>
+        <button style="width:100%">{{ "Продлить" if current == key else "Оплатить криптой" }}</button>
+      </form>
+      <div class="hint" style="text-align:center">USDT, BTC, ETH, TON и др. через CryptoCloud</div>
+    {% else %}
+      <button class="ghost" disabled>Скоро</button>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>

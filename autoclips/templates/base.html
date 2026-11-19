@@ -52,10 +52,13 @@ code{background:#111118;padding:1px 5px;border-radius:4px}
     <a href="{{href}}" class="{% if path.startswith(href) %}on{% endif %}">{{name}}</a>
     {% endfor %}
     <span style="flex:1"></span>
-    {% if usage %}<span class="muted" title="Минут видео за последние 24 часа" style="white-space:nowrap;margin-right:8px">⏱ {{usage.used}}{% if usage.limit is not none %} / {{usage.limit}}{% endif %} мин</span>{% endif %}
+    {% if usage %}<a href="/billing" title="Тариф и минуты за последние 24 часа" style="white-space:nowrap">
+      <span class="status {{ 'done' if usage.plan in ('pro','business','admin') else '' }}">{{ usage.plan|capitalize }}</span>
+      ⏱ {{usage.used}}{% if usage.limit is not none %} / {{usage.limit}}{% endif %} мин</a>{% endif %}
     <a href="/logout" title="{{user.email}}">Выйти</a>
   {% else %}
     <span style="flex:1"></span>
+    <a href="/pricing" class="{% if path=='/pricing' %}on{% endif %}">Тарифы</a>
     <a href="/login" class="{% if path=='/login' %}on{% endif %}">Войти</a>
     <a href="/register" class="btn" style="color:#fff">Регистрация</a>
   {% endif %}
@@ -65,7 +68,7 @@ code{background:#111118;padding:1px 5px;border-radius:4px}
 {% block content %}{% endblock %}
 </main>
 <footer style="text-align:center;padding:24px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)">
-  {{site}} · <a href="/terms" style="color:var(--muted)">Правила и конфиденциальность</a>
+  {{site}} · <a href="/pricing" style="color:var(--muted)">Тарифы</a> · <a href="/terms" style="color:var(--muted)">Правила и конфиденциальность</a>
 </footer>
 </body>
 </html>

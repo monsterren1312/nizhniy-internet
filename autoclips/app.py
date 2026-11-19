@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
 import auth
+import billing
 import config
 import db
 import jobs
@@ -47,14 +48,16 @@ def _startup():
     db.init()
     jobs.start_workers()
     scheduler.start()
+    billing.start()
     threading.Thread(target=fonts.ensure_defaults, daemon=True).start()
 
 
 def page(request: Request, tpl: str, user: dict | None = None, **ctx):
     usage = None
     if user:
-        lim = auth.minutes_limit(user)
-        usage = {"used": round(db.minutes_today(user["id"])), "limit": lim}
+        lim = billing.limits(user)
+        usage = {"used": round(db.minutes_today(user["id"])), "limit": lim["minutes"], "plan": lim["plan"],
+                 "until": user.get("plan_until") or 0}
     return templates.TemplateResponse(request, tpl, {
         "user": user, "usage": usage, "site": config.SITE_NAME, "path": request.url.path,
         "connected": accounts.connected(user["id"]) if user else {}, "platform_names": PLATFORM_NAMES,
@@ -439,7 +442,7 @@ def library(request: Request, user=U, lang: str = "ru"):
     return page(request, "library.html", user, fonts=fonts.installed(), suggested=fonts.SUGGESTED,
                 images=media_files(user["id"], "image"), audios=media_files(user["id"], "audio"), lang=lang,
                 edge_voices=tts.edge_voices(lang), eleven_voices=tts.eleven_voices(user["eleven_key"]),
-                has_eleven=bool(user["eleven_key"]), media_used=used, media_limit=config.MAX_MEDIA_MB)
+                has_eleven=bool(user["eleven_key"]), media_used=used, media_limit=billing.limits(user)["media_mb"])
 
 
 @app.post("/fonts/google")
@@ -471,7 +474,8 @@ def font_delete(file: str, user=Depends(auth.require_admin)):
 @app.post("/media/upload")
 async def media_upload(user=U, files: list[UploadFile] = File(...)):
     d = render.media_dir(user["id"])
-    limit = config.MAX_MEDIA_MB * 1024 * 1024
+    mb = billing.limits(user)["media_mb"]
+    limit = mb * 1024 * 1024
     used = sum(p.stat().st_size for p in d.glob("*"))
     for f in files:
         name = re.sub(r"[^\w.\-]", "_", Path(f.filename or "file").name)
@@ -479,7 +483,7 @@ async def media_upload(user=U, files: list[UploadFile] = File(...)):
             continue
         data = await f.read()
         if used + len(data) > limit and not user["is_admin"]:
-            return back("/library", f"Превышен лимит медиатеки {config.MAX_MEDIA_MB} МБ")
+            return back("/library", f"Превышен лимит медиатеки {mb} МБ на твоём тарифе")
         (d / name).write_bytes(data)
         used += len(data)
     return back("/library")
@@ -533,15 +537,18 @@ async def voice_clone(user=U, name: str = Form(...), files: list[UploadFile] = F
 def autopilot(request: Request, user=U):
     return page(request, "autopilot.html", user, watchers=db.list_watchers(user["id"]),
                 presets=db.list_presets(user["id"]), posts=db.list_posts(user["id"]),
-                max_watchers=config.MAX_WATCHERS, live_allowed=config.LIVE_ALLOWED or user["is_admin"],
+                max_watchers=billing.limits(user)["watchers"], live_allowed=billing.limits(user)["live"],
                 chunk_min=config.LIVE_CHUNK_MINUTES)
 
 
 @app.post("/watchers")
 def watcher_add(user=U, name: str = Form(""), url: str = Form(...), mode: str = Form("live"),
                 action: str = Form("clips"), preset_id: int = Form(0)):
-    if len(db.list_watchers(user["id"])) >= config.MAX_WATCHERS and not user["is_admin"]:
-        return back("/autopilot", f"Можно следить максимум за {config.MAX_WATCHERS} каналами")
+    lim = billing.limits(user)
+    if len(db.list_watchers(user["id"])) >= lim["watchers"]:
+        return back("/autopilot", f"На твоём тарифе можно следить максимум за {lim['watchers']} канал(ами)")
+    if mode == "live" and not lim["live"]:
+        return back("/autopilot", "Слежение за стримами доступно на тарифе Pro")
     url = url.strip()
     if mode == "live" and re.fullmatch(r"\w+", url):
         url = f"https://www.twitch.tv/{url}"
@@ -660,6 +667,70 @@ def disconnect(platform: str, user=U):
     return back("/settings")
 
 
+# ================= Тарифы и оплата =================
+
+def _plans_ctx():
+    return {"plans": config.PLANS, "periods": config.PERIODS, "currency": config.PRICE_CURRENCY,
+            "price": billing.price, "pay_enabled": billing.enabled()}
+
+
+@app.get("/pricing", response_class=HTMLResponse)
+def pricing(request: Request):
+    return page(request, "pricing.html", auth.current_user(request), **_plans_ctx())
+
+
+@app.get("/billing", response_class=HTMLResponse)
+def billing_page(request: Request, user=U):
+    return page(request, "billing.html", user, payments=db.list_payments(user["id"], 50),
+                current=billing.active_plan(user), **_plans_ctx())
+
+
+@app.post("/billing/buy")
+def billing_buy(request: Request, user=U, plan: str = Form(...), months: int = Form(1)):
+    if auth.rate_limited(f"buy:{user['id']}", limit=10, window=3600):
+        return back("/billing", "Слишком много попыток, подожди немного")
+    try:
+        link = billing.create_invoice(user, plan, months)
+    except Exception as e:
+        log.warning("invoice: %s", e)
+        return back("/billing", f"Не удалось создать счёт: {e}")
+    return RedirectResponse(link, status_code=303)
+
+
+@app.post("/billing/postback")
+async def billing_postback(request: Request):
+    """Уведомление CryptoCloud об оплате (URL указывается в настройках проекта CryptoCloud)."""
+    try:
+        data = dict(await request.form())
+    except Exception:
+        data = {}
+    if not data:
+        try:
+            data = await request.json()
+        except Exception:
+            data = {}
+    try:
+        ok = billing.handle_postback(data)
+    except Exception as e:
+        log.warning("postback: %s", e)
+        return Response("error", status_code=500)  # CryptoCloud повторит позже
+    return {"message": "ok", "paid": ok}
+
+
+@app.get("/billing/return")
+def billing_return(user=U):
+    """Сюда CryptoCloud возвращает пользователя после оплаты — сразу проверяем его последние счета."""
+    paid = False
+    for p in db.list_payments(user["id"], 5):
+        if p["status"] == "created":
+            try:
+                paid = billing.check_payment(p) == "paid" or paid
+            except Exception as e:
+                log.warning("return check: %s", e)
+    return back("/billing", "Оплата получена, тариф активирован 🎉" if paid else
+                "Платёж ещё подтверждается сетью — тариф включится автоматически через несколько минут")
+
+
 # ================= Админка =================
 
 @app.get("/admin", response_class=HTMLResponse)
@@ -668,8 +739,12 @@ def admin(request: Request, user=Depends(auth.require_admin)):
     emails = {u["id"]: u["email"] for u in db.list_users()}
     for j in jobs_all:
         j["email"] = emails.get(j["user_id"], "?")
-    return page(request, "admin.html", user, users=db.list_users(), jobs=jobs_all,
-                default_limit=config.FREE_MINUTES_PER_DAY, queue_size=jobs._q.qsize())
+    users = db.list_users()
+    for u in users:
+        u["active_plan"] = billing.active_plan(u)
+    return page(request, "admin.html", user, users=users, jobs=jobs_all, plans=config.PLANS,
+                default_limit=config.FREE_MINUTES_PER_DAY, queue_size=jobs._q.qsize(),
+                payments=db.list_payments(None, 50), revenue=db.revenue(), pay_enabled=billing.enabled())
 
 
 @app.post("/admin/users/{uid}")
@@ -685,6 +760,14 @@ def admin_user(uid: int, user=Depends(auth.require_admin), minutes_limit: str = 
                 jobs.stop(j["id"])
                 db.update_job(j["id"], status="cancelled", progress="Пользователь заблокирован")
     return back("/admin", "Сохранено")
+
+
+@app.post("/admin/users/{uid}/plan")
+def admin_plan(uid: int, user=Depends(auth.require_admin), plan: str = Form("free"), days: int = Form(30)):
+    if plan not in config.PLANS:
+        raise HTTPException(400)
+    billing.grant(uid, plan, days)
+    return back("/admin", "Тариф выдан")
 
 
 @app.get("/health")

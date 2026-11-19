@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Тариф</h1>
+<div class="card" style="margin-top:12px">
+  <div class="row" style="align-items:center">
+    <div style="flex:3">
+      Сейчас: <b style="font-size:18px">{{ "Админ (без лимитов)" if usage.plan=='admin' else plans[current].name }}</b>
+      {% if current != 'free' and usage.plan != 'admin' %}<span class="muted"> · действует до {{user.plan_until|dt}}</span>{% endif %}
+      <div class="muted">Сегодня использовано {{usage.used}}{% if usage.limit is not none %} из {{usage.limit}}{% endif %} мин</div>
+    </div>
+  </div>
+</div>
+{% include "_plans.html" %}
+{% if not pay_enabled %}<div class="msg">Оплата ещё не подключена — напиши администратору сервиса.</div>{% endif %}
+
+<h2 style="margin-top:24px">История платежей</h2>
+<div class="card">
+<table>
+  <tr><th>#</th><th>Тариф</th><th>Срок</th><th>Сумма</th><th>Статус</th><th>Дата</th><th></th></tr>
+  {% for p in payments %}
+  <tr><td>{{p.id}}</td><td>{{plans[p.plan].name if p.plan in plans else p.plan}}</td><td>{{p.months}} мес</td>
+    <td>{{ "%g"|format(p.amount) }} {{p.currency}}</td>
+    <td><span class="status {{ 'done' if p.status=='paid' else ('error' if p.status in ('canceled','error') else 'pending') }}">{{ {"paid":"оплачен","created":"ожидает оплаты","canceled":"отменён","error":"ошибка"}.get(p.status,p.status) }}</span></td>
+    <td class="muted">{{p.created|dt}}</td>
+    <td>{% if p.status=='created' and p.link %}<a class="btn small ghost" href="{{p.link}}" target="_blank" rel="noopener">Оплатить</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">Платежей пока нет</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

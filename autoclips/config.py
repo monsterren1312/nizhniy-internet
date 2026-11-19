@@ -25,6 +25,10 @@ DB_PATH = DATA_DIR / "jobs.sqlite3"
 
 
 # --- ИИ ---
+# auto: Gemini (бесплатный ключ) → Claude (если задан ключ) → встроенный алгоритм (всегда бесплатно)
+AI_PROVIDER = os.environ.get("AI_PROVIDER", "auto")          # auto | gemini | claude | builtin
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODELS = [m.strip() for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-2.5-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")      # tiny/base/small/medium/large-v3
 WHISPER_DEVICE = os.environ.get("WHISPER_DEVICE", "auto")      # cpu / cuda / auto
@@ -56,13 +60,29 @@ SITE_NAME = os.environ.get("SITE_NAME", "AutoClips")
 ALLOW_SIGNUP = os.environ.get("ALLOW_SIGNUP", "1") == "1"          # 0 = регистрация закрыта
 ADMIN_EMAILS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
 
-# --- Лимиты для пользователей (админов не касаются) ---
-FREE_MINUTES_PER_DAY = int(os.environ.get("FREE_MINUTES_PER_DAY", "60"))   # минут исходного видео в сутки
+# --- Тарифы ---
+# Free — бесплатно навсегда (с водяным знаком). Pro и Business — платные подписки.
+PRICE_CURRENCY = os.environ.get("PRICE_CURRENCY", "USD")       # валюта счёта в CryptoCloud (USD, RUB, EUR…)
+PLANS = {
+    "free": {"name": "Free", "price": 0,
+             "minutes": int(os.environ.get("FREE_MINUTES_PER_DAY", "20")), "jobs": 1, "watchers": 1,
+             "live": False, "watermark": True, "media_mb": 50},
+    "pro": {"name": "Pro", "price": float(os.environ.get("PRO_PRICE", "9")),
+            "minutes": int(os.environ.get("PRO_MINUTES_PER_DAY", "300")), "jobs": 3, "watchers": 5,
+            "live": True, "watermark": False, "media_mb": 500},
+    "business": {"name": "Business", "price": float(os.environ.get("BUSINESS_PRICE", "29")),
+                 "minutes": int(os.environ.get("BUSINESS_MINUTES_PER_DAY", "1500")), "jobs": 6, "watchers": 20,
+                 "live": True, "watermark": False, "media_mb": 2000},
+}
+PERIODS = {1: 0, 3: 10, 12: 25}          # месяцев: скидка %
+WATERMARK_TEXT = os.environ.get("WATERMARK_TEXT", "")  # пусто = название сайта
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "2048"))
-MAX_ACTIVE_JOBS = int(os.environ.get("MAX_ACTIVE_JOBS", "2"))              # задач в очереди/работе на человека
-MAX_WATCHERS = int(os.environ.get("MAX_WATCHERS", "3"))
-MAX_MEDIA_MB = int(os.environ.get("MAX_MEDIA_MB", "200"))                  # баннеры и музыка на человека
-LIVE_ALLOWED = os.environ.get("LIVE_ALLOWED", "1") == "1"                  # разрешить запись live-стримов
+FREE_MINUTES_PER_DAY = PLANS["free"]["minutes"]
+
+# --- Оплата: CryptoCloud (cryptocloud.plus → Проекты → API) ---
+CRYPTOCLOUD_API_KEY = os.environ.get("CRYPTOCLOUD_API_KEY", "")
+CRYPTOCLOUD_SHOP_ID = os.environ.get("CRYPTOCLOUD_SHOP_ID", "")
+CRYPTOCLOUD_API = os.environ.get("CRYPTOCLOUD_API", "https://api.cryptocloud.plus/v2")
 
 # --- Сервер ---
 WORKERS = int(os.environ.get("WORKERS", "3"))                 # одновременных задач на сервере

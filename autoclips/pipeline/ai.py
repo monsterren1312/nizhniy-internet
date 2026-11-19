@@ -1,25 +1,52 @@
-"""Всё, что делает Claude: выбор лучших моментов, заголовки/описания, перевод."""
+"""ИИ-часть: выбор лучших моментов, тексты постов, перевод.
+
+Провайдеры по порядку (AI_PROVIDER=auto):
+  1. Google Gemini — бесплатный ключ (aistudio.google.com), хорошее качество;
+  2. Claude — если задан ANTHROPIC_API_KEY (платно, лучшее качество);
+  3. встроенный алгоритм — всегда бесплатно, без ключей и лимитов (качество проще).
+Если провайдер упал или кончился лимит — автоматически пробуется следующий.
+"""
 import json
 import logging
+import os
+import re
+import time
 
-import anthropic
+import requests
 from pydantic import BaseModel, Field
 
 import config
 
 log = logging.getLogger(__name__)
 _client = None
+_cooldown: dict[str, float] = {}   # провайдер → до какого времени не трогать (кончилась квота)
 
 
-def client() -> anthropic.Anthropic:
+def providers() -> list[str]:
+    p = config.AI_PROVIDER
+    if p in ("gemini", "claude", "builtin"):
+        return [p] if p == "builtin" else [p, "builtin"]
+    out = []
+    if config.GEMINI_API_KEY:
+        out.append("gemini")
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        out.append("claude")
+    return out + ["builtin"]
+
+
+# ---------- Claude ----------
+
+def client():
     global _client
     if _client is None:
+        import anthropic
         _client = anthropic.Anthropic()
     return _client
 
 
-def _parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+def _claude_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
     """Структурированный ответ Claude (с автоматическим fallback-ом модели при отказе)."""
+    import anthropic
     kwargs = dict(
         model=config.CLAUDE_MODEL,
         max_tokens=32000,
@@ -40,6 +67,69 @@ def _parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"
     if resp.stop_reason == "max_tokens":
         raise RuntimeError("Ответ Claude обрезан (max_tokens)")
     return resp.parsed_output
+
+
+# ---------- Gemini (бесплатный тариф) ----------
+
+class QuotaExceeded(Exception):
+    pass
+
+
+def _gemini_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+    schema_txt = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user + "\n\nОтветь строго одним JSON-объектом по этой "
+                                                         "JSON-схеме, без пояснений:\n" + schema_txt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
+    }
+    last = None
+    for model in config.GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        r = requests.post(url, json=body, timeout=300, headers={"x-goog-api-key": config.GEMINI_API_KEY})
+        if r.status_code == 404:          # модель переименовали/убрали — пробуем следующую
+            last = f"{model}: не найдена"
+            continue
+        if r.status_code == 429:          # дневная/минутная квота бесплатного тарифа
+            last = f"{model}: лимит бесплатного тарифа"
+            continue
+        if r.status_code >= 400:
+            raise RuntimeError(f"Gemini {model}: HTTP {r.status_code} {r.text[:300]}")
+        data = r.json()
+        try:
+            text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        except (KeyError, IndexError):
+            raise RuntimeError(f"Gemini {model}: пустой ответ ({data.get('promptFeedback') or data})")
+        text = text.strip()
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+        return schema.model_validate_json(text)
+    if last and "лимит" in last:
+        raise QuotaExceeded(last)
+    raise RuntimeError(f"Gemini недоступен: {last}")
+
+
+def _llm(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+    """Пробует Gemini → Claude. Если ни один не сработал — QuotaExceeded/RuntimeError (тогда builtin)."""
+    errors = []
+    for prov in providers():
+        if prov == "builtin":
+            break
+        if _cooldown.get(prov, 0) > time.time():
+            continue
+        try:
+            return (_gemini_parse if prov == "gemini" else _claude_parse)(system, user, schema, effort)
+        except QuotaExceeded as e:
+            _cooldown[prov] = time.time() + 15 * 60
+            errors.append(str(e))
+        except Exception as e:
+            log.warning("%s не сработал: %s", prov, e)
+            errors.append(f"{prov}: {e}")
+    raise RuntimeError("; ".join(errors) or "нет ИИ-провайдера")
+
+
+def _use_llm() -> bool:
+    return any(p != "builtin" for p in providers())
 
 
 # ---------- 1. Поиск хайлайтов ----------
@@ -83,7 +173,15 @@ def find_highlights(tr: dict, duration: float, loud: list[tuple[float, float]], 
 
 Транскрипт:
 {_fmt_transcript(tr)}"""
-    res = _parse(HIGHLIGHT_SYSTEM, user, Highlights)
+    res = None
+    if _use_llm():
+        try:
+            res = _llm(HIGHLIGHT_SYSTEM, user, Highlights)
+        except Exception as e:
+            log.warning("ИИ недоступен, работает встроенный алгоритм: %s", e)
+    if res is None:
+        from . import builtin_ai
+        res = Highlights(clips=builtin_ai.find_highlights(tr, duration, loud, n, min_sec, max_sec, context))
     clips = []
     for c in sorted(res.clips, key=lambda c: -c.score):
         c.start = max(0.0, c.start)
@@ -129,7 +227,15 @@ def translate(tr: dict, target: str = "ru", batch: int = 150) -> Translation:
         chunk = segs[b:b + batch]
         payload = [{"i": b + k, "dur": round(s["end"] - s["start"], 1), "src": s["text"]}
                    for k, s in enumerate(chunk)]
-        res = _parse(system, json.dumps(payload, ensure_ascii=False), Translation, effort="medium")
+        res = None
+        if _use_llm():
+            try:
+                res = _llm(system, json.dumps(payload, ensure_ascii=False), Translation, effort="medium")
+            except Exception as e:
+                log.warning("ИИ-перевод недоступен, бесплатный переводчик: %s", e)
+        if res is None:
+            from . import builtin_ai
+            res = builtin_ai.translate_batch(chunk, b, target)
         for t in res.segments:
             all_ru[t.i] = t.ru
         meta = meta or res

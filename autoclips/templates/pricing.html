@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align:center;margin-top:20px">
+  <h1 style="font-size:32px">Тарифы</h1>
+  <div class="muted">Начни бесплатно. Плати, только когда понадобится больше.</div>
+</div>
+{% set current = None %}
+{% include "_plans.html" %}
+<div class="card muted" style="font-size:14px">
+  Оплата криптовалютой через CryptoCloud — без привязки карты и автосписаний: ты платишь за выбранный период, тариф включается автоматически после подтверждения сети (обычно 1–15 минут). Продление добавляет дни к текущему сроку.
+</div>
+{% endblock %}

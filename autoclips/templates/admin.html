@@ -2,15 +2,32 @@
 {% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
 {% block content %}
 <h1>Админка</h1>
-<div class="muted">Пользователей: {{users|length}} · задач в очереди сервера: {{queue_size}} · лимит по умолчанию: {{default_limit}} мин/сутки</div>
+<div class="muted">Пользователей: {{users|length}} · задач в очереди сервера: {{queue_size}} · бесплатный лимит: {{default_limit}} мин/сутки</div>
+<div class="grid">
+  <div class="card"><h2>💰 Доход</h2>
+    {% for r in revenue %}<div style="font-size:22px;font-weight:700">{{ "%g"|format(r.total) }} {{r.currency}}</div><div class="muted">{{r.n}} оплат</div>
+    {% else %}<div class="muted">Оплат пока нет</div>{% endfor %}
+    {% if not pay_enabled %}<div class="msg">CryptoCloud не настроен: впиши CRYPTOCLOUD_API_KEY и CRYPTOCLOUD_SHOP_ID в .env</div>{% endif %}
+  </div>
+  <div class="card"><h2>📊 Тарифы пользователей</h2>
+    {% for k,p in plans.items() %}<div>{{p.name}}: <b>{{ users|selectattr("active_plan","equalto",k)|list|length }}</b></div>{% endfor %}
+  </div>
+</div>
 
 <h2 style="margin-top:20px">Пользователи</h2>
 <div class="card" style="overflow-x:auto">
 <table>
-  <tr><th>Email</th><th>Регистрация</th><th>Вход</th><th>Задач</th><th>Минут сегодня / всего</th><th>Лимит, мин/сутки</th><th>Админ</th><th>Блок</th><th></th></tr>
+  <tr><th>Email</th><th>Тариф</th><th>Регистрация</th><th>Вход</th><th>Задач</th><th>Минут сегодня / всего</th><th>Свой лимит, мин</th><th>Админ</th><th>Блок</th><th></th></tr>
   {% for u in users %}
   <tr>
     <td><b>{{u.email}}</b><div class="muted" style="font-size:11px">{{u.name}}</div></td>
+    <td style="white-space:nowrap"><span class="status {{ 'done' if u.active_plan!='free' else '' }}">{{plans[u.active_plan].name}}</span>
+      {% if u.active_plan!='free' %}<div class="muted" style="font-size:11px">до {{u.plan_until|dt}}</div>{% endif %}
+      <form method="post" action="/admin/users/{{u.id}}/plan" class="row" style="margin-top:4px;gap:4px;flex-wrap:nowrap">
+        <select name="plan" style="padding:3px;font-size:12px;min-width:0">{% for k,p in plans.items() %}<option value="{{k}}">{{p.name}}</option>{% endfor %}</select>
+        <input type="number" name="days" value="30" style="padding:3px;font-size:12px;width:56px;min-width:0" title="дней">
+        <button class="small ghost" style="padding:3px 6px" title="Выдать тариф">✓</button>
+      </form></td>
     <td class="muted">{{u.created|dt}}</td>
     <td class="muted">{{u.last_login|dt}}</td>
     <td>{{u.jobs_total}}</td>
@@ -22,7 +39,19 @@
   </tr>
   {% endfor %}
 </table>
-<div class="hint">Пустой лимит = значение по умолчанию. Админы работают без лимитов.</div>
+<div class="hint">«Свой лимит» перекрывает лимит тарифа (пусто — по тарифу). Выдача тарифа вручную продлевает текущий срок. Админы работают без лимитов.</div>
+</div>
+
+<h2 style="margin-top:24px">Платежи</h2>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr><th>#</th><th>Пользователь</th><th>Тариф</th><th>Сумма</th><th>Счёт</th><th>Статус</th><th>Создан</th><th>Оплачен</th></tr>
+  {% for p in payments %}
+  <tr><td>{{p.id}}</td><td>{{p.email}}</td><td>{{p.plan}} × {{p.months}} мес</td><td>{{ "%g"|format(p.amount) }} {{p.currency}}</td>
+    <td class="muted" style="font-size:12px">{{p.invoice}}</td><td><span class="status {{ 'done' if p.status=='paid' else 'pending' }}">{{p.status}}</span></td>
+    <td class="muted">{{p.created|dt}}</td><td class="muted">{{p.paid_at|dt}}</td></tr>
+  {% else %}<tr><td colspan="8" class="muted">Платежей нет</td></tr>{% endfor %}
+</table>
 </div>
 
 <h2 style="margin-top:24px">Последние задачи на сервере</h2>

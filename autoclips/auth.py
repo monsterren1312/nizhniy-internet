@@ -90,7 +90,6 @@ def require_admin(request: Request) -> dict:
 
 
 def minutes_limit(u: dict) -> int | None:
-    """None = без лимита."""
-    if u["is_admin"]:
-        return None
-    return u["minutes_limit"] if u["minutes_limit"] is not None else config.FREE_MINUTES_PER_DAY
+    """None = без лимита. Зависит от тарифа (и индивидуального лимита от админа)."""
+    import billing
+    return billing.limits(u)["minutes"]

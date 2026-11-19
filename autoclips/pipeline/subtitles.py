@@ -67,7 +67,15 @@ def build_ass(path: Path, segments: list[dict], duration: float, preset: dict, h
                                  int(h * t["margin"] / 100), ml=int(w * t["margin"] / 100),
                                  mr=int(w * t["margin"] / 100)))
 
+    wm = preset.get("_watermark")
+    if wm:  # водяной знак бесплатного тарифа
+        styles.append(_style("WM", "DejaVu Sans", int(34 * k), color("#FFFFFF", 0x60), color("#FFFFFF", 0x60),
+                             color("#000000", 0xA0), color("#000000", 0xA0), 1, 2, 0, 9,
+                             int(h * 0.035), mr=int(w * 0.04)))
+
     ev = []
+    if wm:
+        ev.append((3, 0, duration, "WM", _esc(wm)))
     if S["enabled"]:
         if style in ("phrase", "box"):
             for s in segments:
