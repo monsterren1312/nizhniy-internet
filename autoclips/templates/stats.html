@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="align-items:center;justify-content:space-between">
+  <div style="flex:3"><h1>📊 Статистика</h1><div class="muted">Просмотры клипов, опубликованных через сайт. Обновляется каждые {{refresh_hours}} ч.</div></div>
+  <form method="post" action="/stats/refresh" style="flex:0 0 auto"><button class="ghost">Обновить сейчас</button></form>
+</div>
+<div class="grid">
+  <div class="card"><div class="muted">Просмотры</div><div style="font-size:30px;font-weight:700">{{ "{:,}".format(totals.views).replace(",", " ") }}</div></div>
+  <div class="card"><div class="muted">Лайки</div><div style="font-size:30px;font-weight:700">{{ "{:,}".format(totals.likes).replace(",", " ") }}</div></div>
+  <div class="card"><div class="muted">Комментарии</div><div style="font-size:30px;font-weight:700">{{ "{:,}".format(totals.comments).replace(",", " ") }}</div></div>
+  <div class="card"><div class="muted">Опубликовано клипов</div><div style="font-size:30px;font-weight:700">{{published}}</div></div>
+</div>
+{% if plat %}
+<div class="grid">
+  {% for k, v in plat.items() %}
+  <div class="card"><b>{{ platform_names.get(k, k) }}</b><div class="muted">{{ "{:,}".format(v.views).replace(",", " ") }} просмотров · {{v.clips}} клип(ов)</div></div>
+  {% endfor %}
+</div>
+{% endif %}
+<h2>Клипы по просмотрам</h2>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr><th></th><th>Клип</th><th>Просмотры</th><th>Лайки</th><th>Комм.</th><th>Площадки</th><th>Обновлено</th></tr>
+  {% for c in clips %}
+  <tr>
+    <td style="width:46px"><img src="/clips/{{c.id}}/thumb" style="width:40px;border-radius:4px" onerror="this.remove()"></td>
+    <td>{{c.title}}</td>
+    <td><b>{{ "{:,}".format(c.views).replace(",", " ") }}</b></td><td>{{c.likes}}</td><td>{{c.comments}}</td>
+    <td class="muted" style="font-size:12px">{% for p, v in c.platforms.items() %}{{ platform_names.get(p,p) }}: {{v}}<br>{% endfor %}</td>
+    <td class="muted">{{c.updated|dt}}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">Пока нет данных. Статистика появится после публикации клипов через сайт.
+    Если соцсеть была подключена до появления статистики — переподключи её в Профиле (нужно новое разрешение на чтение просмотров).</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

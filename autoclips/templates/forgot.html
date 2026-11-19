@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:400px;margin:40px auto">
+  <form class="card" method="post" action="/forgot">
+    <h1 style="margin-bottom:12px">Восстановление пароля</h1>
+    {% if sent %}
+      <div class="msg">Если такой email зарегистрирован, мы отправили на него ссылку для смены пароля. Проверь «Входящие» и «Спам».</div>
+    {% elif not mail_ok %}
+      <div class="msg" style="border-color:var(--warn)">Отправка писем ещё не настроена. Напиши администратору сервиса.</div>
+    {% endif %}
+    <label>Email</label><input type="text" name="email" required autocomplete="email" inputmode="email">
+    <p><button style="width:100%;padding:11px">Прислать ссылку</button></p>
+    <div class="muted" style="text-align:center"><a href="/login" style="color:#c4a8ff">Вернуться ко входу</a></div>
+  </form>
+</div>
+{% endblock %}

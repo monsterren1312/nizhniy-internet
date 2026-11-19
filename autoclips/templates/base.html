@@ -48,7 +48,7 @@ code{background:#111118;padding:1px 5px;border-radius:4px}
 <nav>
   <a class="logo" href="{{ '/app' if user else '/' }}" style="color:var(--text);padding:0">🎬 {{site}}</a>
   {% if user %}
-    {% for href,name in [("/app","Мои видео"),("/presets","Шаблоны"),("/library","Шрифты · Медиа · Голоса"),("/autopilot","Автопилот"),("/settings","Профиль")] + ([("/admin","Админка")] if user.is_admin else []) %}
+    {% for href,name in [("/app","Мои видео"),("/presets","Шаблоны"),("/library","Шрифты · Медиа · Голоса"),("/autopilot","Автопилот"),("/stats","Статистика"),("/settings","Профиль")] + ([("/admin","Админка")] if user.is_admin else []) %}
     <a href="{{href}}" class="{% if path.startswith(href) %}on{% endif %}">{{name}}</a>
     {% endfor %}
     <span style="flex:1"></span>

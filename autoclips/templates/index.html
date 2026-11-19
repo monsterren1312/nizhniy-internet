@@ -9,6 +9,10 @@
 .clip input,.clip textarea{font-size:13px;padding:6px 8px;margin-bottom:6px}
 .pub{font-size:12px;color:var(--muted);word-break:break-all}
 .job{margin-top:14px}
+.pbar{height:8px;background:#111118;border-radius:99px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+.pbar div{height:100%;background:linear-gradient(90deg,#9147ff,#ff4f8b);transition:width .5s}
+.pbar.live div{width:30%;animation:slide 1.6s infinite ease-in-out}
+@keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
 </style>{% endblock %}
 {% block content %}
 <div class="grid">
@@ -67,6 +71,14 @@
     </div>
   </div>
   <div class="muted" style="margin-top:6px">{{j.progress}}</div>
+  {% if j.status == "running" and j.pct is not none and j.pct >= 0 %}
+  <div class="pbar"><div style="width:{{ j.pct|round(0) }}%"></div></div>
+  <div class="muted" style="font-size:12px">{{ j.pct|round(0)|int }}%{% if j.eta and j.eta > 0 %} · осталось ~{{ (j.eta / 60)|round(0, 'ceil')|int }} мин{% endif %}</div>
+  {% elif j.status == "running" %}
+  <div class="pbar live"><div></div></div>
+  {% elif j.status == "queued" and j.position %}
+  <div class="muted" style="font-size:12px">Место в очереди: {{j.position}}{% if usage and usage.plan == 'free' %} · <a href="/pricing" style="color:#c4a8ff">на платных тарифах очередь быстрее</a>{% endif %}</div>
+  {% endif %}
   {% if j.error %}<div style="color:var(--err);font-size:13px;margin-top:6px">{{j.error}}</div>{% endif %}
   {% if j.clips %}
   <div class="clips">
@@ -96,6 +108,8 @@
         </form>
         <div class="row" style="margin-top:6px">
           <a class="btn ghost small" href="/clips/{{c.id}}/video" download>Скачать</a>
+          {% if c.cover %}<a class="btn ghost small" href="/clips/{{c.id}}/cover" download title="Обложка с заголовком">Обложка</a>{% endif %}
+          {% if c.meta and c.meta.transcript %}<a class="btn ghost small" href="/clips/{{c.id}}/editor">✂️ Редактор</a>{% endif %}
           {% if c.status=="ready" %}<form method="post" action="/clips/{{c.id}}/reject"><button class="danger small">Пропустить</button></form>{% endif %}
         </div>
         {% for p,res in c.published.items() %}<div class="pub">{{p}}: {{res}}</div>{% endfor %}

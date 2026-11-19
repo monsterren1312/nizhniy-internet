@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:400px;margin:40px auto">
+  {% if valid %}
+  <form class="card" method="post" action="/reset/{{token}}">
+    <h1 style="margin-bottom:12px">Новый пароль</h1>
+    {% if error %}<div class="msg" style="border-color:var(--err);background:#3b1d1d">{{error}}</div>{% endif %}
+    <label>Новый пароль</label><input type="password" name="password" required minlength="8" autocomplete="new-password">
+    <div class="hint">Минимум 8 символов</div>
+    <p><button style="width:100%;padding:11px">Сохранить и войти</button></p>
+  </form>
+  {% else %}
+  <div class="card"><h1>Ссылка устарела</h1><p class="muted">Ссылка действует 1 час и только один раз.</p>
+    <a class="btn" href="/forgot">Запросить новую</a></div>
+  {% endif %}
+</div>
+{% endblock %}

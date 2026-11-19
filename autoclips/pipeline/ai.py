@@ -44,14 +44,21 @@ def client():
     return _client
 
 
-def _claude_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+def _claude_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high", images=None):
     """Структурированный ответ Claude (с автоматическим fallback-ом модели при отказе)."""
     import anthropic
+    import base64
+    content = []
+    for caption, data in images or []:
+        content.append({"type": "text", "text": caption})
+        content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                    "data": base64.standard_b64encode(data).decode()}})
+    content.append({"type": "text", "text": user})
     kwargs = dict(
         model=config.CLAUDE_MODEL,
         max_tokens=32000,
         system=system,
-        messages=[{"role": "user", "content": user}],
+        messages=[{"role": "user", "content": content}],
         output_format=schema,
         output_config={"effort": effort},
     )
@@ -75,12 +82,18 @@ class QuotaExceeded(Exception):
     pass
 
 
-def _gemini_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+def _gemini_parse(system: str, user: str, schema: type[BaseModel], effort: str = "high", images=None):
+    import base64
     schema_txt = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+    parts = []
+    for caption, data in images or []:
+        parts.append({"text": caption})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}})
+    parts.append({"text": user + "\n\nОтветь строго одним JSON-объектом по этой JSON-схеме, без пояснений:\n"
+                  + schema_txt})
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": user + "\n\nОтветь строго одним JSON-объектом по этой "
-                                                         "JSON-схеме, без пояснений:\n" + schema_txt}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
     }
     last = None
@@ -109,7 +122,7 @@ def _gemini_parse(system: str, user: str, schema: type[BaseModel], effort: str =
     raise RuntimeError(f"Gemini недоступен: {last}")
 
 
-def _llm(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
+def _llm(system: str, user: str, schema: type[BaseModel], effort: str = "high", images=None):
     """Пробует Gemini → Claude. Если ни один не сработал — QuotaExceeded/RuntimeError (тогда builtin)."""
     errors = []
     for prov in providers():
@@ -118,7 +131,7 @@ def _llm(system: str, user: str, schema: type[BaseModel], effort: str = "high"):
         if _cooldown.get(prov, 0) > time.time():
             continue
         try:
-            return (_gemini_parse if prov == "gemini" else _claude_parse)(system, user, schema, effort)
+            return (_gemini_parse if prov == "gemini" else _claude_parse)(system, user, schema, effort, images)
         except QuotaExceeded as e:
             _cooldown[prov] = time.time() + 15 * 60
             errors.append(str(e))
@@ -139,6 +152,7 @@ class Highlight(BaseModel):
     end: float = Field(description="Конец клипа, секунды")
     score: int = Field(description="Насколько вирусный момент, 1-10")
     hook: str = Field(description="Короткий цепляющий заголовок на экране, по-русски, до 50 символов, БЕЗ эмодзи")
+    alt_hooks: list[str] = Field(description="2 альтернативных варианта заголовка в другом стиле, до 50 символов, без эмодзи")
     title: str = Field(description="Название ролика для YouTube Shorts, по-русски, до 90 символов")
     description: str = Field(description="Подпись к посту для TikTok/Instagram по-русски, 1-2 предложения")
     hashtags: list[str] = Field(description="5-8 хэштегов без #")
@@ -241,3 +255,72 @@ def translate(tr: dict, target: str = "ru", batch: int = 150) -> Translation:
         meta = meta or res
     meta.segments = [TranslatedSeg(i=i, ru=all_ru.get(i, segs[i]["text"])) for i in range(len(segs))]
     return meta
+
+
+# ---------- 3. Визуальная проверка кандидатов (ИИ смотрит кадры) ----------
+
+class VisualPick(BaseModel):
+    i: int = Field(description="Номер кандидата")
+    visual: int = Field(description="Насколько интересно это выглядит в кадре, 1-10")
+    hook: str = Field(description="Лучший заголовок с учётом увиденного, до 50 символов, без эмодзи")
+
+
+class VisualRerank(BaseModel):
+    picks: list[VisualPick] = Field(description="Лучшие кандидаты, от лучшего к худшему")
+
+
+VISUAL_SYSTEM = """Ты — продюсер вирусных вертикальных роликов. Тебе показывают кандидатов в клипы:
+для каждого — 3 кадра (начало, середина, конец), что говорят и черновой заголовок.
+Оцени, насколько момент цепляет ВИЗУАЛЬНО: эмоции на лице, экшен, неожиданность, красивая картинка.
+Скучные кадры (меню, загрузка, пустой экран, статичная картинка) — низкая оценка.
+Выбери лучших и при необходимости улучши заголовок по тому, что видно на кадрах."""
+
+
+def _frame(video, t: float) -> bytes | None:
+    import subprocess
+    p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, t):.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=384:-2", "-f", "image2", "-c:v", "mjpeg", "-q:v", "6", "-"],
+                       capture_output=True)
+    return p.stdout or None
+
+
+def visual_rerank(video, cands: list, n: int, context: str = "") -> list:
+    """Если доступен ИИ с «зрением» (Gemini/Claude) — смотрит кадры кандидатов и выбирает лучших n.
+    Без ИИ просто возвращает первых n по оценке."""
+    if len(cands) <= 1 or not _use_llm():
+        return cands[:n]
+    images, lines = [], []
+    for i, c in enumerate(cands[:12]):
+        mid = (c.start + c.end) / 2
+        for label, t in (("начало", c.start + 1), ("середина", mid), ("конец", c.end - 1.5)):
+            data = _frame(video, t)
+            if data:
+                images.append((f"Кандидат {i}, {label}:", data))
+        lines.append(f"Кандидат {i}: {c.start:.0f}-{c.end:.0f}с, оценка по тексту {c.score}/10, "
+                     f"заголовок «{c.hook}». {c.description[:200]}")
+    if not images:
+        return cands[:n]
+    user = (f"{context}\nНужно выбрать {n} лучших.\n" + "\n".join(lines))
+    try:
+        res = _llm(VISUAL_SYSTEM, user, VisualRerank, effort="medium", images=images)
+    except Exception as e:
+        log.warning("Визуальная проверка недоступна: %s", e)
+        return cands[:n]
+    out, used = [], set()
+    for p in res.picks:
+        if 0 <= p.i < len(cands) and p.i not in used:
+            c = cands[p.i].model_copy()
+            c.score = max(1, min(10, round((c.score + p.visual) / 2)))
+            if p.hook and p.hook.strip() and p.hook.strip() != c.hook:
+                c.alt_hooks = [c.hook, *c.alt_hooks][:3]
+                c.hook = p.hook.strip()[:60]
+            out.append(c)
+            used.add(p.i)
+        if len(out) >= n:
+            break
+    for i, c in enumerate(cands):          # если ИИ вернул меньше — добираем по тексту
+        if len(out) >= n:
+            break
+        if i not in used:
+            out.append(c)
+    return out

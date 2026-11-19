@@ -30,7 +30,8 @@ AI_PROVIDER = os.environ.get("AI_PROVIDER", "auto")          # auto | gemini | c
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODELS = [m.strip() for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-2.5-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
-WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")      # tiny/base/small/medium/large-v3
+# large-v3-turbo — почти как large-v3 по точности, но в ~6 раз быстрее. На слабом CPU можно поставить small.
+WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "large-v3-turbo")  # tiny/base/small/medium/large-v3/large-v3-turbo
 WHISPER_DEVICE = os.environ.get("WHISPER_DEVICE", "auto")      # cpu / cuda / auto
 
 # Длина куска при записи live-стрима, мин
@@ -93,3 +94,17 @@ WORKERS = int(os.environ.get("WORKERS", "3"))                 # одноврем
 WATCH_INTERVAL_MIN = int(os.environ.get("WATCH_INTERVAL_MIN", "3"))
 KEEP_SOURCES_DAYS = int(os.environ.get("KEEP_SOURCES_DAYS", "2"))
 KEEP_CLIPS_DAYS = int(os.environ.get("KEEP_CLIPS_DAYS", "30"))  # готовые клипы удаляются через N дней (0 = никогда)
+
+# --- Почта (восстановление пароля, уведомления). Бесплатно: Brevo (300 писем/день) или Resend ---
+SMTP_HOST = os.environ.get("SMTP_HOST", "")          # smtp-relay.brevo.com / smtp.resend.com
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
+SMTP_USER = os.environ.get("SMTP_USER", "")
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD", "")
+SMTP_FROM = os.environ.get("SMTP_FROM", "")          # AutoClips <noreply@твой-домен>
+
+# --- Рост ---
+TRIAL_DAYS = int(os.environ.get("TRIAL_DAYS", "3"))               # пробный Pro новым пользователям
+REF_FRIEND_DAYS = int(os.environ.get("REF_FRIEND_DAYS", "7"))     # Pro другу по реф-ссылке (вместо пробных 3)
+REF_INVITER_DAYS = int(os.environ.get("REF_INVITER_DAYS", "7"))   # бонус пригласившему
+REF_MAX_REWARDS = int(os.environ.get("REF_MAX_REWARDS", "20"))    # максимум наград одному человеку
+STATS_REFRESH_HOURS = int(os.environ.get("STATS_REFRESH_HOURS", "6"))

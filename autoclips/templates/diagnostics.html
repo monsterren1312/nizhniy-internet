@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}{% if st.running %}<meta http-equiv="refresh" content="4">{% endif %}
+<style>
+.diag td{vertical-align:top}
+.ic{font-size:18px;width:28px}
+.fix{font-size:13px;color:#ffd38a;margin-top:2px}
+</style>{% endblock %}
+{% block content %}
+<a href="/admin" class="muted">← Админка</a>
+<div class="row" style="align-items:center;justify-content:space-between;margin-top:8px">
+  <div style="flex:3"><h1>🩺 Диагностика</h1>
+    <div class="muted">Проверяет, всё ли готово к работе: видео, ИИ, озвучку, оплату, почту и соцсети.</div></div>
+  <form method="post" action="/admin/diagnostics" style="flex:0 0 auto"><button {% if st.running %}disabled{% endif %}>{{ "Проверяю…" if st.running else "▶ Запустить проверку" }}</button></form>
+</div>
+{% if st.results %}
+<div class="grid">
+  <div class="card"><span style="font-size:26px">✅ {{counts.ok}}</span><div class="muted">работает</div></div>
+  <div class="card"><span style="font-size:26px">⚠️ {{counts.warn}}</span><div class="muted">желательно настроить</div></div>
+  <div class="card"><span style="font-size:26px">❌ {{counts.fail}}</span><div class="muted">нужно исправить</div></div>
+</div>
+{% for g, rows in groups.items() %}
+<h2>{{g}}</h2>
+<div class="card"><table class="diag">
+  {% for r in rows %}
+  <tr><td class="ic">{{ {"ok":"✅","warn":"⚠️","fail":"❌"}[r.status] }}</td>
+    <td><b>{{r.name}}</b><div class="muted" style="font-size:13px;word-break:break-all">{{r.detail}}</div>
+      {% if r.status != "ok" and r.fix %}<div class="fix">👉 {{r.fix}}</div>{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endfor %}
+{% if st.running %}<div class="muted" style="margin-top:10px">⏳ Проверка идёт… (первый запуск распознавания речи может скачивать модель несколько минут)</div>
+{% else %}<div class="muted" style="margin-top:10px">Проверено: {{st.finished|dt}}</div>{% endif %}
+{% elif st.running %}<div class="msg">⏳ Проверка запущена…</div>
+{% else %}<div class="card muted" style="margin-top:16px">Нажми «Запустить проверку». Это займёт от 10 секунд до пары минут.</div>{% endif %}
+{% endblock %}

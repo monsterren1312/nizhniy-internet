@@ -25,6 +25,7 @@
     <label>ElevenLabs API key (необязательно)</label>
     <input type="password" name="eleven_key" value="{{user.eleven_key}}" autocomplete="off" placeholder="для премиум-голосов и клона своего голоса">
     <div class="hint">Ключ берётся на elevenlabs.io → Profile → API Keys. Оплата ElevenLabs — по твоему тарифу у них.</div>
+    <label class="chk" style="margin-top:12px"><input type="checkbox" name="notify_email" {% if user.notify_email %}checked{% endif %}> Присылать письмо, когда клипы готовы</label>
     <p><button>Сохранить</button></p>
     <div class="muted">Лимит: {% if usage.limit is none %}без ограничений{% else %}{{usage.limit}} мин видео в сутки, использовано {{usage.used}}{% endif %}</div>
   </form>

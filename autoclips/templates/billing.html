@@ -13,6 +13,18 @@
 {% include "_plans.html" %}
 {% if not pay_enabled %}<div class="msg">Оплата ещё не подключена — напиши администратору сервиса.</div>{% endif %}
 
+<h2 style="margin-top:24px">🎁 Пригласи друга</h2>
+<div class="card">
+  <div>Друг получит <b>Pro на {{ref_friend_days}} дн.</b>, а ты — <b>+{{ref_inviter_days}} дн.</b> своего тарифа (или Pro), как только друг обработает первое видео.</div>
+  <div class="row" style="margin-top:10px;flex-wrap:nowrap">
+    <input type="text" id="reflink" value="{{ref_link}}" readonly style="flex:3">
+    <button type="button" class="ghost" style="flex:0 0 auto" onclick="navigator.clipboard.writeText(document.getElementById('reflink').value);this.textContent='Скопировано ✓'">Копировать</button>
+  </div>
+  <div class="muted" style="margin-top:8px">Приглашено: {{refs|length}} · бонусов получено: {{ref_rewards}} из {{ref_max}}</div>
+  {% if refs %}<table style="margin-top:8px">{% for r in refs[:20] %}<tr><td>{{r.name or r.email.split('@')[0]}}</td><td class="muted">{{r.created|dt}}</td>
+    <td>{{ {1:"✅ бонус начислен", 2:"— без бонуса"}.get(r.ref_rewarded, "⏳ ждём первое видео") }}</td></tr>{% endfor %}</table>{% endif %}
+</div>
+
 <h2 style="margin-top:24px">История платежей</h2>
 <div class="card">
 <table>

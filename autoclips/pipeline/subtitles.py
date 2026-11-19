@@ -109,3 +109,24 @@ def build_ass(path: Path, segments: list[dict], duration: float, preset: dict, h
         out.append(f"Dialogue: {layer},{_ts(st)},{_ts(en)},{sty},,0,0,0,,{text}\n")
     path.write_text("".join(out), encoding="utf-8")
     return path
+
+
+def build_cover_ass(path: Path, hook: str, preset: dict, w: int = 1080, h: int = 1920) -> Path:
+    """Крупный заголовок по центру для обложки (+ водяной знак, если есть)."""
+    HK = preset["hook"]
+    k = min(w, h) / 1080
+    text = _esc(hook or preset.get("name", ""))
+    size = int((120 if len(text) < 24 else 96 if len(text) < 40 else 78) * k)
+    styles = [_style("Cover", HK["font"], size, color(HK["color"]), color(HK["color"]), color(HK["bg"]),
+                     color(HK["bg"]), 3, 26 * k, 0, 5, 0, ml=int(w * 0.07), mr=int(w * 0.07))]
+    ev = [f"Dialogue: 1,{_ts(0)},{_ts(10)},Cover,,0,0,0,,{text}\n"]
+    if preset.get("_watermark"):
+        styles.append(_style("WM", "DejaVu Sans", int(34 * k), color("#FFFFFF", 0x60), color("#FFFFFF", 0x60),
+                             color("#000000", 0xA0), color("#000000", 0xA0), 1, 2, 0, 9, int(h * 0.035),
+                             mr=int(w * 0.04)))
+        ev.append(f"Dialogue: 3,{_ts(0)},{_ts(10)},WM,,0,0,0,,{_esc(preset['_watermark'])}\n")
+    path.write_text(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {w}\nPlayResY: {h}\nWrapStyle: 0\n"
+                    f"ScaledBorderAndShadow: yes\n\n[V4+ Styles]\n{STYLE_FMT}\n" + "\n".join(styles) +
+                    "\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+                    + "".join(ev), encoding="utf-8")
+    return path

@@ -19,7 +19,7 @@ CHUNK = 10 * 1024 * 1024
 def auth_url(redirect_uri: str, state: str) -> str:
     return "https://www.tiktok.com/v2/auth/authorize/?" + urlencode({
         "client_key": config.TIKTOK_CLIENT_KEY, "response_type": "code",
-        "scope": "user.info.basic,video.publish,video.upload",
+        "scope": "user.info.basic,video.publish,video.upload,video.list",
         "redirect_uri": redirect_uri, "state": state,
     })
 
@@ -85,7 +85,12 @@ def publish(uid: int, video: Path, title: str, description: str, hashtags: list[
                           json={"publish_id": publish_id}, timeout=30).json()
         status = s.get("data", {}).get("status")
         if status == "PUBLISH_COMPLETE":
-            return f"tiktok:{publish_id}"
+            ids = s["data"].get("publicaly_available_post_id") or []
+            return f"tiktok-video:{ids[0]}" if ids else f"tiktok:{publish_id}"
         if status == "FAILED":
             raise RuntimeError(f"TikTok: {s['data'].get('fail_reason')}")
     return f"tiktok:{publish_id} (обрабатывается)"
+
+
+def post_id(result: str) -> str | None:
+    return result.split(":", 1)[1] if result.startswith("tiktok-video:") else None

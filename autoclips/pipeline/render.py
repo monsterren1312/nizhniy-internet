@@ -23,9 +23,13 @@ def _ass_filter(ass: Path) -> str:
     return f"ass='{_esc_path(ass)}':fontsdir='{_esc_path(FONTS_DIR)}'"
 
 
-def _layout(mode: str, L: dict, w: int, h: int) -> str:
+def _layout(mode: str, L: dict, w: int, h: int, track=None) -> str:
     z = max(100, L.get("zoom", 100)) / 100
     zoom = f",scale=iw*{z}:ih*{z},crop=iw/{z}:ih/{z}" if z > 1 else ""
+    if mode == "crop" and track:
+        from .reframe import crop_x_expr
+        hz = int(h * z) // 2 * 2
+        return f"[0:v]scale=-2:{hz},crop={w}:{h}:'{crop_x_expr(track, str(w))}':(ih-{h})/2[base]"
     if mode == "original":
         return f"[0:v]scale=trunc(iw/2)*2:trunc(ih/2)*2{zoom}[base]"
     if mode == "crop":
@@ -62,7 +66,7 @@ def _window(start: float, end: float, dur: float) -> tuple[float, float]:
 
 def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: Path | None,
             has_audio: bool, dub: Path | None = None, src_size: tuple[int, int] = (1920, 1080),
-            user_id=None) -> Path:
+            user_id=None, track=None) -> Path:
     MEDIA_DIR = media_dir(user_id)
     L = preset["layout"]
     mode = L["mode"]
@@ -95,7 +99,7 @@ def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: P
         music_i, idx = idx, idx + 1
 
     # ---- видео ----
-    vf = [_layout(mode, L, w, h)]
+    vf = [_layout(mode, L, w, h, track)]
     cur = "base"
     for n, (i, b) in enumerate(banner_inputs):
         bw = int(w * b["size"] / 100) // 2 * 2
@@ -153,6 +157,27 @@ def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: P
 def thumbnail(video: Path, out: Path, at: float = 1.0) -> Path:
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at:.2f}", "-i", video, "-frames:v", "1",
          "-vf", "scale=360:-2", out])
+    return out
+
+
+def cover(src: Path, out: Path, preset: dict, at: float, hook: str, src_size, user_id=None,
+          cx: float | None = None) -> Path:
+    """Обложка клипа: кадр в оформлении шаблона + крупный заголовок по центру."""
+    import copy
+    from .subtitles import build_cover_ass
+    p = copy.deepcopy(preset)
+    p["progress"]["enabled"] = False
+    p["music"]["file"] = ""
+    vertical = p["layout"]["mode"] != "original"
+    w, h = (W, H) if vertical else (src_size[0] // 2 * 2, src_size[1] // 2 * 2)
+    ass = out.with_suffix(".ass")
+    build_cover_ass(ass, hook, p, w, h)
+    tmp = out.with_suffix(".tmp.mp4")
+    compose(src, tmp, p, at, 0.6, ass, False, src_size=src_size, user_id=user_id,
+            track=[(0.0, cx), (1.0, cx)] if cx is not None else None)
+    run(["ffmpeg", "-y", "-v", "error", "-ss", "0.3", "-i", tmp, "-frames:v", "1", "-q:v", "3", out])
+    tmp.unlink(missing_ok=True)
+    ass.unlink(missing_ok=True)
     return out
 
 

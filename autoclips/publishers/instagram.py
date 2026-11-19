@@ -17,7 +17,8 @@ GRAPH = "https://graph.instagram.com/v21.0"
 def auth_url(redirect_uri: str, state: str) -> str:
     return "https://www.instagram.com/oauth/authorize?" + urlencode({
         "client_id": config.INSTAGRAM_APP_ID, "redirect_uri": redirect_uri, "response_type": "code",
-        "scope": "instagram_business_basic,instagram_business_content_publish", "state": state,
+        "scope": "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_insights",
+        "state": state,
     })
 
 
@@ -81,3 +82,7 @@ def publish(uid: int, video: Path, title: str, description: str, hashtags: list[
                       timeout=60)
     p.raise_for_status()
     return f"instagram:{p.json()['id']}"
+
+
+def post_id(result: str) -> str | None:
+    return result.split(":", 1)[1] if result.startswith("instagram:") else None

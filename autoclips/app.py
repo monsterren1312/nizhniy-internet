@@ -16,9 +16,13 @@ import auth
 import billing
 import config
 import db
+import diagnostics
+import emailer
 import jobs
 import presets
+import referrals
 import scheduler
+import stats
 from pipeline import fonts, media, render, subtitles, tts
 from publishers import PLATFORMS, accounts
 
@@ -49,6 +53,7 @@ def _startup():
     jobs.start_workers()
     scheduler.start()
     billing.start()
+    stats.start()
     threading.Thread(target=fonts.ensure_defaults, daemon=True).start()
 
 
@@ -132,7 +137,9 @@ def _own_clip(clip_id: int, user: dict) -> dict:
 # ================= Публичные страницы и вход =================
 
 @app.get("/", response_class=HTMLResponse)
-def landing(request: Request):
+def landing(request: Request, ref: str = ""):
+    if ref:
+        request.session["ref"] = ref[:20]
     user = auth.current_user(request)
     if user:
         return back("/app")
@@ -145,8 +152,19 @@ def login_page(request: Request, next: str = "/app"):
 
 
 @app.get("/register", response_class=HTMLResponse)
-def register_page(request: Request):
-    return page(request, "auth.html", mode="register", next="/app", signup=config.ALLOW_SIGNUP)
+def register_page(request: Request, ref: str = ""):
+    if ref:
+        request.session["ref"] = ref[:20]
+    inviter = db.user_by_ref(request.session.get("ref", "")) if request.session.get("ref") else None
+    return page(request, "auth.html", mode="register", next="/app", signup=config.ALLOW_SIGNUP,
+                invited=bool(inviter), trial_days=config.REF_FRIEND_DAYS if inviter else config.TRIAL_DAYS)
+
+
+@app.get("/r/{code}")
+def ref_link(request: Request, code: str):
+    """Реферальная ссылка: запоминаем, кто пригласил, и ведём на регистрацию."""
+    request.session["ref"] = code[:20]
+    return back("/register")
 
 
 def _safe_next(n: str) -> str:
@@ -181,12 +199,67 @@ def do_register(request: Request, email: str = Form(...), password: str = Form(.
         try:
             u = auth.register(email, password, name)
             _ensure_preset(u["id"])
+            referrals.on_register(u, request.session.pop("ref", None), ip)
             request.session["uid"] = u["id"]
-            return back("/app", "Добро пожаловать! Вставь ссылку на стрим или видео и нажми «Запустить».")
+            u = db.get_user(u["id"])
+            gift = (f" Тебе включён Pro на {round((u['plan_until'] - time.time()) / 86400)} дн. — бесплатно."
+                    if billing.active_plan(u) == "pro" else "")
+            return back("/app", "Добро пожаловать!" + gift + " Вставь ссылку на стрим или видео и нажми «Запустить».")
         except ValueError as e:
             err = str(e)
     return page(request, "auth.html", mode="register", next="/app", error=err, email=email, name=name,
-                signup=config.ALLOW_SIGNUP)
+                signup=config.ALLOW_SIGNUP, trial_days=config.TRIAL_DAYS)
+
+
+def _reset_serializer():
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(config.SECRET_KEY, salt="password-reset")
+
+
+@app.get("/forgot", response_class=HTMLResponse)
+def forgot_page(request: Request):
+    return page(request, "forgot.html", sent=False, mail_ok=emailer.enabled())
+
+
+@app.post("/forgot", response_class=HTMLResponse)
+def forgot(request: Request, email: str = Form(...)):
+    ip = request.client.host if request.client else "?"
+    if not auth.rate_limited(f"forgot:{ip}", limit=5, window=3600):
+        u = db.user_by_email(email.strip())
+        if u and not u["blocked"]:
+            # хвост хэша пароля в токене: после смены пароля ссылка перестаёт работать
+            token = _reset_serializer().dumps({"uid": u["id"], "h": u["pw_hash"][-16:]})
+            base = config.PUBLIC_BASE_URL or str(request.base_url).rstrip("/")
+            emailer.password_reset(u, f"{base}/reset/{token}")
+    # одинаковый ответ, чтобы нельзя было проверять, какие email зарегистрированы
+    return page(request, "forgot.html", sent=True, mail_ok=emailer.enabled())
+
+
+def _reset_user(token: str):
+    from itsdangerous import BadData
+    try:
+        data = _reset_serializer().loads(token, max_age=3600)
+    except BadData:
+        return None
+    u = db.get_user(data.get("uid"))
+    return u if u and u["pw_hash"][-16:] == data.get("h") else None
+
+
+@app.get("/reset/{token}", response_class=HTMLResponse)
+def reset_page(request: Request, token: str):
+    return page(request, "reset.html", token=token, valid=bool(_reset_user(token)))
+
+
+@app.post("/reset/{token}", response_class=HTMLResponse)
+def reset(request: Request, token: str, password: str = Form(...)):
+    u = _reset_user(token)
+    if not u:
+        return page(request, "reset.html", token=token, valid=False)
+    if len(password) < 8:
+        return page(request, "reset.html", token=token, valid=True, error="Пароль должен быть не короче 8 символов")
+    db.update_user(u["id"], pw_hash=auth.hash_password(password))
+    request.session["uid"] = u["id"]
+    return back("/app", "Пароль изменён")
 
 
 @app.get("/logout")
@@ -207,8 +280,10 @@ def dashboard(request: Request, user=U):
     _ensure_preset(user["id"])
     js = db.list_jobs(user["id"], 40)
     for j in js:
-        j["clips"] = db.clips_for(j["id"])
+        j["clips"] = db.clips_for(j["id"]) if j["kind"] != "rerender" else []
         j["preset_name"] = j["options"].get("preset", {}).get("name", "")
+        j["position"] = jobs.queue_position(j["id"]) if j["status"] == "queued" else 0
+    js = [j for j in js if j["kind"] != "rerender" or j["status"] in ("queued", "running", "error")]
     return page(request, "index.html", user, jobs=js, presets=db.list_presets(user["id"]),
                 running=any(j["status"] in ("queued", "running") for j in js))
 
@@ -283,7 +358,7 @@ def retry_job(job_id: int, user=U):
     except jobs.QuotaError as e:
         return back("/app", str(e))
     db.update_job(job_id, status="queued", error=None, progress="Повтор")
-    jobs._q.put(job_id)
+    jobs.enqueue(job_id)
     return back("/app")
 
 
@@ -334,6 +409,88 @@ def publish(clip_id: int, user=U, platforms: list[str] = Form([]), when: str = F
         return back("/app", "Добавлено в очередь публикаций")
     threading.Thread(target=jobs.publish_clip, args=(clip_id, platforms), daemon=True).start()
     return back("/app", "Публикуем… результат появится под клипом через минуту")
+
+
+@app.get("/clips/{clip_id}/cover")
+def clip_cover(clip_id: int, user=U):
+    c = _own_clip(clip_id, user)
+    if not c.get("cover") or not Path(c["cover"]).exists():
+        raise HTTPException(404)
+    return FileResponse(c["cover"], media_type="image/jpeg", filename=f"cover_{clip_id}.jpg")
+
+
+# ---------- редактор клипа ----------
+
+def _editor_ctx(clip: dict) -> dict:
+    import json as _json
+    meta = clip.get("meta") or {}
+    tr_path = Path(meta.get("transcript", ""))
+    src_ok = Path(meta.get("src", "")).exists() and tr_path.exists()
+    segs = []
+    if tr_path.exists():
+        tr = _json.loads(tr_path.read_text(encoding="utf-8"))
+        texts, over = meta.get("texts") or {}, meta.get("overrides") or {}
+        lo, hi = clip["start"] - 60, clip["end_"] + 60
+        for i, sg in enumerate(tr["segments"]):
+            if sg["end"] < lo or sg["start"] > hi:
+                continue
+            k = str(i)
+            segs.append({"idx": i, "start": sg["start"], "end": sg["end"],
+                         "text": over.get(k, texts.get(k, sg["text"])), "orig": sg["text"],
+                         "inside": sg["end"] > clip["start"] and sg["start"] < clip["end_"]})
+    return {"meta": meta, "segs": segs, "src_ok": src_ok,
+            "duration": meta.get("duration") or clip["end_"], "hooks": meta.get("hooks") or []}
+
+
+@app.get("/clips/{clip_id}/editor", response_class=HTMLResponse)
+def clip_editor(request: Request, clip_id: int, user=U):
+    c = _own_clip(clip_id, user)
+    j = db.get_job(c["job_id"])
+    busy = any(x["kind"] == "rerender" and x["status"] in ("queued", "running")
+               and x["options"].get("clip_id") == clip_id for x in db.list_jobs(user["id"], 30))
+    return page(request, "editor.html", user, c=c, job=j, busy=busy, ts=int(time.time()), **_editor_ctx(c))
+
+
+@app.post("/clips/{clip_id}/editor")
+async def clip_editor_save(request: Request, clip_id: int, user=U):
+    c = _own_clip(clip_id, user)
+    form = await request.form()
+    ctx = _editor_ctx(c)
+    if not ctx["src_ok"]:
+        return back(f"/clips/{clip_id}/editor", "Исходное видео уже удалено — перемонтаж недоступен")
+    try:
+        start = max(0.0, float(form.get("start", c["start"])))
+        end = min(float(ctx["duration"]), float(form.get("end", c["end_"])))
+    except ValueError:
+        return back(f"/clips/{clip_id}/editor", "Неверное время")
+    if end - start < 3 or end - start > 180:
+        return back(f"/clips/{clip_id}/editor", "Клип должен быть от 3 до 180 секунд")
+    hook = (form.get("hook_custom") or form.get("hook") or c["hook"]).strip()[:80]
+    meta = dict(ctx["meta"])
+    texts, over = meta.get("texts") or {}, dict(meta.get("overrides") or {})
+    for sg in ctx["segs"]:
+        k = str(sg["idx"])
+        val = form.get(f"seg_{sg['idx']}")
+        if val is None:
+            continue
+        val = val.strip()[:300]
+        base = texts.get(k, sg["orig"])
+        if val and val != base:
+            over[k] = val
+        else:
+            over.pop(k, None)
+    meta["overrides"] = over
+    db.update_clip(clip_id, start=round(start, 2), end_=round(end, 2), hook=hook, meta=meta,
+                   title=(form.get("title") or c["title"])[:200])
+    try:
+        jobs.check_quota(user)
+    except jobs.QuotaError as e:
+        return back(f"/clips/{clip_id}/editor", f"Сохранено, но перемонтаж не запущен: {e}")
+    job = db.get_job(c["job_id"])
+    jid = db.create_job(user["id"], "rerender", f"clip:{clip_id}",
+                        {"preset": job["options"].get("preset"), "clip_id": clip_id})
+    jobs.enqueue(jid)
+    return back(f"/clips/{clip_id}/editor", "Перемонтирую… обычно это занимает до минуты")
 
 
 @app.post("/clips/{clip_id}/reject")
@@ -614,8 +771,9 @@ def settings_page(request: Request, user=U):
 
 
 @app.post("/settings")
-def settings_save(user=U, name: str = Form(""), eleven_key: str = Form("")):
-    db.update_user(user["id"], name=name.strip()[:60] or user["name"], eleven_key=eleven_key.strip())
+def settings_save(user=U, name: str = Form(""), eleven_key: str = Form(""), notify_email: bool = Form(False)):
+    db.update_user(user["id"], name=name.strip()[:60] or user["name"], eleven_key=eleven_key.strip(),
+                   notify_email=int(notify_email))
     return back("/settings", "Сохранено")
 
 
@@ -681,8 +839,13 @@ def pricing(request: Request):
 
 @app.get("/billing", response_class=HTMLResponse)
 def billing_page(request: Request, user=U):
+    code = referrals.ensure_code(user)
+    base = config.PUBLIC_BASE_URL or str(request.base_url).rstrip("/")
     return page(request, "billing.html", user, payments=db.list_payments(user["id"], 50),
-                current=billing.active_plan(user), **_plans_ctx())
+                current=billing.active_plan(user), ref_link=f"{base}/r/{code}",
+                refs=db.referrals(user["id"]), ref_rewards=db.rewards_count(user["id"]),
+                ref_friend_days=config.REF_FRIEND_DAYS, ref_inviter_days=config.REF_INVITER_DAYS,
+                ref_max=config.REF_MAX_REWARDS, **_plans_ctx())
 
 
 @app.post("/billing/buy")
@@ -731,6 +894,39 @@ def billing_return(user=U):
                 "Платёж ещё подтверждается сетью — тариф включится автоматически через несколько минут")
 
 
+# ================= Статистика =================
+
+@app.get("/stats", response_class=HTMLResponse)
+def stats_page(request: Request, user=U):
+    rows = db.stats_for_user(user["id"])
+    by_clip: dict[int, dict] = {}
+    totals = {"views": 0, "likes": 0, "comments": 0, "shares": 0}
+    plat = {}
+    for r in rows:
+        c = by_clip.setdefault(r["cid"], {"id": r["cid"], "title": r["title"], "views": 0, "likes": 0,
+                                          "comments": 0, "platforms": {}, "updated": r["updated"]})
+        for k in totals:
+            totals[k] += r[k] or 0
+            if k in c:
+                c[k] += r[k] or 0
+        c["platforms"][r["platform"]] = r["views"]
+        p = plat.setdefault(r["platform"], {"views": 0, "clips": 0})
+        p["views"] += r["views"] or 0
+        p["clips"] += 1
+    clips = sorted(by_clip.values(), key=lambda c: -c["views"])
+    published = len(db.published_clips(user["id"]))
+    return page(request, "stats.html", user, clips=clips, totals=totals, plat=plat, published=published,
+                refresh_hours=config.STATS_REFRESH_HOURS)
+
+
+@app.post("/stats/refresh")
+def stats_refresh(user=U):
+    if auth.rate_limited(f"stats:{user['id']}", limit=3, window=3600):
+        return back("/stats", "Обновлять можно не чаще 3 раз в час")
+    threading.Thread(target=stats.refresh, args=(user["id"],), daemon=True).start()
+    return back("/stats", "Обновляю… данные появятся через минуту")
+
+
 # ================= Админка =================
 
 @app.get("/admin", response_class=HTMLResponse)
@@ -760,6 +956,22 @@ def admin_user(uid: int, user=Depends(auth.require_admin), minutes_limit: str = 
                 jobs.stop(j["id"])
                 db.update_job(j["id"], status="cancelled", progress="Пользователь заблокирован")
     return back("/admin", "Сохранено")
+
+
+@app.get("/admin/diagnostics", response_class=HTMLResponse)
+def admin_diag(request: Request, user=Depends(auth.require_admin)):
+    st = diagnostics.state()
+    groups: dict[str, list] = {}
+    for r in st["results"]:
+        groups.setdefault(r["group"], []).append(r)
+    counts = {k: sum(1 for r in st["results"] if r["status"] == k) for k in ("ok", "warn", "fail")}
+    return page(request, "diagnostics.html", user, st=st, groups=groups, counts=counts)
+
+
+@app.post("/admin/diagnostics")
+def admin_diag_run(user=Depends(auth.require_admin)):
+    diagnostics.start()
+    return back("/admin/diagnostics")
 
 
 @app.post("/admin/users/{uid}/plan")

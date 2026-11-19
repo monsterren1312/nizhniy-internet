@@ -89,7 +89,9 @@ def find_highlights(tr: dict, duration: float, loud: list[tuple[float, float]], 
         hook = _hook(best["text"] if best else "", i)
         out.append(Highlight(
             start=round(st, 2), end=round(en, 2), score=int(round(5 + 4 * rel)),
-            hook=hook, title=hook.capitalize()[:90],
+            hook=hook, alt_hooks=[HOOKS_FALLBACK[(i + 1) % len(HOOKS_FALLBACK)],
+                                  HOOKS_FALLBACK[(i + 3) % len(HOOKS_FALLBACK)]],
+            title=hook.capitalize()[:90],
             description=(best["text"][:150] if best else hook.capitalize()),
             hashtags=list(dict.fromkeys(ctx_tags + BASE_TAGS))[:8],
         ))

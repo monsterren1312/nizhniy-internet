@@ -10,7 +10,7 @@ import time
 import config
 
 _lock = threading.RLock()
-_JSON = {"options", "hashtags", "published", "data", "seen"}
+_JSON = {"options", "hashtags", "published", "data", "seen", "meta", "post_ids"}
 
 
 def conn():
@@ -65,6 +65,19 @@ def init():
             add_col(t, "user_id", "INTEGER")
         add_col("users", "plan", "TEXT DEFAULT 'free'")
         add_col("users", "plan_until", "REAL DEFAULT 0")
+        for col, decl in [("ref_code", "TEXT"), ("referred_by", "INTEGER"), ("ref_rewarded", "INTEGER DEFAULT 0"),
+                          ("signup_ip", "TEXT DEFAULT ''"), ("notify_email", "INTEGER DEFAULT 1")]:
+            add_col("users", col, decl)
+        for col, decl in [("pct", "REAL DEFAULT 0"), ("eta", "REAL DEFAULT 0"), ("started", "REAL DEFAULT 0")]:
+            add_col("jobs", col, decl)
+        for col, decl in [("meta", "TEXT DEFAULT '{}'"), ("cover", "TEXT DEFAULT ''"),
+                          ("post_ids", "TEXT DEFAULT '{}'")]:
+            add_col("clips", col, decl)
+        c.execute("""CREATE TABLE IF NOT EXISTS stats(
+            clip_id INTEGER, platform TEXT, views INTEGER DEFAULT 0, likes INTEGER DEFAULT 0,
+            comments INTEGER DEFAULT 0, shares INTEGER DEFAULT 0, updated REAL,
+            PRIMARY KEY(clip_id, platform))""")
+        c.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_ref ON users(ref_code)")
         c.execute("CREATE INDEX IF NOT EXISTS jobs_user ON jobs(user_id, id)")
 
 
@@ -343,3 +356,44 @@ def pending_payments(since: float):
 def revenue():
     return _query("""SELECT currency, SUM(amount) AS total, COUNT(*) AS n FROM payments
                      WHERE status='paid' GROUP BY currency""")
+
+
+# ---- рефералы ----
+def user_by_ref(code):
+    r = _query("SELECT * FROM users WHERE ref_code=?", code)
+    return r[0] if r else None
+
+
+def referrals(uid):
+    return _query("SELECT id, email, name, created, ref_rewarded FROM users WHERE referred_by=? ORDER BY id DESC", uid)
+
+
+def rewards_count(uid) -> int:
+    return _query("SELECT COUNT(*) AS n FROM users WHERE referred_by=? AND ref_rewarded=1", uid)[0]["n"]
+
+
+def jobs_done(uid) -> int:
+    return _query("SELECT COUNT(*) AS n FROM jobs WHERE user_id=? AND status='done'", uid)[0]["n"]
+
+
+# ---- статистика просмотров ----
+def save_stats(clip_id, platform, **kw):
+    with _lock, conn() as c:
+        c.execute("""INSERT OR REPLACE INTO stats(clip_id,platform,views,likes,comments,shares,updated)
+                     VALUES(?,?,?,?,?,?,?)""", (clip_id, platform, kw.get("views", 0), kw.get("likes", 0),
+                                               kw.get("comments", 0), kw.get("shares", 0), time.time()))
+
+
+def published_clips(uid=None, since: float = 0):
+    sql = """SELECT c.*, j.user_id FROM clips c JOIN jobs j ON j.id=c.job_id
+             WHERE c.post_ids!='{}' AND c.post_ids IS NOT NULL AND c.created>?"""
+    args = [since]
+    if uid is not None:
+        sql += " AND j.user_id=?"
+        args.append(uid)
+    return _query(sql + " ORDER BY c.id DESC", *args)
+
+
+def stats_for_user(uid):
+    return _query("""SELECT s.*, c.title, c.thumb, c.id AS cid FROM stats s JOIN clips c ON c.id=s.clip_id
+                     JOIN jobs j ON j.id=c.job_id WHERE j.user_id=? ORDER BY s.views DESC""", uid)

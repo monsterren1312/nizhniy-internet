@@ -8,7 +8,8 @@ import requests
 import config
 from . import accounts
 
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+# upload — публикация, readonly — статистика просмотров
+SCOPE = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
 
 
 def auth_url(redirect_uri: str, state: str) -> str:
@@ -67,3 +68,7 @@ def publish(uid: int, video: Path, title: str, description: str, hashtags: list[
                           timeout=3600)
     up.raise_for_status()
     return f"https://youtube.com/shorts/{up.json()['id']}"
+
+
+def post_id(result: str) -> str | None:
+    return result.rsplit("/", 1)[-1] if "youtube.com/shorts/" in result else None

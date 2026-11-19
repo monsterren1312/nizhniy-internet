@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block head %}{% if busy %}<meta http-equiv="refresh" content="8">{% endif %}
+<style>
+.ed{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.ed video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;border:1px solid var(--line)}
+.nudge{display:flex;gap:4px;align-items:center}
+.nudge input{flex:1;min-width:0}
+.nudge button{flex:0 0 auto;min-width:0!important;padding:8px 10px}
+.seg{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.seg.out{opacity:.45}
+.seg .t{font-size:12px;color:var(--muted);cursor:pointer}
+.seg input{padding:6px 8px;font-size:14px}
+.timeline{position:relative;height:34px;background:#111118;border-radius:8px;border:1px solid var(--line);margin:8px 0}
+.timeline .sel{position:absolute;top:0;bottom:0;background:rgba(145,71,255,.35);border-left:2px solid var(--acc);border-right:2px solid var(--acc)}
+@media(max-width:800px){.ed{grid-template-columns:1fr}.ed video{max-width:320px;margin:auto;display:block}}
+</style>{% endblock %}
+{% block content %}
+<a href="/app" class="muted">← Мои видео</a>
+<h1 style="margin-top:8px">✂️ Редактор клипа</h1>
+{% if busy %}<div class="msg">⏳ Перемонтирую клип… страница обновится сама.</div>{% endif %}
+{% if not src_ok %}<div class="msg" style="border-color:var(--warn)">Исходное видео уже удалено по сроку хранения — можно менять только название и описание на главной.</div>{% endif %}
+<div class="ed">
+  <div>
+    <video src="/clips/{{c.id}}/video?{{ts}}" poster="/clips/{{c.id}}/thumb?{{ts}}" controls></video>
+    <div class="row" style="margin-top:8px">
+      <a class="btn ghost small" href="/clips/{{c.id}}/video" download>Скачать</a>
+      {% if c.cover %}<a class="btn ghost small" href="/clips/{{c.id}}/cover" download>Обложка</a>{% endif %}
+    </div>
+    {% if c.cover %}<img src="/clips/{{c.id}}/cover?{{ts}}" style="width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--line)" alt="обложка">{% endif %}
+  </div>
+  <form method="post" action="/clips/{{c.id}}/editor" class="card">
+    <h2>Границы клипа</h2>
+    <div class="timeline" title="Положение клипа в исходном видео">
+      <div class="sel" id="sel"></div>
+    </div>
+    <div class="row">
+      <div><label>Начало, сек</label>
+        <div class="nudge"><button type="button" class="ghost small" onclick="nud('start',-1)">−1</button>
+        <input type="number" step="0.1" min="0" max="{{duration}}" name="start" id="start" value="{{ '%.1f'|format(c.start) }}" oninput="draw()">
+        <button type="button" class="ghost small" onclick="nud('start',1)">+1</button></div></div>
+      <div><label>Конец, сек</label>
+        <div class="nudge"><button type="button" class="ghost small" onclick="nud('end',-1)">−1</button>
+        <input type="number" step="0.1" min="0" max="{{duration}}" name="end" id="end" value="{{ '%.1f'|format(c.end_) }}" oninput="draw()">
+        <button type="button" class="ghost small" onclick="nud('end',1)">+1</button></div></div>
+      <div><label>Длина</label><input type="text" id="len" disabled></div>
+    </div>
+    <div class="hint">Видео целиком: {{ '%.0f'|format(duration) }} сек. Нажми на время фразы ниже — граница встанет на неё.</div>
+
+    {% if c.hook or hooks %}
+    <h3>Заголовок на экране</h3>
+    {% for h in hooks %}
+      <label class="chk"><input type="radio" name="hook" value="{{h}}" {% if h == c.hook %}checked{% endif %}> {{h}}</label>
+    {% endfor %}
+    {% if c.hook not in hooks %}<label class="chk"><input type="radio" name="hook" value="{{c.hook}}" checked> {{c.hook}}</label>{% endif %}
+    <input type="text" name="hook_custom" placeholder="…или свой вариант" maxlength="80" style="margin-top:8px">
+    {% endif %}
+
+    <label>Название для публикации</label>
+    <input type="text" name="title" value="{{c.title}}" maxlength="200">
+
+    <h3>Текст субтитров</h3>
+    <div class="hint" style="margin-bottom:6px">Исправь ошибки распознавания. Серые фразы — за пределами клипа (видны для удобства подрезки).</div>
+    {% for s in segs %}
+    <div class="seg {% if not s.inside %}out{% endif %}">
+      <span class="t" onclick="setb({{s.start}},{{s.end}})" title="Клик: начало клипа; Shift+клик: конец">{{ '%.1f'|format(s.start) }}–{{ '%.1f'|format(s.end) }}</span>
+      <input type="text" name="seg_{{s.idx}}" value="{{s.text}}" maxlength="300">
+    </div>
+    {% else %}<div class="muted">В этом фрагменте нет речи.</div>{% endfor %}
+
+    <p style="margin-top:16px"><button {% if not src_ok or busy %}disabled{% endif %}>🎬 Сохранить и перемонтировать</button></p>
+  </form>
+</div>
+<script>
+const D={{duration}};
+function draw(){const s=+document.getElementById('start').value,e=+document.getElementById('end').value;
+  const el=document.getElementById('sel');el.style.left=(s/D*100)+'%';el.style.width=Math.max(0.5,(e-s)/D*100)+'%';
+  document.getElementById('len').value=(e-s).toFixed(1)+' с';}
+function nud(id,d){const i=document.getElementById(id);i.value=Math.max(0,Math.min(D,(+i.value+d))).toFixed(1);draw();}
+function setb(s,e){if(window.event&&window.event.shiftKey){document.getElementById('end').value=e.toFixed(1)}else{document.getElementById('start').value=Math.max(0,s-0.2).toFixed(1)}draw();}
+draw();
+</script>
+{% endblock %}

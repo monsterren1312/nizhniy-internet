@@ -51,6 +51,7 @@ legend{padding:0 8px;font-weight:600}
       {{ sel("layout.mode", p.layout.mode, "Раскладка", [("blur","Видео целиком + размытый фон"),("crop","Обрезка по центру на весь экран"),("split","Вебка сверху + игра снизу"),("original","Как в оригинале (без 9:16)")]) }}
       {{ num("layout.zoom", p.layout.zoom, "Приближение, %", 100, 250, 5) }}
     </div>
+    <div class="row">{{ chk("layout.track", p.layout.track, "🎯 Камера следит за лицом (для «Обрезка по центру»)") }}</div>
     <div class="sub"><label>Для «Вебка сверху»: где на стриме вебка (в % от кадра)</label>
       <div class="row">
         {{ num("layout.fx", p.layout.fx, "X слева", 0, 100) }} {{ num("layout.fy", p.layout.fy, "Y сверху", 0, 100) }}
