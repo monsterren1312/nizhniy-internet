@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoClips</title>
+{% if jobs and (jobs | selectattr("status", "in", ["queued", "running"]) | list) %}<meta http-equiv="refresh" content="10">{% endif %}
+<style>
+:root{--bg:#0f0f13;--card:#1a1a22;--line:#2a2a36;--text:#ececf1;--muted:#9a9aab;--acc:#9147ff;--ok:#2ecc71;--err:#ff5c5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 4px;font-size:26px} h2{font-size:18px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#111118;color:var(--text);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.chk{display:flex;gap:6px;align-items:center;margin:6px 12px 0 0;color:var(--text);font-size:14px}
+.chk input{width:auto}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.acc{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.acc:last-child{border:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)}
+.dot.on{background:var(--ok)}
+.job{margin-top:16px}
+.status{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.status.done{background:#1d3b2a;color:var(--ok)} .status.error{background:#3b1d1d;color:var(--err)} .status.running{background:#2c2350;color:#c4a8ff}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.clip{background:#111118;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.clip video{width:100%;aspect-ratio:9/16;background:#000;display:block;object-fit:contain}
+.clip .b{padding:10px}
+.clip input,.clip textarea{font-size:13px;padding:6px 8px}
+.pub{font-size:12px;color:var(--muted);word-break:break-all}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎬 AutoClips</h1>
+  <div class="muted">ИИ-нарезка стримов и перевод видео с озвучкой → TikTok · Instagram Reels · YouTube Shorts</div>
+
+  <div class="grid">
+    <form class="card" method="post" action="/jobs/clips" enctype="multipart/form-data">
+      <h2>✂️ Нарезка стрима / видео</h2>
+      <label>Ссылка (Twitch стрим или VOD, YouTube, Kick…)</label>
+      <input type="text" name="url" placeholder="https://twitch.tv/имя_канала  или  https://twitch.tv/videos/123">
+      <label>…или загрузить файл</label>
+      <input type="file" name="file" accept="video/*">
+      <div class="row">
+        <div><label>Клипов</label><input type="number" name="count" value="5" min="1" max="30"></div>
+        <div><label>Мин. сек</label><input type="number" name="min_sec" value="15"></div>
+        <div><label>Макс. сек</label><input type="number" name="max_sec" value="60"></div>
+      </div>
+      <div class="row">
+        <div><label>Кадр</label><select name="layout"><option value="blur">Целиком + размытый фон</option><option value="crop">Обрезка по центру</option></select></div>
+        <div><label>Субтитры</label><select name="subs_lang"><option value="orig">На языке оригинала</option><option value="ru">Перевести на русский</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" name="voiceover"> Русская озвучка (если стрим не на русском)</label>
+      <label>Подсказка для ИИ (необязательно)</label>
+      <input type="text" name="context" placeholder="напр.: стрим по CS2, ищи клатчи и смешные моменты">
+      <label>Сразу публиковать в:</label>
+      <div class="row" style="justify-content:flex-start">
+        {% for p,name in [("tiktok","TikTok"),("instagram","Instagram"),("youtube","YouTube Shorts")] %}
+        <label class="chk" style="flex:0"><input type="checkbox" name="autopublish" value="{{p}}" {% if not connected[p] %}disabled{% endif %}> {{name}}</label>
+        {% endfor %}
+      </div>
+      <p><button>Запустить нарезку</button></p>
+      <div class="muted">Если по ссылке идёт live — сервис пишет стрим кусками и режет каждый кусок, пока стрим не закончится.</div>
+    </form>
+
+    <form class="card" method="post" action="/jobs/translate" enctype="multipart/form-data">
+      <h2>🌍 Перевод англ. видео на русский</h2>
+      <label>Ссылка на видео (YouTube, TikTok, X, Instagram…)</label>
+      <input type="text" name="url" placeholder="https://youtube.com/watch?v=…">
+      <label>…или загрузить файл</label>
+      <input type="file" name="file" accept="video/*">
+      <label>Формат</label>
+      <select name="format"><option value="vertical">Вертикальный 9:16 (Shorts/Reels/TikTok)</option><option value="original">Как в оригинале</option></select>
+      <div class="row" style="justify-content:flex-start">
+        <label class="chk" style="flex:0"><input type="checkbox" name="voiceover" checked> Озвучка</label>
+        <label class="chk" style="flex:0"><input type="checkbox" name="subs" checked> Субтитры</label>
+      </div>
+      <label>Сразу публиковать в:</label>
+      <div class="row" style="justify-content:flex-start">
+        {% for p,name in [("tiktok","TikTok"),("instagram","Instagram"),("youtube","YouTube Shorts")] %}
+        <label class="chk" style="flex:0"><input type="checkbox" name="autopublish" value="{{p}}" {% if not connected[p] %}disabled{% endif %}> {{name}}</label>
+        {% endfor %}
+      </div>
+      <p><button>Перевести и озвучить</button></p>
+    </form>
+
+    <div class="card">
+      <h2>🔗 Аккаунты</h2>
+      {% for p,name in [("tiktok","TikTok"),("instagram","Instagram"),("youtube","YouTube")] %}
+      <div class="acc">
+        <span><span class="dot {% if connected[p] %}on{% endif %}"></span>{{name}}
+          {% if accounts.get(p,{}).get("username") %}<span class="muted">@{{accounts[p].username}}</span>{% endif %}</span>
+        {% if connected[p] %}
+          <form method="post" action="/auth/{{p}}/disconnect"><button class="ghost">Отключить</button></form>
+        {% else %}
+          <a class="btn" href="/auth/{{p}}">Подключить</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <p class="muted">Ключи приложений задаются в <code>.env</code> — см. README.</p>
+    </div>
+  </div>
+
+  <h2>Задачи</h2>
+  {% if not jobs %}<div class="muted">Пока пусто — запусти первую нарезку выше.</div>{% endif %}
+  {% for j in jobs %}
+  <div class="card job">
+    <div class="row" style="justify-content:space-between">
+      <div style="flex:3"><b>#{{j.id}} {{ "Перевод" if j.kind=="translate" else "Нарезка" }}</b>
+        <span class="status {{j.status}}">{{j.status}}</span><br>
+        <span class="muted">{{ j.source.replace("file:","📁 ") }}</span></div>
+      {% if j.status=="running" and j.kind=="clips" %}
+      <form method="post" action="/jobs/{{j.id}}/stop" style="flex:0"><button class="ghost">Стоп</button></form>
+      {% endif %}
+    </div>
+    <div class="muted" style="margin-top:6px">{{j.progress}}</div>
+    {% if j.error %}<div style="color:var(--err);font-size:13px;margin-top:6px">{{j.error}}</div>{% endif %}
+    {% if j.clips %}
+    <div class="clips">
+      {% for c in j.clips %}
+      <div class="clip">
+        <video src="/clips/{{c.id}}/video" poster="/clips/{{c.id}}/thumb" controls preload="none"></video>
+        <div class="b">
+          {% if c.score %}<div class="muted">🔥 {{c.score}}/10 · {{ "%.0f"|format(c.start) }}–{{ "%.0f"|format(c.end_) }}с</div>{% endif %}
+          <form method="post" action="/clips/{{c.id}}/edit">
+            <input type="text" name="title" value="{{c.title}}">
+            <textarea name="description" rows="2">{{c.description}}</textarea>
+            <input type="text" name="hashtags" value="{{ c.hashtags|join(' ') }}">
+            <details><summary>сохранить правки</summary><button class="ghost">Сохранить</button></details>
+          </form>
+          <form method="post" action="/clips/{{c.id}}/publish">
+            <div class="row" style="justify-content:flex-start">
+              {% for p,name in [("tiktok","TT"),("instagram","IG"),("youtube","YT")] %}
+              <label class="chk" style="flex:0"><input type="checkbox" name="platforms" value="{{p}}" {% if not connected[p] %}disabled{% endif %}> {{name}}</label>
+              {% endfor %}
+            </div>
+            <div class="row" style="margin-top:8px"><button>Опубликовать</button><a class="btn ghost" href="/clips/{{c.id}}/video" download>Скачать</a></div>
+          </form>
+          {% for p,res in c.published.items() %}<div class="pub">{{p}}: {{res}}</div>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</main>
+</body>
+</html>
