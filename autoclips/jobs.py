@@ -1,12 +1,16 @@
-"""Оркестрация: очередь задач и два пайплайна — «нарезка» и «перевод с озвучкой»."""
+"""Оркестрация: очередь задач, пайплайны «нарезка» и «перевод», маршрутизация публикаций."""
+import datetime as dt
 import logging
 import queue
 import threading
+import time
 import traceback
 from pathlib import Path
 
 import config
 import db
+import notify
+import presets
 from pipeline import ai, download, media, render, subtitles, transcribe, tts
 from publishers import PLATFORMS
 
@@ -21,15 +25,27 @@ def job_dir(job_id: int) -> Path:
     return d
 
 
-def submit(kind: str, source: str, options: dict) -> int:
-    jid = db.create_job(kind, source, options)
+def load_preset(pid) -> dict:
+    row = db.get_preset(int(pid)) if pid else None
+    if not row:
+        rows = db.list_presets()
+        row = rows[0] if rows else None
+    p = presets.full(row["data"] if row else {})
+    p["id"] = row["id"] if row else 0
+    return p
+
+
+def submit(kind: str, source: str, preset_id=None, overrides: dict | None = None, watcher_id=None,
+           extra: dict | None = None) -> int:
+    """Снимок шаблона кладётся в задачу — правки шаблона потом не ломают идущие задачи."""
+    p = presets.merge(load_preset(preset_id), overrides or {})
+    jid = db.create_job(kind, source, {"preset": p, **(extra or {})}, watcher_id=watcher_id)
     _q.put(jid)
     return jid
 
 
 def stop(job_id: int):
-    if job_id in _stop_flags:
-        _stop_flags[job_id].set()
+    _stop_flags.setdefault(job_id, threading.Event()).set()
 
 
 def _progress(jid: int, msg: str):
@@ -37,81 +53,143 @@ def _progress(jid: int, msg: str):
     db.update_job(jid, status="running", progress=msg)
 
 
-def _source_file(job: dict, work: Path) -> Path:
-    src = job["source"]
-    if src.startswith("file:"):
-        return Path(src[5:])
-    _progress(job["id"], "Скачиваю видео…")
-    return download.download(src, work)
+def preset_of_clip(clip: dict) -> dict:
+    job = db.get_job(clip["job_id"])
+    return presets.full((job or {}).get("options", {}).get("preset"))
 
 
 # ---------------- публикация ----------------
 
-def publish_clip(clip_id: int, platforms: list[str]) -> dict:
+def _caption(clip: dict, preset: dict) -> tuple[str, list[str]]:
+    P = preset["publish"]
+    desc = clip["description"] + (("\n\n" + P["caption_suffix"]) if P["caption_suffix"] else "")
+    tags = list(dict.fromkeys([*clip["hashtags"], *P["extra_hashtags"]]))
+    return desc, tags
+
+
+def publish_now(clip_id: int, platform: str) -> str:
     clip = db.get_clip(clip_id)
-    results = dict(clip["published"])
+    desc, tags = _caption(clip, preset_of_clip(clip))
+    res = PLATFORMS[platform].publish(Path(clip["path"]), clip["title"], desc, tags)
+    pub = dict(db.get_clip(clip_id)["published"])
+    pub[platform] = res
+    db.update_clip(clip_id, published=pub, status="published")
+    return res
+
+
+def publish_clip(clip_id: int, platforms: list[str]) -> dict:
+    results = {}
     for p in platforms:
         if p not in PLATFORMS:
             continue
         try:
-            results[p] = PLATFORMS[p].publish(Path(clip["path"]), clip["title"], clip["description"],
-                                              clip["hashtags"])
+            results[p] = publish_now(clip_id, p)
+            notify.send(f"📤 {p}: {results[p]}")
         except Exception as e:
             log.exception("Публикация %s не удалась", p)
             results[p] = f"ошибка: {e}"
-        db.update_clip(clip_id, published=results)
+            pub = dict(db.get_clip(clip_id)["published"])
+            pub[p] = results[p]
+            db.update_clip(clip_id, published=pub)
+            notify.send(f"⚠️ {p}: не удалось опубликовать — {notify._esc(str(e))[:300]}")
     return results
 
 
-def _maybe_autopublish(job: dict, clip_id: int):
-    plats = job["options"].get("autopublish") or []
-    if plats:
-        publish_clip(clip_id, plats)
+def next_slot(platform: str, P: dict) -> float:
+    """Следующее свободное время публикации: интервал, часы работы, лимит в сутки."""
+    t = max(time.time() + 60, db.last_post_time(platform) + P["interval_min"] * 60)
+    for _ in range(400):
+        d = dt.datetime.fromtimestamp(t)
+        h_from, h_to = P["hours_from"], P["hours_to"]
+        if not (h_from <= d.hour < h_to):
+            day = d if d.hour < h_from else d + dt.timedelta(days=1)
+            t = day.replace(hour=h_from, minute=0, second=0, microsecond=0).timestamp()
+            continue
+        ds = d.replace(hour=0, minute=0, second=0, microsecond=0)
+        if P["daily_limit"] and db.posts_on_day(platform, ds.timestamp(),
+                                                (ds + dt.timedelta(days=1)).timestamp()) >= P["daily_limit"]:
+            t = (ds + dt.timedelta(days=1)).replace(hour=h_from).timestamp()
+            continue
+        return t
+    return t
+
+
+def schedule_clip(clip_id: int, preset: dict) -> list[float]:
+    P = preset["publish"]
+    times = []
+    for plat in P["platforms"]:
+        if plat in PLATFORMS:
+            t = next_slot(plat, P)
+            db.add_post(clip_id, plat, t)
+            times.append(t)
+    db.update_clip(clip_id, status="queued")
+    return times
+
+
+def _route(clip_id: int, preset: dict):
+    """Что делать с готовым клипом: на проверку, сразу публиковать или в расписание."""
+    clip = db.get_clip(clip_id)
+    P = preset["publish"]
+    good = (clip["score"] or 0) >= preset["clips"]["min_score"] or not clip["score"]
+    mode = P["mode"] if P["platforms"] else "review"
+    if mode == "instant" and good:
+        notify.clip_ready(clip, review=False)
+        publish_clip(clip_id, P["platforms"])
+    elif mode == "queue" and good:
+        schedule_clip(clip_id, preset)
+        notify.clip_ready(clip, review=False)
+    else:
+        notify.clip_ready(clip, review=bool(P["platforms"]))
 
 
 # ---------------- пайплайн 1: нарезка ----------------
 
-def make_clips(job: dict, video: Path, work: Path, context: str = "", offset_label: str = ""):
-    jid, opt = job["id"], job["options"]
+def _render_one(video: Path, info: dict, work: Path, name: str, preset: dict, segs: list[dict],
+                start: float, dur: float, hook: str, src_lang: str) -> Path:
+    S, V, T = preset["subs"], preset["voice"], preset["translate"]
+    need_tr = (V["enabled"] or S["lang"] == "translate") and src_lang != T["target"] and segs
+    vertical = preset["layout"]["mode"] != "original"
+    w, h = (1080, 1920) if vertical else (info["width"] // 2 * 2, info["height"] // 2 * 2)
+    texts = None
+    if need_tr:
+        texts = [s.ru for s in ai.translate({"segments": segs}, T["target"]).segments]
+    ass = work / f"{name}.ass"
+    sub_segs = [{**s, "text": t} for s, t in zip(segs, texts)] if texts else segs
+    subtitles.build_ass(ass, sub_segs, dur, preset, hook=hook, w=w, h=h, has_word_timing=not texts)
+    dub = None
+    if V["enabled"] and texts:
+        dub = tts.dub_track(segs, texts, dur, work / f"{name}_tts", V)
+    out = work / f"{name}.mp4"
+    render.compose(video, out, preset, start, dur, ass, info["has_audio"], dub=dub,
+                   src_size=(info["width"], info["height"]))
+    return out
+
+
+def make_clips(job: dict, video: Path, work: Path, context: str = "", label: str = "") -> int:
+    jid = job["id"]
+    preset = presets.full(job["options"].get("preset"))
+    C = preset["clips"]
     info = media.probe(video)
-    _progress(jid, f"{offset_label}Распознаю речь…")
-    audio = media.extract_audio(video, work / "audio.wav")
-    tr = transcribe.transcribe(audio, language=opt.get("language") or None)
-    _progress(jid, f"{offset_label}Ищу громкие моменты…")
+    _progress(jid, f"{label}Распознаю речь…")
+    tr = transcribe.transcribe(media.extract_audio(video, work / "audio.wav"))
+    _progress(jid, f"{label}Ищу громкие моменты…")
     loud = media.loudness_peaks(video)
-    _progress(jid, f"{offset_label}ИИ выбирает лучшие моменты…")
-    hl = ai.find_highlights(tr, info["duration"], loud, int(opt.get("count", config.CLIPS_PER_VIDEO)),
-                            int(opt.get("min_sec", config.CLIP_MIN_SEC)),
-                            int(opt.get("max_sec", config.CLIP_MAX_SEC)), context=context)
-    translate_subs = opt.get("subs_lang") == "ru" and tr.get("language") != "ru"
-    for i, h in enumerate(hl, 1):
-        _progress(jid, f"{offset_label}Рендер клипа {i}/{len(hl)}: {h.hook}")
-        part = transcribe.slice_transcript(tr, h.start, h.end)
+    _progress(jid, f"{label}ИИ выбирает лучшие моменты…")
+    hl = ai.find_highlights(tr, info["duration"], loud, C["count"], C["min_sec"], C["max_sec"],
+                            context=" ".join(x for x in (C["context"], context) if x))
+    for i, hgl in enumerate(hl, 1):
+        if _stop_flags.get(jid, threading.Event()).is_set() and not label:
+            break
+        _progress(jid, f"{label}Рендер клипа {i}/{len(hl)}: {hgl.hook}")
+        part = transcribe.slice_transcript(tr, hgl.start, hgl.end)
         name = f"{video.stem}_clip{i:02d}"
-        ass = work / f"{name}.ass"
-        dur = h.end - h.start
-        out = work / f"{name}.mp4"
-        if opt.get("voiceover") and tr.get("language") != "ru" and part["segments"]:
-            t = ai.translate(part)
-            ru = [s.ru for s in t.segments]
-            subtitles.build_ass(ass, [{**s, "text": r} for s, r in zip(part["segments"], ru)],
-                                dur, hook=h.hook, phrase_mode=True)
-            dub = tts.dub_track(part["segments"], ru, dur, work / f"{name}_tts")
-            render.dubbed_video(video, dub, out, ass, config.ORIGINAL_AUDIO_VOLUME, vertical=True,
-                                has_audio=info["has_audio"], start=h.start, dur=dur)
-        elif translate_subs and part["segments"]:
-            t = ai.translate(part)
-            subtitles.build_ass(ass, [{**s, "text": x.ru} for s, x in zip(part["segments"], t.segments)],
-                                dur, hook=h.hook, phrase_mode=True)
-            render.vertical_clip(video, out, h.start, h.end, ass, opt.get("layout", "blur"), info["has_audio"])
-        else:
-            subtitles.build_ass(ass, part["segments"], dur, hook=h.hook)
-            render.vertical_clip(video, out, h.start, h.end, ass if opt.get("subs", True) else None,
-                                 opt.get("layout", "blur"), info["has_audio"])
+        out = _render_one(video, info, work, name, preset, part["segments"], hgl.start, hgl.end - hgl.start,
+                          hgl.hook, tr.get("language") or "")
         thumb = render.thumbnail(out, work / f"{name}.jpg")
-        cid = db.add_clip(jid, path=str(out), thumb=str(thumb), title=h.title, description=h.description,
-                          hashtags=h.hashtags, hook=h.hook, score=h.score, start=h.start, end_=h.end)
-        _maybe_autopublish(job, cid)
+        cid = db.add_clip(jid, path=str(out), thumb=str(thumb), title=hgl.title, description=hgl.description,
+                          hashtags=hgl.hashtags, hook=hgl.hook, score=hgl.score, start=hgl.start,
+                          end_=hgl.end, status="ready")
+        _route(cid, preset)
     return len(hl)
 
 
@@ -119,64 +197,72 @@ def run_clips(job: dict):
     work = job_dir(job["id"])
     src = job["source"]
     if not src.startswith("file:") and download.is_live(src):
-        # Идёт live-трансляция: пишем кусками и режем каждый кусок
         flag = _stop_flags.setdefault(job["id"], threading.Event())
         total = 0
-        for k, chunk in enumerate(download.record_live_chunks(
-                src, work / "live", int(job["options"].get("chunk_minutes", config.LIVE_CHUNK_MINUTES)),
-                flag.is_set)):
+        notify.send(f"🔴 Стрим в эфире, начинаю запись: {src}")
+        chunk_min = config.LIVE_CHUNK_MINUTES
+        for k, chunk in enumerate(download.record_live_chunks(src, work / "live", chunk_min, flag.is_set)):
             cw = work / f"part{k:04d}"
             cw.mkdir(exist_ok=True)
-            total += make_clips(job, chunk, cw, context="Это фрагмент идущего стрима.",
-                                offset_label=f"[кусок {k + 1}] ")
-            _progress(job["id"], f"Готово клипов: {total}. Записываю следующий кусок стрима…")
-        return f"Стрим завершён/остановлен. Клипов: {total}"
-    video = _source_file(job, work)
-    n = make_clips(job, video, work, context=job["options"].get("context", ""))
+            try:
+                total += make_clips(job, chunk, cw, context="Это фрагмент идущего стрима.",
+                                    label=f"[кусок {k + 1}] ")
+            except Exception as e:
+                log.exception("Кусок %s не обработан", k)
+                notify.send(f"⚠️ Кусок {k + 1} стрима не обработан: {notify._esc(str(e))[:300]}")
+            _progress(job["id"], f"Готово клипов: {total}. Записываю дальше…")
+        return f"Стрим завершён. Клипов: {total}"
+    if src.startswith("file:"):
+        video = Path(src[5:])
+    else:
+        _progress(job["id"], "Скачиваю видео…")
+        video = download.download(src, work)
+    n = make_clips(job, video, work)
     return f"Готово: {n} клипов"
 
 
 # ---------------- пайплайн 2: перевод + озвучка ----------------
 
 def run_translate(job: dict):
-    jid, opt = job["id"], job["options"]
+    jid = job["id"]
+    preset = presets.full(job["options"].get("preset"))
+    # перевод: субтитры на языке перевода; озвучка включена, если не выключена в форме
+    preset["subs"]["lang"] = "translate"
+    preset["voice"]["enabled"] = job["options"].get("voice", True)
+    preset["subs"]["enabled"] = job["options"].get("subs", preset["subs"]["enabled"])
     work = job_dir(jid)
-    video = _source_file(job, work)
+    if job["source"].startswith("file:"):
+        video = Path(job["source"][5:])
+    else:
+        _progress(jid, "Скачиваю видео…")
+        video = download.download(job["source"], work)
     info = media.probe(video)
-    _progress(jid, "Распознаю английскую речь…")
-    audio = media.extract_audio(video, work / "audio.wav")
-    tr = transcribe.transcribe(audio, language="en")
+    _progress(jid, "Распознаю речь…")
+    tr = transcribe.transcribe(media.extract_audio(video, work / "audio.wav"))
     if not tr["segments"]:
         raise RuntimeError("В видео не найдено речи")
+    T = preset["translate"]
     _progress(jid, f"Перевожу {len(tr['segments'])} фраз…")
-    t = ai.translate(tr)
-    ru = [s.ru for s in t.segments]
-    vertical = opt.get("format", "vertical") == "vertical"
-    w, h = (1080, 1920) if vertical else (info["width"], info["height"])
-    ass = work / "ru.ass"
-    ru_segs = [{**s, "text": r} for s, r in zip(tr["segments"], ru)]
-    if opt.get("subs", True):
-        subtitles.build_ass(ass, ru_segs, info["duration"], w=w, h=h, phrase_mode=True)
+    t = ai.translate(tr, T["target"])
+    texts = [s.ru for s in t.segments]
+    vertical = preset["layout"]["mode"] != "original"
+    w, h = (1080, 1920) if vertical else (info["width"] // 2 * 2, info["height"] // 2 * 2)
+    ass = work / "sub.ass"
+    segs = [{**s, "text": x} for s, x in zip(tr["segments"], texts)]
+    subtitles.build_ass(ass, segs, info["duration"], preset, w=w, h=h, has_word_timing=False)
+    dub = None
+    if preset["voice"]["enabled"]:
+        _progress(jid, "Озвучиваю…")
+        dub = tts.dub_track(tr["segments"], texts, info["duration"], work / "tts", preset["voice"])
+    _progress(jid, "Свожу видео…")
     out = work / "translated.mp4"
-    if opt.get("voiceover", True):
-        _progress(jid, "Озвучиваю по-русски…")
-        dub = tts.dub_track(tr["segments"], ru, info["duration"], work / "tts")
-        _progress(jid, "Свожу видео…")
-        render.dubbed_video(video, dub, out, ass if opt.get("subs", True) else None,
-                            config.ORIGINAL_AUDIO_VOLUME, vertical, info["has_audio"])
-    else:
-        _progress(jid, "Вшиваю субтитры…")
-        if vertical:
-            render.vertical_clip(video, out, 0, info["duration"], ass, "blur", info["has_audio"])
-        else:
-            media.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", render._ass_filter(ass),
-                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "copy", out])
-    # заодно сохраняем .srt
-    (work / "ru.srt").write_text(_srt(ru_segs), encoding="utf-8")
+    render.compose(video, out, preset, 0, info["duration"], ass, info["has_audio"], dub=dub,
+                   src_size=(info["width"], info["height"]))
+    (work / "subtitles.srt").write_text(_srt(segs), encoding="utf-8")
     thumb = render.thumbnail(out, work / "translated.jpg", at=min(2.0, info["duration"] / 2))
     cid = db.add_clip(jid, path=str(out), thumb=str(thumb), title=t.title, description=t.description,
-                      hashtags=t.hashtags, hook="", score=0, start=0, end_=info["duration"])
-    _maybe_autopublish(job, cid)
+                      hashtags=t.hashtags, hook="", score=0, start=0, end_=info["duration"], status="ready")
+    _route(cid, preset)
     return "Готово: видео переведено"
 
 
@@ -188,12 +274,14 @@ def _srt(segs):
     return "\n".join(f"{i}\n{ts(s['start'])} --> {ts(s['end'])}\n{s['text']}\n" for i, s in enumerate(segs, 1))
 
 
-# ---------------- воркер ----------------
+# ---------------- воркеры ----------------
 
 def _worker():
     while True:
         jid = _q.get()
         job = db.get_job(jid)
+        if not job or job["status"] == "cancelled":
+            continue
         try:
             db.update_job(jid, status="running")
             msg = (run_translate if job["kind"] == "translate" else run_clips)(job)
@@ -201,13 +289,14 @@ def _worker():
         except Exception as e:
             log.error("Job %s failed: %s", jid, traceback.format_exc())
             db.update_job(jid, status="error", error=str(e)[:2000], progress="Ошибка")
+            notify.send(f"❌ Задача #{jid} упала: {notify._esc(str(e))[:500]}")
 
 
-def start_workers(n: int = 1):
-    db.init()
-    # задачи, прерванные перезапуском, — снова в очередь
+def start_workers(n: int = 2):
+    """n потоков: live-запись не блокирует обработку остальных задач."""
     for j in db.list_jobs(1000):
         if j["status"] in ("queued", "running"):
+            db.update_job(j["id"], status="queued", progress="Перезапуск после рестарта")
             _q.put(j["id"])
     for _ in range(n):
         threading.Thread(target=_worker, daemon=True).start()

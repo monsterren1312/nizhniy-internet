@@ -29,18 +29,10 @@ CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")      # tiny/base/small/medium/large-v3
 WHISPER_DEVICE = os.environ.get("WHISPER_DEVICE", "auto")      # cpu / cuda / auto
 
-# --- Нарезка ---
-CLIPS_PER_VIDEO = int(os.environ.get("CLIPS_PER_VIDEO", "5"))
-CLIP_MIN_SEC = int(os.environ.get("CLIP_MIN_SEC", "15"))
-CLIP_MAX_SEC = int(os.environ.get("CLIP_MAX_SEC", "60"))
+# Длина куска при записи live-стрима, мин
 LIVE_CHUNK_MINUTES = int(os.environ.get("LIVE_CHUNK_MINUTES", "20"))
 
-# --- Озвучка ---
-TTS_VOICE = os.environ.get("TTS_VOICE", "ru-RU-DmitryNeural")  # или ru-RU-SvetlanaNeural
-ORIGINAL_AUDIO_VOLUME = float(os.environ.get("ORIGINAL_AUDIO_VOLUME", "0.15"))
 
-# --- Шрифт для субтитров/заголовков ---
-FONT_NAME = os.environ.get("FONT_NAME", "DejaVu Sans")
 
 # --- Публикация ---
 YOUTUBE_CLIENT_ID = os.environ.get("YOUTUBE_CLIENT_ID", "")

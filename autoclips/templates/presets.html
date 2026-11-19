@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="justify-content:space-between;align-items:center">
+  <div><h1>Шаблоны</h1><div class="muted">Стиль канала: шрифты, субтитры, баннеры, музыка, голос и правила публикации.</div></div>
+  <div style="flex:0"><a class="btn" href="/presets/0">+ Новый шаблон</a></div>
+</div>
+<div class="grid">
+  {% for p in presets %}
+  <div class="card">
+    <div class="row" style="align-items:flex-start">
+      <img src="/presets/{{p.id}}/preview.jpg" loading="lazy" style="flex:0 0 110px;width:110px;border-radius:8px;background:#000;aspect-ratio:9/16;object-fit:cover">
+      <div style="flex:1">
+        <h2>{{p.name}}</h2>
+        <div class="muted">
+          Субтитры: {{p.data.subs.style}} · {{p.data.subs.font}}<br>
+          Кадр: {{p.data.layout.mode}}<br>
+          Голос: {{ p.data.voice.voice if p.data.voice.enabled else "выкл" }}<br>
+          Публикация: {{ {"review":"после проверки","instant":"сразу","queue":"по расписанию"}[p.data.publish.mode] }}
+          {% if p.data.publish.platforms %}→ {{ p.data.publish.platforms|join(", ") }}{% endif %}
+        </div>
+        <div class="row" style="margin-top:10px">
+          <a class="btn small" href="/presets/{{p.id}}">Изменить</a>
+          <form method="post" action="/presets/{{p.id}}/duplicate"><button class="ghost small">Копия</button></form>
+          {% if presets|length > 1 %}<form method="post" action="/presets/{{p.id}}/delete" onsubmit="return confirm('Удалить шаблон?')"><button class="danger small">Удалить</button></form>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

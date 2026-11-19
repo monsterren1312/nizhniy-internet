@@ -53,26 +53,35 @@ def stream_url(url: str) -> str:
         return ydl.extract_info(url, download=False)["url"]
 
 
-def record_live_chunks(url: str, out_dir: Path, chunk_minutes: int, should_stop):
-    """Пишет идущий стрим кусками по N минут. Генератор: отдаёт путь каждого готового куска."""
+def record_live_chunks(url: str, out_dir: Path, chunk_minutes: int, should_stop, offline_grace_min: int = 10):
+    """Пишет идущий стрим кусками по N минут. Генератор: отдаёт путь каждого готового куска.
+    Завершается, когда стрим оффлайн дольше offline_grace_min минут (или по кнопке «Стоп»)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    idx = 0
+    idx = len(list(out_dir.glob("live_*.mp4")))
+    offline_since = None
     while not should_stop():
         if not is_live(url):
-            log.info("Стрим оффлайн, жду 60с…")
+            offline_since = offline_since or time.time()
+            if time.time() - offline_since > offline_grace_min * 60:
+                log.info("Стрим закончился")
+                return
             for _ in range(60):
                 if should_stop():
                     return
                 time.sleep(1)
             continue
+        offline_since = None
         part = out_dir / f"live_{idx:04d}.mp4"
         try:
             hls = stream_url(url)
-            subprocess.run(
+            proc = subprocess.Popen(
                 ["ffmpeg", "-y", "-v", "error", "-i", hls, "-t", str(chunk_minutes * 60),
-                 "-c", "copy", "-bsf:a", "aac_adtstoasc", str(part)],
-                check=True,
-            )
+                 "-c", "copy", "-bsf:a", "aac_adtstoasc", str(part)], stdin=subprocess.PIPE)
+            while proc.poll() is None:
+                if should_stop():
+                    proc.communicate(b"q", timeout=30)  # корректно закрыть файл
+                    break
+                time.sleep(2)
         except Exception as e:
             log.warning("Ошибка записи стрима: %s", e)
             time.sleep(10)
@@ -80,3 +89,19 @@ def record_live_chunks(url: str, out_dir: Path, chunk_minutes: int, should_stop)
         if part.exists() and part.stat().st_size > 1_000_000:
             yield part
             idx += 1
+
+
+def latest_videos(url: str, limit: int = 5) -> list[dict]:
+    """Последние видео канала/плейлиста (YouTube /videos, Twitch /videos и т.п.)."""
+    with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "playlistend": limit,
+                           "skip_download": True}) as ydl:
+        info = ydl.extract_info(url, download=False)
+    out = []
+    for e in (info.get("entries") or [])[:limit]:
+        if not e:
+            continue
+        link = e.get("url") or e.get("webpage_url") or ""
+        if link and not link.startswith("http"):
+            link = f"https://www.youtube.com/watch?v={e.get('id')}"
+        out.append({"id": e.get("id") or link, "url": link, "title": e.get("title") or ""})
+    return out

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% macro num(name, val, label, min=None, max=None, step=1, hint="") %}
+<div><label>{{label}}</label><input type="number" name="{{name}}" value="{{val}}" {% if min is not none %}min="{{min}}"{% endif %} {% if max is not none %}max="{{max}}"{% endif %} step="{{step}}">{% if hint %}<div class="hint">{{hint}}</div>{% endif %}</div>
+{% endmacro %}
+{% macro txt(name, val, label, ph="") %}<div><label>{{label}}</label><input type="text" name="{{name}}" value="{{val}}" placeholder="{{ph}}"></div>{% endmacro %}
+{% macro col(name, val, label) %}<div><label>{{label}}</label><input type="color" name="{{name}}" value="{{val}}"></div>{% endmacro %}
+{% macro chk(name, val, label) %}<label class="chk"><input type="checkbox" name="{{name}}" {% if val %}checked{% endif %}> {{label}}</label>{% endmacro %}
+{% macro sel(name, val, label, opts) %}
+<div><label>{{label}}</label><select name="{{name}}">{% for k,v in opts %}<option value="{{k}}" {% if k==val %}selected{% endif %}>{{v}}</option>{% endfor %}</select></div>
+{% endmacro %}
+{% macro fontsel(name, val, label) %}
+<div><label>{{label}}</label><select name="{{name}}">
+  {% if val not in font_names %}<option value="{{val}}" selected>{{val}} (не установлен)</option>{% endif %}
+  {% for f in font_names %}<option value="{{f}}" {% if f==val %}selected{% endif %}>{{f}}</option>{% endfor %}
+</select></div>
+{% endmacro %}
+
+{% block head %}
+<style>
+.layout{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.side{position:sticky;top:70px}
+.side img{width:100%;border-radius:12px;background:#000;aspect-ratio:9/16;object-fit:contain;border:1px solid var(--line)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 16px;margin:0 0 16px;background:var(--card)}
+legend{padding:0 8px;font-weight:600}
+.sub{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side{position:static}}
+</style>
+{% endblock %}
+
+{% block content %}
+<form method="post" action="/presets/{{pid}}">
+<div class="layout">
+<div>
+  <div class="row" style="align-items:center;margin-bottom:12px">
+    <div style="flex:3"><input type="text" name="name" value="{{p.name}}" style="font-size:20px;font-weight:600"></div>
+    <div style="flex:0 0 auto"><button>💾 Сохранить</button></div>
+  </div>
+
+  <fieldset><legend>✂️ Нарезка</legend>
+    <div class="row">
+      {{ num("clips.count", p.clips.count, "Клипов из видео", 1, 40) }}
+      {{ num("clips.min_sec", p.clips.min_sec, "Мин. длина, сек", 5) }}
+      {{ num("clips.max_sec", p.clips.max_sec, "Макс. длина, сек", 10, 180) }}
+      {{ num("clips.min_score", p.clips.min_score, "Мин. оценка ИИ для автопубликации", 0, 10, hint="0 = все клипы") }}
+    </div>
+    {{ txt("clips.context", p.clips.context, "Подсказка для ИИ: что искать", "напр.: стрим по CS2, ищи клатчи, эйсы и смешные реакции") }}
+  </fieldset>
+
+  <fieldset><legend>🖼 Кадр</legend>
+    <div class="row">
+      {{ sel("layout.mode", p.layout.mode, "Раскладка", [("blur","Видео целиком + размытый фон"),("crop","Обрезка по центру на весь экран"),("split","Вебка сверху + игра снизу"),("original","Как в оригинале (без 9:16)")]) }}
+      {{ num("layout.zoom", p.layout.zoom, "Приближение, %", 100, 250, 5) }}
+    </div>
+    <div class="sub"><label>Для «Вебка сверху»: где на стриме вебка (в % от кадра)</label>
+      <div class="row">
+        {{ num("layout.fx", p.layout.fx, "X слева", 0, 100) }} {{ num("layout.fy", p.layout.fy, "Y сверху", 0, 100) }}
+        {{ num("layout.fw", p.layout.fw, "Ширина", 5, 100) }} {{ num("layout.fh", p.layout.fh, "Высота", 5, 100) }}
+        {{ num("layout.top_pct", p.layout.top_pct, "Доля экрана под вебку, %", 15, 70) }}
+      </div>
+      <div class="hint">Пример: вебка в левом нижнем углу, занимает четверть кадра → X=0, Y=70, ширина=25, высота=30.</div>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>💬 Субтитры</legend>
+    <div class="row">
+      {{ chk("subs.enabled", p.subs.enabled, "Включены") }}
+      {{ chk("subs.uppercase", p.subs.uppercase, "ЗАГЛАВНЫМИ") }}
+    </div>
+    <div class="row">
+      {{ sel("subs.style", p.subs.style, "Стиль", [("karaoke","Караоке — подсветка слова"),("pop","Pop — слово выпрыгивает"),("word","По одному слову"),("phrase","Фразами"),("box","Фразы на плашке")]) }}
+      {{ sel("subs.lang", p.subs.lang, "Язык", [("orig","Как в видео"),("translate","Перевести (язык — в «Перевод»)")]) }}
+      {{ fontsel("subs.font", p.subs.font, "Шрифт") }}
+    </div>
+    <div class="row">
+      {{ num("subs.size", p.subs.size, "Размер", 20, 200) }}
+      {{ num("subs.words", p.subs.words, "Слов на экране (караоке)", 1, 8) }}
+      {{ num("subs.position", p.subs.position, "Отступ снизу, %", 0, 90) }}
+      {{ num("subs.outline_width", p.subs.outline_width, "Обводка", 0, 20) }}
+      {{ num("subs.shadow", p.subs.shadow, "Тень", 0, 10) }}
+    </div>
+    <div class="row">
+      {{ col("subs.color", p.subs.color, "Цвет текста") }}
+      {{ col("subs.highlight", p.subs.highlight, "Подсветка слова") }}
+      {{ col("subs.outline", p.subs.outline, "Обводка / плашка") }}
+    </div>
+  </fieldset>
+
+  <fieldset><legend>🪝 Заголовок-хук (пишет ИИ)</legend>
+    <div class="row">{{ chk("hook.enabled", p.hook.enabled, "Показывать") }}</div>
+    <div class="row">
+      {{ fontsel("hook.font", p.hook.font, "Шрифт") }}
+      {{ num("hook.size", p.hook.size, "Размер", 20, 160) }}
+      {{ num("hook.duration", p.hook.duration, "Секунд на экране", 0, 60, hint="0 = весь клип") }}
+      {{ num("hook.position", p.hook.position, "Отступ сверху, %", 0, 80) }}
+    </div>
+    <div class="row">{{ col("hook.color", p.hook.color, "Текст") }} {{ col("hook.bg", p.hook.bg, "Плашка") }}</div>
+  </fieldset>
+
+  <fieldset><legend>🏷 Баннеры (картинки, GIF, видео с логотипом)</legend>
+    <div class="hint">Файлы загружаются в разделе <a href="/library" style="color:#c4a8ff">Медиа</a>. Время: «с» и «до» в секундах; «до» = 0 — до конца; «с» = −5 — последние 5 секунд клипа.</div>
+    {% for b in p.banners %}{% set i = loop.index0 %}
+    <div class="sub"><div class="row">
+      <div style="flex:2"><label>Баннер {{i+1}}</label><select name="banners.{{i}}.file">
+        <option value="">— нет —</option>
+        {% for f in images %}<option value="{{f}}" {% if f==b.file %}selected{% endif %}>{{f}}</option>{% endfor %}
+      </select></div>
+      {{ sel("banners."~i~".pos", b.pos, "Где", [("top-left","↖ слева сверху"),("top","↑ сверху"),("top-right","↗ справа сверху"),("left","← слева"),("center","• центр"),("right","→ справа"),("bottom-left","↙ слева снизу"),("bottom","↓ снизу"),("bottom-right","↘ справа снизу")]) }}
+      {{ num("banners."~i~".size", b.size, "Ширина, %", 2, 100) }}
+      {{ num("banners."~i~".margin", b.margin, "Отступ, %", 0, 40) }}
+      {{ num("banners."~i~".opacity", b.opacity, "Непрозр., %", 0, 100) }}
+      {{ num("banners."~i~".start", b.start, "с, сек", step=0.5) }}
+      {{ num("banners."~i~".end", b.end, "до, сек", step=0.5) }}
+    </div></div>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset><legend>🔤 Текстовые плашки (ник, призыв подписаться…)</legend>
+    {% for t in p.texts %}{% set i = loop.index0 %}
+    <div class="sub"><div class="row">
+      <div style="flex:3"><label>Текст {{i+1}}</label><input type="text" name="texts.{{i}}.text" value="{{t.text}}" placeholder="{{ ['twitch.tv/мой_ник','Подпишись ❤'][i] if i < 2 else '' }}"></div>
+      {{ sel("texts."~i~".pos", t.pos, "Где", [("top-left","↖"),("top","↑ сверху"),("top-right","↗"),("center","• центр"),("bottom-left","↙"),("bottom","↓ снизу"),("bottom-right","↘")]) }}
+    </div><div class="row">
+      {{ fontsel("texts."~i~".font", t.font, "Шрифт") }}
+      {{ num("texts."~i~".size", t.size, "Размер", 10, 160) }}
+      {{ col("texts."~i~".color", t.color, "Текст") }} {{ col("texts."~i~".bg", t.bg, "Плашка") }}
+      {{ num("texts."~i~".margin", t.margin, "Отступ, %", 0, 50) }}
+      {{ num("texts."~i~".start", t.start, "с", step=0.5) }} {{ num("texts."~i~".end", t.end, "до", step=0.5) }}
+    </div></div>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset><legend>🎵 Музыка и прогресс-бар</legend>
+    <div class="row">
+      <div style="flex:2"><label>Фоновая музыка</label><select name="music.file">
+        <option value="">— без музыки —</option>
+        {% for f in audios %}<option value="{{f}}" {% if f==p.music.file %}selected{% endif %}>{{f}}</option>{% endfor %}
+      </select></div>
+      {{ num("music.volume", p.music.volume, "Громкость, %", 0, 100) }}
+      {{ chk("music.duck", p.music.duck, "Приглушать под голос") }}
+    </div>
+    <div class="row">
+      {{ chk("progress.enabled", p.progress.enabled, "Прогресс-бар внизу") }}
+      {{ col("progress.color", p.progress.color, "Цвет") }}
+      {{ num("progress.height", p.progress.height, "Толщина, px", 2, 40) }}
+    </div>
+  </fieldset>
+
+  <fieldset><legend>🌍 Перевод и 🎙 озвучка</legend>
+    <div class="row">
+      {{ sel("translate.target", p.translate.target, "Язык перевода", langs.items()|list) }}
+      {{ chk("voice.enabled", p.voice.enabled, "Озвучка в нарезке (если язык видео другой)") }}
+    </div>
+    <div class="row">
+      {{ sel("voice.provider", p.voice.provider, "Движок", [("edge","Microsoft Edge (бесплатно)"),("elevenlabs","ElevenLabs (премиум / клон)")]) }}
+      <div style="flex:2"><label>Голос Edge</label><select name="voice.voice" id="edgev">
+        {% for v in edge_voices %}<option value="{{v.id}}" {% if v.id==p.voice.voice %}selected{% endif %}>{{v.name}}</option>{% endfor %}
+      </select></div>
+      <div style="flex:2"><label>Голос ElevenLabs</label><select name="voice.eleven_voice_id" id="elv">
+        <option value="">{{ "— выбери —" if eleven_voices else "нужен API key в Настройках" }}</option>
+        {% for v in eleven_voices %}<option value="{{v.id}}" {% if v.id==p.voice.eleven_voice_id %}selected{% endif %}>{{v.name}}</option>{% endfor %}
+      </select></div>
+    </div>
+    <div class="row">
+      {{ num("voice.rate", p.voice.rate, "Скорость, %", -50, 100, hint="только Edge") }}
+      {{ num("voice.pitch", p.voice.pitch, "Тон, Гц", -50, 50, hint="только Edge") }}
+      {{ num("voice.original_volume", p.voice.original_volume, "Оригинал под озвучкой, %", 0, 100) }}
+      <div><label>&nbsp;</label><button type="button" class="ghost" onclick="listen()">▶ Послушать</button></div>
+    </div>
+    <audio id="aud" controls style="width:100%;margin-top:10px;display:none"></audio>
+  </fieldset>
+
+  <fieldset><legend>📤 Публикация</legend>
+    <div class="row">
+      {{ sel("publish.mode", p.publish.mode, "Режим", [("review","Сначала на проверку (кнопки в Telegram и панели)"),("instant","Публиковать сразу"),("queue","По расписанию (равномерно)")]) }}
+    </div>
+    <div class="row">
+      {% for k,name in platform_names.items() %}
+      <label class="chk"><input type="checkbox" name="publish.platforms" value="{{k}}" {% if k in p.publish.platforms %}checked{% endif %}> {{name}} {% if not connected[k] %}<span class="muted">(не подключён)</span>{% endif %}</label>
+      {% endfor %}
+    </div>
+    <div class="row">
+      {{ num("publish.interval_min", p.publish.interval_min, "Интервал между постами, мин", 5) }}
+      {{ num("publish.hours_from", p.publish.hours_from, "Публиковать с, ч", 0, 23) }}
+      {{ num("publish.hours_to", p.publish.hours_to, "до, ч", 1, 24) }}
+      {{ num("publish.daily_limit", p.publish.daily_limit, "Макс. в день на площадку", 0, 50, hint="0 = без лимита") }}
+    </div>
+    {{ txt("publish.caption_suffix", p.publish.caption_suffix, "Добавлять к описанию", "Стримы каждый день → twitch.tv/мой_ник") }}
+    <div><label>Всегда добавлять хэштеги</label><input type="text" name="publish.extra_hashtags" value="{{ p.publish.extra_hashtags|join(' ') }}" placeholder="twitch стрим клипы"></div>
+  </fieldset>
+  <button>💾 Сохранить</button>
+</div>
+
+<div class="side" id="preview">
+  {% if pid %}<img src="/presets/{{pid}}/preview.jpg?{{ts}}" alt="превью">
+  <div class="hint">Превью на последнем скачанном видео. Сохрани, чтобы обновить.</div>
+  {% else %}<div class="card muted">Сохрани шаблон — здесь появится превью кадра.</div>{% endif %}
+</div>
+</div>
+</form>
+<script>
+function listen(){
+  const prov=document.querySelector('[name="voice.provider"]').value;
+  const voice=prov==='elevenlabs'?document.getElementById('elv').value:document.getElementById('edgev').value;
+  const q=new URLSearchParams({provider:prov,voice,rate:document.querySelector('[name="voice.rate"]').value,pitch:document.querySelector('[name="voice.pitch"]').value});
+  const a=document.getElementById('aud'); a.style.display='block'; a.src='/voices/preview?'+q; a.play();
+}
+</script>
+{% endblock %}

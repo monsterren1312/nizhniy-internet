@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Настройки</h1>
+<div class="grid">
+  <div class="card">
+    <h2>🔗 Аккаунты для публикации</h2>
+    {% for p,name in platform_names.items() %}
+    <div class="row" style="align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+      <div style="flex:3"><span class="dot {% if connected[p] %}on{% endif %}"></span>{{name}}
+        {% if accounts.get(p,{}).get("username") %}<span class="muted">@{{accounts[p].username}}</span>{% endif %}</div>
+      <div style="flex:0">
+      {% if connected[p] %}<form method="post" action="/auth/{{p}}/disconnect"><button class="ghost small">Отключить</button></form>
+      {% else %}<a class="btn small" href="/auth/{{p}}">Подключить</a>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    <p class="muted">Ключи приложений (Client ID / Secret) задаются в <code>.env</code> — инструкция в README.</p>
+  </div>
+
+  <form class="card" method="post" action="/settings">
+    <h2>⚙️ Сервис</h2>
+    {% for k,(env,default,label) in fields.items() %}
+      <label>{{label}}</label>
+      {% if k == "default_preset_id" %}
+        <select name="{{k}}">{% for p in presets %}<option value="{{p.id}}" {% if p.id|string==values[k] %}selected{% endif %}>{{p.name}}</option>{% endfor %}</select>
+      {% elif "token" in k or "key" in k %}
+        <input type="password" name="{{k}}" value="{{values[k]}}" autocomplete="off">
+      {% else %}
+        <input type="text" name="{{k}}" value="{{values[k]}}">
+      {% endif %}
+    {% endfor %}
+    <p class="row"><button>Сохранить</button></p>
+  </form>
+  <div class="card">
+    <h2>📱 Telegram</h2>
+    <div class="muted" style="font-size:14px">
+      1. Создай бота у <b>@BotFather</b>, вставь токен слева и сохрани.<br>
+      2. Напиши своему боту <code>/start</code> — он ответит твоим chat id. Вставь его и сохрани.<br>
+      3. Теперь сюда будут приходить готовые клипы с кнопками ✅ / 🗓 / ❌, а ссылки, отправленные боту, запускают обработку.
+    </div>
+    <form method="post" action="/settings/test-telegram"><p><button class="ghost">Отправить тест</button></p></form>
+  </div>
+</div>
+{% endblock %}

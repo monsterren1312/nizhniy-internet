@@ -1,59 +1,144 @@
-"""Рендер: вертикаль 9:16, размытый фон, вшитые субтитры, озвучка."""
+"""Рендер по шаблону: раскладка 9:16, баннеры, субтитры, прогресс-бар, музыка, озвучка."""
 from pathlib import Path
 
+import config
+from .fonts import FONTS_DIR
 from .media import run
 
 W, H = 1080, 1920
+MEDIA_DIR = config.DATA_DIR / "media"
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _esc_path(p: Path) -> str:
+    return str(p).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
 def _ass_filter(ass: Path) -> str:
-    p = str(ass).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-    return f"ass='{p}'"
+    return f"ass='{_esc_path(ass)}':fontsdir='{_esc_path(FONTS_DIR)}'"
 
 
-def vertical_clip(src: Path, out: Path, start: float, end: float, ass: Path | None,
-                  layout: str = "blur", has_audio: bool = True) -> Path:
-    """layout: blur — видео целиком по центру на размытом фоне; crop — обрезка по центру на весь экран."""
-    if layout == "crop":
-        vf = f"[0:v]scale=-2:{H},crop={W}:{H}[v0]"
-    else:
-        vf = (f"[0:v]split[a][b];"
-              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.08[bg];"
-              f"[b]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v0]")
+def _layout(mode: str, L: dict, w: int, h: int) -> str:
+    z = max(100, L.get("zoom", 100)) / 100
+    zoom = f",scale=iw*{z}:ih*{z},crop=iw/{z}:ih/{z}" if z > 1 else ""
+    if mode == "original":
+        return f"[0:v]scale=trunc(iw/2)*2:trunc(ih/2)*2{zoom}[base]"
+    if mode == "crop":
+        return f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase{zoom},crop={w}:{h}[base]"
+    if mode == "split":
+        top = int(h * L["top_pct"] / 100) // 2 * 2
+        bot = h - top
+        fx, fy, fw, fh = (L[k] / 100 for k in ("fx", "fy", "fw", "fh"))
+        return (f"[0:v]split[c][g];"
+                f"[c]crop=iw*{fw}:ih*{fh}:iw*{fx}:ih*{fy},scale={w}:{top}:force_original_aspect_ratio=increase,"
+                f"crop={w}:{top}[cam];"
+                f"[g]scale={w}:{bot}:force_original_aspect_ratio=increase{zoom},crop={w}:{bot}[game];"
+                f"[cam][game]vstack[base]")
+    # blur: целиком по центру на размытом фоне
+    return (f"[0:v]split[a][b];"
+            f"[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=25:2,"
+            f"eq=brightness=-0.08[bg];"
+            f"[b]scale={w}:-2{zoom}[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[base]")
+
+
+def _pos(pos: str, m: float) -> tuple[str, str]:
+    x = {"left": f"W*{m}", "right": f"W-w-W*{m}"}.get(
+        "left" if "left" in pos else "right" if "right" in pos else "", "(W-w)/2")
+    y = {"top": f"H*{m}", "bottom": f"H-h-H*{m}"}.get(
+        "top" if pos.startswith("top") else "bottom" if pos.startswith("bottom") else "", "(H-h)/2")
+    return x, y
+
+
+def _window(start: float, end: float, dur: float) -> tuple[float, float]:
+    s = start if start >= 0 else max(0.0, dur + start)
+    e = end if end > 0 else (dur + end if end < 0 else dur)
+    return s, e
+
+
+def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: Path | None,
+            has_audio: bool, dub: Path | None = None, src_size: tuple[int, int] = (1920, 1080)) -> Path:
+    L = preset["layout"]
+    mode = L["mode"]
+    w, h = (src_size[0] // 2 * 2, src_size[1] // 2 * 2) if mode == "original" else (W, H)
+
+    inputs = ["-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", src]
+    idx = 1
+    dub_i = music_i = None
+    if dub:
+        inputs += ["-i", dub]
+        dub_i, idx = idx, idx + 1
+    banner_inputs = []
+    for b in preset.get("banners", []):
+        f = MEDIA_DIR / Path(b.get("file") or "").name
+        if not b.get("file") or not f.exists():
+            continue
+        ext = f.suffix.lower()
+        if ext == ".gif":
+            inputs += ["-ignore_loop", "0", "-i", f]
+        elif ext in (".mp4", ".webm", ".mov"):
+            inputs += ["-stream_loop", "-1", "-i", f]
+        else:
+            inputs += ["-loop", "1", "-i", f]
+        banner_inputs.append((idx, b))
+        idx += 1
+    M = preset.get("music", {})
+    mf = MEDIA_DIR / Path(M.get("file") or "").name
+    if M.get("file") and mf.exists():
+        inputs += ["-stream_loop", "-1", "-i", mf]
+        music_i, idx = idx, idx + 1
+
+    # ---- видео ----
+    vf = [_layout(mode, L, w, h)]
+    cur = "base"
+    for n, (i, b) in enumerate(banner_inputs):
+        bw = int(w * b["size"] / 100) // 2 * 2
+        op = max(0, min(100, b["opacity"])) / 100
+        s, e = _window(b["start"], b["end"], dur)
+        x, y = _pos(b["pos"], b["margin"] / 100)
+        vf.append(f"[{i}:v]scale={bw}:-2,format=rgba,colorchannelmixer=aa={op}[bn{n}]")
+        vf.append(f"[{cur}][bn{n}]overlay={x}:{y}:eof_action=pass:shortest=0:"
+                  f"enable='between(t,{s:.2f},{e:.2f})'[v{n}]")
+        cur = f"v{n}"
+    P = preset.get("progress", {})
+    if P.get("enabled"):
+        ph = max(2, int(P["height"]))
+        vf.append(f"color=c=0x{P['color'].lstrip('#')}:s={w}x{ph}:r=30[pb]")
+        vf.append(f"[{cur}][pb]overlay=x='-w+w*t/{dur:.3f}':y=H-h:shortest=1[vp]")
+        cur = "vp"
     if ass:
-        vf += f";[v0]{_ass_filter(ass)}[v]"
+        vf.append(f"[{cur}]{_ass_filter(ass)}[vout]")
     else:
-        vf += ";[v0]null[v]"
-    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-t", f"{end - start:.3f}",
-           "-filter_complex", vf, "-map", "[v]"]
-    if has_audio:
-        cmd += ["-map", "0:a:0", "-c:a", "aac", "-b:a", "160k"]
-    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
-    run(cmd)
-    return out
+        vf.append(f"[{cur}]null[vout]")
 
-
-def dubbed_video(src: Path, dub: Path, out: Path, ass: Path | None, orig_volume: float,
-                 vertical: bool, has_audio: bool = True, start: float = 0.0, dur: float | None = None) -> Path:
-    """Накладывает русскую дорожку поверх приглушённого оригинала (+ субтитры)."""
-    if vertical:
-        vf = (f"[0:v]split[a][b];"
-              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.08[bg];"
-              f"[b]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v0]")
-    else:
-        vf = "[0:v]null[v0]"
-    vf += f";[v0]{_ass_filter(ass)}[v]" if ass else ";[v0]null[v]"
+    # ---- звук ----
+    af, mix = [], []
+    V = preset.get("voice", {})
     if has_audio:
-        af = f"[0:a]volume={orig_volume}[o];[1:a]volume=1.6[d];[o][d]amix=inputs=2:normalize=0:duration=first[aout]"
-    else:
-        af = "[1:a]volume=1.6[aout]"
-    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-i", dub]
-    if dur:
-        cmd += ["-t", f"{dur:.3f}"]
-    cmd += ["-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", out]
+        vol = V.get("original_volume", 15) / 100 if dub else 1.0
+        af.append(f"[0:a]volume={vol}[orig]")
+        mix.append("orig")
+    if dub_i is not None:
+        af.append(f"[{dub_i}:a]volume=1.6[voice]")
+        mix.append("voice")
+    if music_i is not None:
+        mvol = M.get("volume", 12) / 100
+        af.append(f"[{music_i}:a]volume={mvol}[mus0]")
+        key = "voice" if dub_i is not None else ("orig" if has_audio else None)
+        if M.get("duck") and key:
+            af.append(f"[{key}]asplit[{key}][key]")
+            af.append("[mus0][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[mus]")
+        else:
+            af.append("[mus0]anull[mus]")
+        mix.append("mus")
+    maps = ["-map", "[vout]"]
+    if mix:
+        af.append("".join(f"[{m}]" for m in mix) + f"amix=inputs={len(mix)}:normalize=0:duration=longest[aout]")
+        maps += ["-map", "[aout]"]
+
+    fc = ";".join(vf + af)
+    cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, *maps,
+           "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", out]
     run(cmd)
     return out
 
@@ -61,4 +146,14 @@ def dubbed_video(src: Path, dub: Path, out: Path, ass: Path | None, orig_volume:
 def thumbnail(video: Path, out: Path, at: float = 1.0) -> Path:
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at:.2f}", "-i", video, "-frames:v", "1",
          "-vf", "scale=360:-2", out])
+    return out
+
+
+def preview_frame(src: Path, out: Path, preset: dict, ass: Path | None, at: float, has_audio: bool,
+                  src_size) -> Path:
+    """Быстрый кадр-превью шаблона (для страницы редактирования)."""
+    tmp = out.with_suffix(".mp4")
+    compose(src, tmp, preset, max(0.0, at - 1), 1.5, ass, has_audio, src_size=src_size)
+    run(["ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", tmp, "-frames:v", "1", "-vf", "scale=540:-2", out])
+    tmp.unlink(missing_ok=True)
     return out

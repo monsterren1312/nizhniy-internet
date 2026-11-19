@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoClips</title>
+{% block head %}{% endblock %}
+<style>
+:root{--bg:#0f0f13;--card:#1a1a22;--line:#2a2a36;--text:#ececf1;--muted:#9a9aab;--acc:#9147ff;--ok:#2ecc71;--err:#ff5c5c;--warn:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+nav{display:flex;gap:4px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:#121219;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav .logo{font-weight:700;margin-right:12px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:8px;white-space:nowrap}
+nav a.on,nav a:hover{background:var(--card);color:var(--text)}
+main{max-width:1150px;margin:0 auto;padding:20px 16px 60px}
+h1{margin:0 0 4px;font-size:24px} h2{font-size:17px;margin:0 0 12px} h3{font-size:15px;margin:18px 0 8px;color:#c4a8ff}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#111118;color:var(--text);font:inherit}
+input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:#111118;padding:2px}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:90px}
+.chk{display:flex;gap:6px;align-items:center;margin:8px 12px 0 0;color:var(--text);font-size:14px;flex:0 0 auto!important;min-width:0!important}
+.chk input{width:auto}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button.danger{background:transparent;border:1px solid #5a2a2a;color:var(--err)}
+button.small,.btn.small{padding:5px 10px;font-size:13px}
+form.inline{display:inline}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:12px}
+.status{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.status.done,.status.published{background:#1d3b2a;color:var(--ok)} .status.error,.status.failed,.status.rejected{background:#3b1d1d;color:var(--err)}
+.status.running,.status.queued,.status.pending{background:#2c2350;color:#c4a8ff} .status.ready{background:#3b321d;color:var(--warn)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)} .dot.on{background:var(--ok)}
+.msg{background:#2c2350;border:1px solid var(--acc);padding:10px 14px;border-radius:10px;margin:12px 0}
+code{background:#111118;padding:1px 5px;border-radius:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">🎬 AutoClips</span>
+  {% for href,name in [("/","Главная"),("/presets","Шаблоны"),("/library","Шрифты · Медиа · Голоса"),("/autopilot","Автопилот"),("/settings","Настройки")] %}
+  <a href="{{href}}" class="{% if (href=='/' and path=='/') or (href!='/' and path.startswith(href)) %}on{% endif %}">{{name}}</a>
+  {% endfor %}
+</nav>
+<main>
+{% if msg %}<div class="msg">{{msg}}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

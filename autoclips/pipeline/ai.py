@@ -48,7 +48,7 @@ class Highlight(BaseModel):
     start: float = Field(description="Начало клипа, секунды от начала видео")
     end: float = Field(description="Конец клипа, секунды")
     score: int = Field(description="Насколько вирусный момент, 1-10")
-    hook: str = Field(description="Короткий цепляющий заголовок на экране, по-русски, до 50 символов, можно эмодзи")
+    hook: str = Field(description="Короткий цепляющий заголовок на экране, по-русски, до 50 символов, БЕЗ эмодзи")
     title: str = Field(description="Название ролика для YouTube Shorts, по-русски, до 90 символов")
     description: str = Field(description="Подпись к посту для TikTok/Instagram по-русски, 1-2 предложения")
     hashtags: list[str] = Field(description="5-8 хэштегов без #")
@@ -102,32 +102,34 @@ def find_highlights(tr: dict, duration: float, loud: list[tuple[float, float]], 
 
 class TranslatedSeg(BaseModel):
     i: int
-    ru: str = Field(description="Перевод на русский; длина произношения примерно как у оригинала")
+    ru: str = Field(description="Перевод; длина произношения примерно как у оригинала")
 
 
 class Translation(BaseModel):
     segments: list[TranslatedSeg]
-    title: str = Field(description="Название ролика по-русски, до 90 символов")
-    description: str = Field(description="Описание поста по-русски, 1-2 предложения")
+    title: str = Field(description="Название ролика на языке перевода, до 90 символов, без эмодзи")
+    description: str = Field(description="Описание поста на языке перевода, 1-2 предложения")
     hashtags: list[str] = Field(description="5-8 хэштегов без #")
 
 
-TRANSLATE_SYSTEM = """Ты — профессиональный переводчик и автор дубляжа с английского на русский.
+TRANSLATE_SYSTEM = """Ты — профессиональный переводчик и автор дубляжа. Переводи на {lang} язык.
 Переводи естественно, разговорным языком, сохраняя смысл, юмор и интонацию; сленг адаптируй.
 Перевод будет озвучен поверх оригинала, поэтому каждая фраза должна произноситься
 примерно за то же время, что и оригинал: избегай многословия, сокращай где можно.
 Имена собственные и названия игр оставляй узнаваемыми. Количество и номера сегментов сохраняй."""
 
 
-def translate(tr: dict, batch: int = 150) -> Translation:
+def translate(tr: dict, target: str = "ru", batch: int = 150) -> Translation:
+    from presets import LANGS
+    system = TRANSLATE_SYSTEM.format(lang=LANGS.get(target, target))
     segs = tr["segments"]
     all_ru: dict[int, str] = {}
     meta = None
     for b in range(0, len(segs), batch):
         chunk = segs[b:b + batch]
-        payload = [{"i": b + k, "dur": round(s["end"] - s["start"], 1), "en": s["text"]}
+        payload = [{"i": b + k, "dur": round(s["end"] - s["start"], 1), "src": s["text"]}
                    for k, s in enumerate(chunk)]
-        res = _parse(TRANSLATE_SYSTEM, json.dumps(payload, ensure_ascii=False), Translation, effort="medium")
+        res = _parse(system, json.dumps(payload, ensure_ascii=False), Translation, effort="medium")
         for t in res.segments:
             all_ru[t.i] = t.ru
         meta = meta or res

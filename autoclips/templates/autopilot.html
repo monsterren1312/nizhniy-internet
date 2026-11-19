@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
+{% block content %}
+<h1>🤖 Автопилот</h1>
+<div class="muted">Сервис сам следит за каналами, режет/переводит и публикует по расписанию. Ты только получаешь уведомления в Telegram.</div>
+
+<div class="grid">
+  <form class="card" method="post" action="/watchers">
+    <h2>+ Следить за каналом</h2>
+    <div class="row">
+      <div><label>Что отслеживать</label><select name="mode" id="mode" onchange="document.getElementById('act').style.display=this.value=='videos'?'block':'none'">
+        <option value="live">🔴 Стримы (Twitch / Kick / YouTube live)</option>
+        <option value="videos">🆕 Новые видео на канале</option>
+      </select></div>
+      <div><label>Название</label><input type="text" name="name" placeholder="Мой твич"></div>
+    </div>
+    <label>Канал</label>
+    <input type="text" name="url" required placeholder="ник на Twitch, https://twitch.tv/ник или https://youtube.com/@канал/videos">
+    <div class="row">
+      <div id="act" style="display:none"><label>Что делать с новым видео</label><select name="action">
+        <option value="clips">✂️ Нарезать на клипы</option><option value="translate">🌍 Перевести и озвучить</option></select></div>
+      <div><label>Шаблон</label><select name="preset_id">{% for p in presets %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></div>
+    </div>
+    <p><button>Добавить</button></p>
+    <div class="hint">Куда и когда публиковать — задаётся в шаблоне (раздел «Публикация»). При добавлении канала уже вышедшие видео пропускаются.</div>
+  </form>
+
+  <div class="card">
+    <h2>Как это работает</h2>
+    <div class="muted" style="font-size:14px">
+      1. <b>Стримы:</b> как только канал выходит в эфир, запись идёт кусками по {{ 20 }} мин; каждый кусок сразу режется на клипы.<br><br>
+      2. <b>Новые видео:</b> например, англоязычный YouTube-канал — каждое новое видео автоматически переводится и озвучивается.<br><br>
+      3. <b>Публикация:</b> по режиму шаблона — на проверку (кнопки ✅/🗓/❌ прямо в Telegram), сразу или по расписанию с интервалом и лимитом в день.<br><br>
+      4. <b>Telegram-бот:</b> просто отправь ему ссылку — запустится нарезка; <code>/tr ссылка</code> — перевод.
+    </div>
+  </div>
+</div>
+
+<h2>Каналы</h2>
+<div class="card">
+<table>
+  <tr><th>Канал</th><th>Режим</th><th>Шаблон</th><th>Статус</th><th>Проверка</th><th></th></tr>
+  {% for w in watchers %}
+  <tr>
+    <td><span class="dot {% if w.enabled %}on{% endif %}"></span><b>{{w.name}}</b><div class="muted" style="font-size:11px;word-break:break-all">{{w.url}}</div></td>
+    <td>{{ "🔴 стримы" if w.mode=="live" else ("🆕 видео → " ~ ("перевод" if w.action=="translate" else "нарезка")) }}</td>
+    <td class="muted">{% for p in presets if p.id==w.preset_id %}{{p.name}}{% endfor %}</td>
+    <td class="muted">{{w.last_status}}</td>
+    <td class="muted">{{w.last_check|dt}}</td>
+    <td style="text-align:right;white-space:nowrap">
+      <form class="inline" method="post" action="/watchers/{{w.id}}/check"><button class="ghost small">Проверить</button></form>
+      <form class="inline" method="post" action="/watchers/{{w.id}}/toggle"><button class="ghost small">{{ "Пауза" if w.enabled else "Вкл" }}</button></form>
+      <form class="inline" method="post" action="/watchers/{{w.id}}/delete" onsubmit="return confirm('Удалить?')"><button class="danger small">✕</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">Пока нет каналов</td></tr>{% endfor %}
+</table>
+</div>
+
+<h2 style="margin-top:24px">🗓 Очередь публикаций</h2>
+<div class="card">
+<table>
+  <tr><th></th><th>Клип</th><th>Площадка</th><th>Когда</th><th>Статус</th><th></th></tr>
+  {% for p in posts %}
+  <tr>
+    <td style="width:46px">{% if p.thumb %}<img src="/clips/{{p.clip_id}}/thumb" style="width:40px;border-radius:4px">{% endif %}</td>
+    <td>{{p.title}}<div class="muted" style="font-size:11px;word-break:break-all">{{p.result}}</div></td>
+    <td>{{platform_names.get(p.platform,p.platform)}}</td>
+    <td class="muted">{{p.run_at|dt}}</td>
+    <td><span class="status {{p.status}}">{{p.status}}</span></td>
+    <td style="text-align:right;white-space:nowrap">
+      {% if p.status=="pending" %}
+      <form class="inline" method="post" action="/posts/{{p.id}}/now"><button class="ghost small">Сейчас</button></form>
+      <form class="inline" method="post" action="/posts/{{p.id}}/delete"><button class="danger small">✕</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">Очередь пуста</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}
