@@ -18,17 +18,17 @@ def auth_url(redirect_uri: str, state: str) -> str:
     })
 
 
-def exchange_code(code: str, redirect_uri: str):
+def exchange_code(uid: int, code: str, redirect_uri: str):
     r = requests.post("https://oauth2.googleapis.com/token", data={
         "code": code, "client_id": config.YOUTUBE_CLIENT_ID, "client_secret": config.YOUTUBE_CLIENT_SECRET,
         "redirect_uri": redirect_uri, "grant_type": "authorization_code",
     }, timeout=30)
     r.raise_for_status()
-    accounts.save("youtube", {"refresh_token": r.json()["refresh_token"]})
+    accounts.save(uid, "youtube", {"refresh_token": r.json()["refresh_token"]})
 
 
-def _access_token() -> str:
-    rt = accounts.get("youtube").get("refresh_token")
+def _access_token(uid: int) -> str:
+    rt = accounts.get(uid, "youtube").get("refresh_token")
     if not rt:
         raise RuntimeError("YouTube не подключён")
     r = requests.post("https://oauth2.googleapis.com/token", data={
@@ -39,8 +39,8 @@ def _access_token() -> str:
     return r.json()["access_token"]
 
 
-def publish(video: Path, title: str, description: str, hashtags: list[str]) -> str:
-    token = _access_token()
+def publish(uid: int, video: Path, title: str, description: str, hashtags: list[str]) -> str:
+    token = _access_token(uid)
     tags = [h.lstrip("#") for h in hashtags]
     if "Shorts" not in tags:
         tags.append("Shorts")

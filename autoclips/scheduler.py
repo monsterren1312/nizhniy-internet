@@ -1,14 +1,13 @@
-"""Автопилот: следит за каналами, публикует по расписанию, чистит старые исходники."""
+"""Автопилот: следит за каналами пользователей, публикует по расписанию, чистит диск."""
 import logging
 import shutil
 import threading
 import time
+from pathlib import Path
 
 import config
 import db
 import jobs
-import notify
-import settings
 from pipeline import download
 
 log = logging.getLogger("autopilot")
@@ -17,6 +16,18 @@ log = logging.getLogger("autopilot")
 def _job_active(job_id) -> bool:
     j = db.get_job(job_id) if job_id else None
     return bool(j and j["status"] in ("queued", "running"))
+
+
+def _start(w: dict, kind: str, url: str) -> int | None:
+    user = db.get_user(w["user_id"])
+    if not user or user["blocked"]:
+        return None
+    try:
+        jobs.check_quota(user)
+    except jobs.QuotaError as e:
+        db.update_watcher(w["id"], last_check=time.time(), last_status=f"⏸ {e}")
+        return None
+    return jobs.submit(w["user_id"], kind, url, w["preset_id"], watcher_id=w["id"])
 
 
 def check_watcher(w: dict):
@@ -28,32 +39,36 @@ def check_watcher(w: dict):
             db.update_watcher(w["id"], last_check=now, last_status="🔴 идёт запись стрима")
             return
         if download.is_live(w["url"]):
-            jid = jobs.submit("clips", w["url"], w["preset_id"], watcher_id=w["id"])
-            db.update_watcher(w["id"], last_check=now, active_job_id=jid, last_status=f"🔴 стрим! задача #{jid}")
-            notify.send(f"🔴 {w['name']} в эфире — автопилот запустил нарезку (#{jid})")
+            jid = _start(w, "clips", w["url"])
+            if jid:
+                db.update_watcher(w["id"], last_check=now, active_job_id=jid, last_status=f"🔴 стрим! задача #{jid}")
         else:
             db.update_watcher(w["id"], last_check=now, last_status="⚪ оффлайн")
         return
     vids = download.latest_videos(w["url"], limit=5)
-    seen = set(w["seen"] or [])
-    first_run = not seen and not w["last_check"]
-    new = [v for v in vids if v["id"] not in seen]
-    if first_run:
+    seen = list(w["seen"] or [])
+    if not seen and not w["last_check"]:
         # при добавлении канала старые видео не трогаем — только новые
         db.update_watcher(w["id"], seen=[v["id"] for v in vids], last_check=now,
-                          last_status=f"запомнил {len(vids)} существующих видео, жду новые")
+                          last_status=f"запомнил {len(vids)} видео, жду новые")
         return
+    new = [v for v in vids if v["id"] not in seen]
+    started = 0
     for v in reversed(new):
-        jid = jobs.submit(w["action"], v["url"], w["preset_id"], watcher_id=w["id"])
-        notify.send(f"🆕 {w['name']}: «{notify._esc(v['title'])}» → задача #{jid}")
-        seen.add(v["id"])
-    db.update_watcher(w["id"], seen=list(seen)[-200:], last_check=now,
-                      last_status=f"новых: {len(new)}" if new else "новых видео нет")
+        if not _start(w, w["action"], v["url"]):
+            break
+        seen.append(v["id"])
+        started += 1
+    if started < len(new):  # упёрлись в лимит — статус уже выставил _start, остальные возьмём позже
+        db.update_watcher(w["id"], seen=seen[-200:], last_check=now)
+    else:
+        db.update_watcher(w["id"], seen=seen[-200:], last_check=now,
+                          last_status=f"новых: {started}" if new else "новых видео нет")
 
 
 def _watch_loop():
     while True:
-        interval = max(1, int(settings.get("watch_interval_min") or 3)) * 60
+        interval = max(1, config.WATCH_INTERVAL_MIN) * 60
         for w in db.list_watchers():
             if not w["enabled"] or time.time() - (w["last_check"] or 0) < interval:
                 continue
@@ -72,37 +87,48 @@ def _publish_loop():
             try:
                 res = jobs.publish_now(p["clip_id"], p["platform"])
                 db.update_post(p["id"], status="done", result=res)
-                notify.send(f"📤 По расписанию → {p['platform']}: {res}")
             except Exception as e:
                 att = (p["attempts"] or 0) + 1
                 if att >= 3:
                     db.update_post(p["id"], status="failed", result=str(e)[:500], attempts=att)
-                    notify.send(f"⚠️ {p['platform']}: не удалось опубликовать клип #{p['clip_id']} — "
-                                f"{notify._esc(str(e))[:300]}")
                 else:  # повтор через 15 минут
                     db.update_post(p["id"], status="pending", run_at=time.time() + 900,
                                    result=f"повтор: {e}"[:500], attempts=att)
         time.sleep(30)
 
 
+def _rm(p: Path):
+    shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
+
+
+def cleanup():
+    """Удаляет тяжёлые исходники через KEEP_SOURCES_DAYS и готовые клипы через KEEP_CLIPS_DAYS."""
+    if config.KEEP_SOURCES_DAYS > 0:
+        cutoff = time.time() - config.KEEP_SOURCES_DAYS * 86400
+        for j in db.list_jobs(None, 100000):
+            if j["status"] in ("done", "error", "cancelled") and j["updated"] < cutoff:
+                d = config.DATA_DIR / "jobs" / str(j["id"])
+                for pat in ("source.*", "audio.wav", "*/audio.wav", "*_tts", "*/*_tts", "tts", "live"):
+                    for f in d.glob(pat):
+                        _rm(f)
+                if j["source"].startswith("file:"):
+                    src = Path(j["source"][5:])
+                    if (config.DATA_DIR / "uploads") in src.parents:
+                        _rm(src.parent)
+    if config.KEEP_CLIPS_DAYS > 0:
+        for c in db.old_clips(time.time() - config.KEEP_CLIPS_DAYS * 86400):
+            for f in (c["path"], c["thumb"]):
+                if f:
+                    Path(f).unlink(missing_ok=True)
+            db.update_clip(c["id"], path="", status="expired")
+
+
 def _cleanup_loop():
-    """Удаляет тяжёлые исходники (скачанные видео, записи стрима, аудио). Клипы остаются."""
     while True:
-        days = int(settings.get("keep_sources_days") or 0)
-        if days > 0:
-            cutoff = time.time() - days * 86400
-            for j in db.list_jobs(5000):
-                if j["status"] in ("done", "error") and j["updated"] < cutoff:
-                    d = config.DATA_DIR / "jobs" / str(j["id"])
-                    for pat in ("source.*", "audio.wav", "*/audio.wav", "*_tts", "*/*_tts", "tts"):
-                        for f in d.glob(pat):
-                            shutil.rmtree(f, ignore_errors=True) if f.is_dir() else f.unlink(missing_ok=True)
-                    shutil.rmtree(d / "live", ignore_errors=True)
-                    if j["source"].startswith("file:"):
-                        up = config.DATA_DIR / "uploads"
-                        src = __import__("pathlib").Path(j["source"][5:])
-                        if up in src.parents:
-                            shutil.rmtree(src.parent, ignore_errors=True)
+        try:
+            cleanup()
+        except Exception:
+            log.exception("cleanup")
         time.sleep(3600)
 
 

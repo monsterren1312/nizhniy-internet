@@ -24,7 +24,7 @@
       <div><label>Клипов</label><input type="number" name="count" placeholder="из шаблона" min="1" max="40"></div>
     </div>
     <p><button>Запустить</button> <a class="btn ghost" href="/presets">Настроить шаблоны</a></p>
-    <div class="hint">Идёт live — сервис пишет стрим кусками и режет каждый, пока стрим не закончится. Чтобы всё происходило само при каждом стриме — добавь канал в <a href="/autopilot" style="color:#c4a8ff">Автопилот</a>.</div>
+    <div class="hint">Идёт live — сервис пишет стрим кусками и режет каждый, пока стрим не закончится. Чтобы всё происходило само при каждом стриме — добавь канал в <a href="/autopilot" style="color:#c4a8ff">Автопилот</a>.<br>Публикация в соцсети — после подключения аккаунтов в <a href="/settings" style="color:#c4a8ff">Профиле</a>.</div>
   </form>
 
   <form class="card" method="post" action="/jobs/translate" enctype="multipart/form-data">
@@ -51,7 +51,7 @@
 </div>
 
 <h2>Задачи</h2>
-{% if not jobs %}<div class="muted">Пока пусто.</div>{% endif %}
+{% if not jobs %}<div class="card muted">Здесь появятся твои клипы. Вставь ссылку выше и нажми «Запустить» — обработка часа видео занимает 10–30 минут, страницу можно закрыть.</div>{% endif %}
 {% for j in jobs %}
 <div class="card job">
   <div class="row" style="justify-content:space-between;align-items:center">
@@ -76,7 +76,7 @@
       <div class="b">
         <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
           <span class="muted">{% if c.score %}🔥 {{c.score}}/10 · {{ "%.0f"|format(c.start) }}–{{ "%.0f"|format(c.end_) }}с{% endif %}</span>
-          <span class="status {{c.status}}" style="flex:0">{{ {"ready":"на проверке","queued":"в очереди","published":"опубликован","rejected":"пропущен"}.get(c.status, c.status) }}</span>
+          <span class="status {{c.status}}" style="flex:0">{{ {"ready":"на проверке","queued":"в очереди","published":"опубликован","rejected":"пропущен","expired":"удалён"}.get(c.status, c.status) }}</span>
         </div>
         <form method="post" action="/clips/{{c.id}}/edit">
           <input type="text" name="title" value="{{c.title}}" onchange="this.form.submit()">

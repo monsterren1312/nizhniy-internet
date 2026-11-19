@@ -156,7 +156,7 @@ legend{padding:0 8px;font-weight:600}
         {% for v in edge_voices %}<option value="{{v.id}}" {% if v.id==p.voice.voice %}selected{% endif %}>{{v.name}}</option>{% endfor %}
       </select></div>
       <div style="flex:2"><label>Голос ElevenLabs</label><select name="voice.eleven_voice_id" id="elv">
-        <option value="">{{ "— выбери —" if eleven_voices else "нужен API key в Настройках" }}</option>
+        <option value="">{{ "— выбери —" if eleven_voices else "нужен API key в Профиле" }}</option>
         {% for v in eleven_voices %}<option value="{{v.id}}" {% if v.id==p.voice.eleven_voice_id %}selected{% endif %}>{{v.name}}</option>{% endfor %}
       </select></div>
     </div>
@@ -171,7 +171,7 @@ legend{padding:0 8px;font-weight:600}
 
   <fieldset><legend>📤 Публикация</legend>
     <div class="row">
-      {{ sel("publish.mode", p.publish.mode, "Режим", [("review","Сначала на проверку (кнопки в Telegram и панели)"),("instant","Публиковать сразу"),("queue","По расписанию (равномерно)")]) }}
+      {{ sel("publish.mode", p.publish.mode, "Режим", [("review","Сначала на проверку (на сайте)"),("instant","Публиковать сразу"),("queue","По расписанию (равномерно)")]) }}
     </div>
     <div class="row">
       {% for k,name in platform_names.items() %}

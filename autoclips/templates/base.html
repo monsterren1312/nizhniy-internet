@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoClips</title>
+<title>{{site}}</title>
+<meta name="description" content="ИИ режет стримы на клипы и переводит видео с озвучкой, публикует в TikTok, Reels и Shorts">
 {% block head %}{% endblock %}
 <style>
 :root{--bg:#0f0f13;--card:#1a1a22;--line:#2a2a36;--text:#ececf1;--muted:#9a9aab;--acc:#9147ff;--ok:#2ecc71;--err:#ff5c5c;--warn:#f5a623}
@@ -45,14 +46,26 @@ code{background:#111118;padding:1px 5px;border-radius:4px}
 </head>
 <body>
 <nav>
-  <span class="logo">🎬 AutoClips</span>
-  {% for href,name in [("/","Главная"),("/presets","Шаблоны"),("/library","Шрифты · Медиа · Голоса"),("/autopilot","Автопилот"),("/settings","Настройки")] %}
-  <a href="{{href}}" class="{% if (href=='/' and path=='/') or (href!='/' and path.startswith(href)) %}on{% endif %}">{{name}}</a>
-  {% endfor %}
+  <a class="logo" href="{{ '/app' if user else '/' }}" style="color:var(--text);padding:0">🎬 {{site}}</a>
+  {% if user %}
+    {% for href,name in [("/app","Мои видео"),("/presets","Шаблоны"),("/library","Шрифты · Медиа · Голоса"),("/autopilot","Автопилот"),("/settings","Профиль")] + ([("/admin","Админка")] if user.is_admin else []) %}
+    <a href="{{href}}" class="{% if path.startswith(href) %}on{% endif %}">{{name}}</a>
+    {% endfor %}
+    <span style="flex:1"></span>
+    {% if usage %}<span class="muted" title="Минут видео за последние 24 часа" style="white-space:nowrap;margin-right:8px">⏱ {{usage.used}}{% if usage.limit is not none %} / {{usage.limit}}{% endif %} мин</span>{% endif %}
+    <a href="/logout" title="{{user.email}}">Выйти</a>
+  {% else %}
+    <span style="flex:1"></span>
+    <a href="/login" class="{% if path=='/login' %}on{% endif %}">Войти</a>
+    <a href="/register" class="btn" style="color:#fff">Регистрация</a>
+  {% endif %}
 </nav>
 <main>
 {% if msg %}<div class="msg">{{msg}}</div>{% endif %}
 {% block content %}{% endblock %}
 </main>
+<footer style="text-align:center;padding:24px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)">
+  {{site}} · <a href="/terms" style="color:var(--muted)">Правила и конфиденциальность</a>
+</footer>
 </body>
 </html>

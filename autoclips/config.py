@@ -37,21 +37,35 @@ LIVE_CHUNK_MINUTES = int(os.environ.get("LIVE_CHUNK_MINUTES", "20"))
 # --- Публикация ---
 YOUTUBE_CLIENT_ID = os.environ.get("YOUTUBE_CLIENT_ID", "")
 YOUTUBE_CLIENT_SECRET = os.environ.get("YOUTUBE_CLIENT_SECRET", "")
-YOUTUBE_REFRESH_TOKEN = os.environ.get("YOUTUBE_REFRESH_TOKEN", "")
 YOUTUBE_PRIVACY = os.environ.get("YOUTUBE_PRIVACY", "public")  # public / unlisted / private
 
-TIKTOK_ACCESS_TOKEN = os.environ.get("TIKTOK_ACCESS_TOKEN", "")
 TIKTOK_PRIVACY = os.environ.get("TIKTOK_PRIVACY", "PUBLIC_TO_EVERYONE")  # SELF_ONLY для неаудированных приложений
 
 
-# Простая защита веб-панели паролем (пусто = без пароля)
-PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")  # адрес сервиса для OAuth redirect
-PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "")
 
 # OAuth-приложения для кнопок «Подключить аккаунт» в панели
 TIKTOK_CLIENT_KEY = os.environ.get("TIKTOK_CLIENT_KEY", "")
 TIKTOK_CLIENT_SECRET = os.environ.get("TIKTOK_CLIENT_SECRET", "")
 INSTAGRAM_APP_ID = os.environ.get("INSTAGRAM_APP_ID", "")
 INSTAGRAM_APP_SECRET = os.environ.get("INSTAGRAM_APP_SECRET", "")
-INSTAGRAM_USER_ID = os.environ.get("INSTAGRAM_USER_ID", "")
-INSTAGRAM_ACCESS_TOKEN = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "")
+
+# --- Сайт ---
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")  # https://твой-домен (для OAuth и cookies)
+SECRET_KEY = os.environ.get("SECRET_KEY", "")                      # длинная случайная строка
+SITE_NAME = os.environ.get("SITE_NAME", "AutoClips")
+ALLOW_SIGNUP = os.environ.get("ALLOW_SIGNUP", "1") == "1"          # 0 = регистрация закрыта
+ADMIN_EMAILS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+
+# --- Лимиты для пользователей (админов не касаются) ---
+FREE_MINUTES_PER_DAY = int(os.environ.get("FREE_MINUTES_PER_DAY", "60"))   # минут исходного видео в сутки
+MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "2048"))
+MAX_ACTIVE_JOBS = int(os.environ.get("MAX_ACTIVE_JOBS", "2"))              # задач в очереди/работе на человека
+MAX_WATCHERS = int(os.environ.get("MAX_WATCHERS", "3"))
+MAX_MEDIA_MB = int(os.environ.get("MAX_MEDIA_MB", "200"))                  # баннеры и музыка на человека
+LIVE_ALLOWED = os.environ.get("LIVE_ALLOWED", "1") == "1"                  # разрешить запись live-стримов
+
+# --- Сервер ---
+WORKERS = int(os.environ.get("WORKERS", "3"))                 # одновременных задач на сервере
+WATCH_INTERVAL_MIN = int(os.environ.get("WATCH_INTERVAL_MIN", "3"))
+KEEP_SOURCES_DAYS = int(os.environ.get("KEEP_SOURCES_DAYS", "2"))
+KEEP_CLIPS_DAYS = int(os.environ.get("KEEP_CLIPS_DAYS", "30"))  # готовые клипы удаляются через N дней (0 = никогда)

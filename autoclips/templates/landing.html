@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block head %}
+<style>
+.hero{text-align:center;padding:56px 0 32px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px}
+.hero h1 span{background:linear-gradient(90deg,#9147ff,#ff4f8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.hero .btn{font-size:17px;padding:13px 26px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:28px 0}
+.feat .card h2{font-size:17px}
+.feat .card p{color:var(--muted);margin:0;font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps .card::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);font-weight:700;margin-bottom:8px}
+.plat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.plat span{border:1px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--muted);font-size:14px}
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Стрим → <span>вирусные клипы</span><br>без монтажа</h1>
+  <p>Вставь ссылку на Twitch-стрим или любое видео. ИИ сам найдёт лучшие моменты, сделает вертикальные клипы с субтитрами и опубликует в TikTok, Reels и Shorts. А англоязычные видео — переведёт и озвучит на русском.</p>
+  {% if signup %}<a class="btn" href="/register">Попробовать бесплатно</a>{% else %}<a class="btn" href="/login">Войти</a>{% endif %}
+  <div class="muted" style="margin-top:10px">{{free_minutes}} минут видео в день бесплатно · без карты</div>
+  <div class="plat"><span>Twitch</span><span>YouTube</span><span>Kick</span><span>→</span><span>TikTok</span><span>Instagram Reels</span><span>YouTube Shorts</span></div>
+</section>
+
+<div class="feat">
+  <div class="card"><h2>✂️ ИИ-нарезка</h2><p>Распознаёт речь, слышит реакции и крики, выбирает самые сильные моменты и пишет к каждому цепляющий заголовок, описание и хэштеги.</p></div>
+  <div class="card"><h2>🌍 Перевод с озвучкой</h2><p>Любое английское видео по ссылке — на русский, украинский и другие языки. Живой перевод, голос попадает в тайминг, субтитры вшиты.</p></div>
+  <div class="card"><h2>🎨 Свой стиль</h2><p>Субтитры с подсветкой слов, 20+ шрифтов, логотип и баннеры, вебка сверху + игра снизу, музыка, прогресс-бар.</p></div>
+  <div class="card"><h2>🎙 Голоса</h2><p>Десятки бесплатных голосов, премиум-голоса ElevenLabs и даже клон твоего собственного голоса.</p></div>
+  <div class="card"><h2>🤖 Автопилот</h2><p>Подключи свой канал — как только начнётся стрим, сервис сам запишет его, нарежет и выложит по расписанию.</p></div>
+  <div class="card"><h2>📤 Автопубликация</h2><p>TikTok, Instagram Reels и YouTube Shorts в один клик или по расписанию: интервал, часы, лимит в день.</p></div>
+</div>
+
+<h2 style="text-align:center;margin-top:40px">Как это работает</h2>
+<div class="steps">
+  <div class="card">Зарегистрируйся и подключи свои соцсети</div>
+  <div class="card">Вставь ссылку на стрим или видео</div>
+  <div class="card">Посмотри готовые клипы и поправь заголовки</div>
+  <div class="card">Опубликуй сразу или поставь в расписание</div>
+</div>
+{% if signup %}<p style="text-align:center;margin-top:36px"><a class="btn" href="/register" style="font-size:17px;padding:13px 26px">Начать бесплатно</a></p>{% endif %}
+{% endblock %}

@@ -24,7 +24,7 @@ def auth_url(redirect_uri: str, state: str) -> str:
     })
 
 
-def _token_request(data: dict):
+def _token_request(uid: int, data: dict):
     r = requests.post(f"{API}/oauth/token/", data={
         "client_key": config.TIKTOK_CLIENT_KEY, "client_secret": config.TIKTOK_CLIENT_SECRET, **data,
     }, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=30)
@@ -32,28 +32,28 @@ def _token_request(data: dict):
     j = r.json()
     if "access_token" not in j:
         raise RuntimeError(f"TikTok OAuth: {j}")
-    accounts.save("tiktok", {
+    accounts.save(uid, "tiktok", {
         "access_token": j["access_token"], "refresh_token": j.get("refresh_token", ""),
         "expires_at": time.time() + int(j.get("expires_in", 86400)) - 300, "open_id": j.get("open_id", ""),
     })
 
 
-def exchange_code(code: str, redirect_uri: str):
-    _token_request({"code": code, "grant_type": "authorization_code", "redirect_uri": redirect_uri})
+def exchange_code(uid: int, code: str, redirect_uri: str):
+    _token_request(uid, {"code": code, "grant_type": "authorization_code", "redirect_uri": redirect_uri})
 
 
-def _access_token() -> str:
-    acc = accounts.get("tiktok")
+def _access_token(uid: int) -> str:
+    acc = accounts.get(uid, "tiktok")
     if acc.get("refresh_token") and acc.get("expires_at", 0) < time.time() and config.TIKTOK_CLIENT_KEY:
-        _token_request({"grant_type": "refresh_token", "refresh_token": acc["refresh_token"]})
-        acc = accounts.get("tiktok")
+        _token_request(uid, {"grant_type": "refresh_token", "refresh_token": acc["refresh_token"]})
+        acc = accounts.get(uid, "tiktok")
     if not acc.get("access_token"):
         raise RuntimeError("TikTok не подключён")
     return acc["access_token"]
 
 
-def publish(video: Path, title: str, description: str, hashtags: list[str]) -> str:
-    token = _access_token()
+def publish(uid: int, video: Path, title: str, description: str, hashtags: list[str]) -> str:
+    token = _access_token(uid)
     h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
     size = video.stat().st_size
     chunk = size if size < CHUNK * 2 else CHUNK

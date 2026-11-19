@@ -5,7 +5,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-ENV AUTOCLIPS_DATA_DIR=/data
+ENV AUTOCLIPS_DATA_DIR=/data HF_HOME=/data/models PYTHONUNBUFFERED=1
 VOLUME /data
 EXPOSE 8000
+HEALTHCHECK --interval=60s --timeout=5s CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"
 CMD ["python", "app.py"]

@@ -6,8 +6,13 @@ from .fonts import FONTS_DIR
 from .media import run
 
 W, H = 1080, 1920
-MEDIA_DIR = config.DATA_DIR / "media"
-MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def media_dir(user_id) -> Path:
+    """Баннеры и музыка — у каждого пользователя своя папка."""
+    d = config.DATA_DIR / "users" / str(user_id or 0) / "media"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
 
 
 def _esc_path(p: Path) -> str:
@@ -56,7 +61,9 @@ def _window(start: float, end: float, dur: float) -> tuple[float, float]:
 
 
 def compose(src: Path, out: Path, preset: dict, start: float, dur: float, ass: Path | None,
-            has_audio: bool, dub: Path | None = None, src_size: tuple[int, int] = (1920, 1080)) -> Path:
+            has_audio: bool, dub: Path | None = None, src_size: tuple[int, int] = (1920, 1080),
+            user_id=None) -> Path:
+    MEDIA_DIR = media_dir(user_id)
     L = preset["layout"]
     mode = L["mode"]
     w, h = (src_size[0] // 2 * 2, src_size[1] // 2 * 2) if mode == "original" else (W, H)
@@ -150,10 +157,10 @@ def thumbnail(video: Path, out: Path, at: float = 1.0) -> Path:
 
 
 def preview_frame(src: Path, out: Path, preset: dict, ass: Path | None, at: float, has_audio: bool,
-                  src_size) -> Path:
+                  src_size, user_id=None) -> Path:
     """Быстрый кадр-превью шаблона (для страницы редактирования)."""
     tmp = out.with_suffix(".mp4")
-    compose(src, tmp, preset, max(0.0, at - 1), 1.5, ass, has_audio, src_size=src_size)
+    compose(src, tmp, preset, max(0.0, at - 1), 1.5, ass, has_audio, src_size=src_size, user_id=user_id)
     run(["ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", tmp, "-frames:v", "1", "-vf", "scale=540:-2", out])
     tmp.unlink(missing_ok=True)
     return out

@@ -23,11 +23,11 @@
       <label>…или загрузить свой (.ttf / .otf)</label>
       <div class="row"><div style="flex:3"><input type="file" name="file" accept=".ttf,.otf"></div><div style="flex:0"><button class="ghost">Загрузить</button></div></div>
     </form>
-    <h3>Установленные</h3>
+    <h3>Установленные <span class="muted">(общие для всех пользователей)</span></h3>
     <table>
       {% for f in fonts if f.custom %}
       <tr><td>{{f.name}}</td><td class="muted">{{f.file}}</td>
-        <td style="text-align:right"><form method="post" action="/fonts/{{f.file}}/delete" class="inline"><button class="danger small">✕</button></form></td></tr>
+        <td style="text-align:right">{% if user.is_admin %}<form method="post" action="/fonts/{{f.file}}/delete" class="inline"><button class="danger small">✕</button></form>{% endif %}</td></tr>
       {% else %}<tr><td class="muted">Пока только системные. Montserrat ExtraBold скачается автоматически при первом запуске.</td></tr>{% endfor %}
     </table>
     <details><summary class="muted" style="margin-top:8px;cursor:pointer">Системные шрифты ({{ fonts|rejectattr("custom")|list|length }})</summary>
@@ -35,7 +35,7 @@
   </div>
 
   <div class="card">
-    <h2>🏷 Баннеры и 🎵 музыка</h2>
+    <h2>🏷 Баннеры и 🎵 музыка <span class="muted" style="font-weight:400">· {{media_used}} / {{media_limit}} МБ</span></h2>
     <form method="post" action="/media/upload" enctype="multipart/form-data">
       <label>Загрузить: PNG/JPG/WEBP (логотип, плашка), GIF и MP4/WEBM (анимация), MP3/WAV (музыка)</label>
       <div class="row"><div style="flex:3"><input type="file" name="files" multiple></div><div style="flex:0"><button>Загрузить</button></div></div>
@@ -78,7 +78,7 @@
     </table>
     <h3>ElevenLabs — премиум</h3>
     {% if not has_eleven %}
-      <div class="muted">Добавь API key в <a href="/settings" style="color:#c4a8ff">Настройках</a>, чтобы использовать реалистичные голоса и свой клон.</div>
+      <div class="muted">Добавь свой API key в <a href="/settings" style="color:#c4a8ff">Профиле</a>, чтобы использовать реалистичные голоса и свой клон.</div>
     {% else %}
       <table>{% for v in eleven_voices %}<tr><td>{{v.name}}</td><td style="text-align:right"><button class="ghost small" type="button" onclick="play('elevenlabs','{{v.id}}')">▶</button></td></tr>{% endfor %}</table>
       <form method="post" action="/voices/clone" enctype="multipart/form-data" class="sub" style="margin-top:12px">

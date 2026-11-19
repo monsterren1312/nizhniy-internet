@@ -1,44 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Настройки</h1>
+<h1>Профиль</h1>
 <div class="grid">
   <div class="card">
-    <h2>🔗 Аккаунты для публикации</h2>
+    <h2>🔗 Мои соцсети</h2>
+    <div class="muted" style="margin-bottom:8px">Подключи аккаунты, чтобы публиковать клипы прямо отсюда.</div>
     {% for p,name in platform_names.items() %}
-    <div class="row" style="align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
-      <div style="flex:3"><span class="dot {% if connected[p] %}on{% endif %}"></span>{{name}}
-        {% if accounts.get(p,{}).get("username") %}<span class="muted">@{{accounts[p].username}}</span>{% endif %}</div>
-      <div style="flex:0">
+    <div class="row" style="align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+      <div style="flex:3"><span class="dot {% if connected[p] %}on{% endif %}"></span><b>{{name}}</b>
+        {% if accounts[p].get("username") %}<span class="muted">@{{accounts[p].username}}</span>{% endif %}</div>
+      <div style="flex:0 0 auto">
       {% if connected[p] %}<form method="post" action="/auth/{{p}}/disconnect"><button class="ghost small">Отключить</button></form>
       {% else %}<a class="btn small" href="/auth/{{p}}">Подключить</a>{% endif %}
       </div>
     </div>
     {% endfor %}
-    <p class="muted">Ключи приложений (Client ID / Secret) задаются в <code>.env</code> — инструкция в README.</p>
+    <div class="hint" style="margin-top:10px">Instagram: нужен профессиональный аккаунт (Автор или Бизнес).</div>
   </div>
 
   <form class="card" method="post" action="/settings">
-    <h2>⚙️ Сервис</h2>
-    {% for k,(env,default,label) in fields.items() %}
-      <label>{{label}}</label>
-      {% if k == "default_preset_id" %}
-        <select name="{{k}}">{% for p in presets %}<option value="{{p.id}}" {% if p.id|string==values[k] %}selected{% endif %}>{{p.name}}</option>{% endfor %}</select>
-      {% elif "token" in k or "key" in k %}
-        <input type="password" name="{{k}}" value="{{values[k]}}" autocomplete="off">
-      {% else %}
-        <input type="text" name="{{k}}" value="{{values[k]}}">
-      {% endif %}
-    {% endfor %}
-    <p class="row"><button>Сохранить</button></p>
+    <h2>👤 Аккаунт</h2>
+    <label>Email</label><input type="text" value="{{user.email}}" disabled>
+    <label>Имя</label><input type="text" name="name" value="{{user.name}}" maxlength="60">
+    <label>ElevenLabs API key (необязательно)</label>
+    <input type="password" name="eleven_key" value="{{user.eleven_key}}" autocomplete="off" placeholder="для премиум-голосов и клона своего голоса">
+    <div class="hint">Ключ берётся на elevenlabs.io → Profile → API Keys. Оплата ElevenLabs — по твоему тарифу у них.</div>
+    <p><button>Сохранить</button></p>
+    <div class="muted">Лимит: {% if usage.limit is none %}без ограничений{% else %}{{usage.limit}} мин видео в сутки, использовано {{usage.used}}{% endif %}</div>
   </form>
-  <div class="card">
-    <h2>📱 Telegram</h2>
-    <div class="muted" style="font-size:14px">
-      1. Создай бота у <b>@BotFather</b>, вставь токен слева и сохрани.<br>
-      2. Напиши своему боту <code>/start</code> — он ответит твоим chat id. Вставь его и сохрани.<br>
-      3. Теперь сюда будут приходить готовые клипы с кнопками ✅ / 🗓 / ❌, а ссылки, отправленные боту, запускают обработку.
-    </div>
-    <form method="post" action="/settings/test-telegram"><p><button class="ghost">Отправить тест</button></p></form>
-  </div>
+
+  <form class="card" method="post" action="/settings/password">
+    <h2>🔑 Смена пароля</h2>
+    <label>Текущий пароль</label><input type="password" name="old" required autocomplete="current-password">
+    <label>Новый пароль</label><input type="password" name="new" required minlength="8" autocomplete="new-password">
+    <p><button class="ghost">Изменить</button></p>
+  </form>
 </div>
 {% endblock %}

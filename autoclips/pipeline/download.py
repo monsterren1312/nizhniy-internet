@@ -39,6 +39,15 @@ def video_title(url: str) -> str:
         return ""
 
 
+def remote_duration(url: str) -> float:
+    """Длительность видео по ссылке без скачивания (0 — неизвестно)."""
+    try:
+        with yt_dlp.YoutubeDL({"quiet": True, "skip_download": True, "noplaylist": True}) as ydl:
+            return float(ydl.extract_info(url, download=False).get("duration") or 0)
+    except Exception:
+        return 0.0
+
+
 def is_live(url: str) -> bool:
     try:
         with yt_dlp.YoutubeDL({"quiet": True, "skip_download": True}) as ydl:

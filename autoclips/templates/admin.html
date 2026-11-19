@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
+{% block content %}
+<h1>Админка</h1>
+<div class="muted">Пользователей: {{users|length}} · задач в очереди сервера: {{queue_size}} · лимит по умолчанию: {{default_limit}} мин/сутки</div>
+
+<h2 style="margin-top:20px">Пользователи</h2>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr><th>Email</th><th>Регистрация</th><th>Вход</th><th>Задач</th><th>Минут сегодня / всего</th><th>Лимит, мин/сутки</th><th>Админ</th><th>Блок</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td><b>{{u.email}}</b><div class="muted" style="font-size:11px">{{u.name}}</div></td>
+    <td class="muted">{{u.created|dt}}</td>
+    <td class="muted">{{u.last_login|dt}}</td>
+    <td>{{u.jobs_total}}</td>
+    <td>{{ "%.0f"|format(u.minutes_today) }} / {{ "%.0f"|format(u.minutes_total) }}</td>
+    <td style="width:110px"><input form="u{{u.id}}" type="number" name="minutes_limit" value="{{u.minutes_limit if u.minutes_limit is not none else ''}}" placeholder="{{default_limit}}"></td>
+    <td><input form="u{{u.id}}" type="checkbox" name="is_admin" {% if u.is_admin %}checked{% endif %}></td>
+    <td><input form="u{{u.id}}" type="checkbox" name="blocked" {% if u.blocked %}checked{% endif %}></td>
+    <td><form id="u{{u.id}}" method="post" action="/admin/users/{{u.id}}"><button class="small ghost">Сохранить</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+<div class="hint">Пустой лимит = значение по умолчанию. Админы работают без лимитов.</div>
+</div>
+
+<h2 style="margin-top:24px">Последние задачи на сервере</h2>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr><th>#</th><th>Пользователь</th><th>Тип</th><th>Источник</th><th>Мин</th><th>Статус</th><th>Создана</th></tr>
+  {% for j in jobs %}
+  <tr><td>{{j.id}}</td><td>{{j.email}}</td><td>{{j.kind}}</td>
+    <td class="muted" style="max-width:320px;word-break:break-all;font-size:12px">{{j.source.replace("file:","📁 ")[-90:]}}</td>
+    <td>{{ "%.0f"|format(j.minutes or 0) }}</td>
+    <td><span class="status {{j.status}}">{{j.status}}</span>{% if j.error %}<div class="muted" style="font-size:11px">{{j.error[:120]}}</div>{% endif %}</td>
+    <td class="muted">{{j.created|dt}}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

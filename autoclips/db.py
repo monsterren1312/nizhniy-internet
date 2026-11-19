@@ -1,4 +1,7 @@
-"""SQLite: задачи, клипы, шаблоны, автопилот (наблюдатели) и очередь публикаций."""
+"""SQLite: пользователи, задачи, клипы, шаблоны, аккаунты соцсетей, автопилот, очередь публикаций.
+
+Все данные привязаны к user_id — пользователи видят только своё.
+"""
 import json
 import sqlite3
 import threading
@@ -13,12 +16,17 @@ _JSON = {"options", "hashtags", "published", "data", "seen"}
 def conn():
     c = sqlite3.connect(config.DB_PATH, check_same_thread=False, timeout=30)
     c.row_factory = sqlite3.Row
+    c.execute("PRAGMA journal_mode=WAL")
     return c
 
 
 def init():
     with conn() as c:
         c.executescript("""
+        CREATE TABLE IF NOT EXISTS users(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE, name TEXT, pw_hash TEXT,
+            is_admin INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, minutes_limit INTEGER,
+            eleven_key TEXT DEFAULT '', created REAL, last_login REAL);
         CREATE TABLE IF NOT EXISTS jobs(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             kind TEXT, source TEXT, options TEXT, status TEXT, progress TEXT,
@@ -39,17 +47,19 @@ def init():
             id INTEGER PRIMARY KEY AUTOINCREMENT, clip_id INTEGER, platform TEXT,
             run_at REAL, status TEXT DEFAULT 'pending', result TEXT DEFAULT '',
             attempts INTEGER DEFAULT 0, created REAL);
+        CREATE TABLE IF NOT EXISTS accounts(
+            user_id INTEGER, platform TEXT, data TEXT, updated REAL, PRIMARY KEY(user_id, platform));
         """)
-        cols = {r["name"] for r in c.execute("PRAGMA table_info(clips)")}
-        if "status" not in cols:
-            c.execute("ALTER TABLE clips ADD COLUMN status TEXT DEFAULT 'ready'")
-        jcols = {r["name"] for r in c.execute("PRAGMA table_info(jobs)")}
-        if "watcher_id" not in jcols:
-            c.execute("ALTER TABLE jobs ADD COLUMN watcher_id INTEGER")
-        if not c.execute("SELECT 1 FROM presets LIMIT 1").fetchone():
-            import presets
-            p = presets.full({"name": "Стандарт"})
-            c.execute("INSERT INTO presets(name,data,updated) VALUES(?,?,?)", (p["name"], presets.dumps(p), time.time()))
+
+        def add_col(table, col, decl):
+            if col not in {r["name"] for r in c.execute(f"PRAGMA table_info({table})")}:
+                c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+        add_col("clips", "status", "TEXT DEFAULT 'ready'")
+        add_col("jobs", "watcher_id", "INTEGER")
+        add_col("jobs", "minutes", "REAL DEFAULT 0")
+        for t in ("jobs", "presets", "watchers"):
+            add_col(t, "user_id", "INTEGER")
+        c.execute("CREATE INDEX IF NOT EXISTS jobs_user ON jobs(user_id, id)")
 
 
 def _row(r):
@@ -88,10 +98,77 @@ def _query(sql: str, *args):
         return [_row(r) for r in c.execute(sql, args)]
 
 
+def _exec(sql: str, *args):
+    with _lock, conn() as c:
+        c.execute(sql, args)
+
+
+# ---- users ----
+def create_user(email, name, pw_hash, is_admin=False) -> int:
+    uid = _insert("users", email=email.lower(), name=name, pw_hash=pw_hash, is_admin=int(is_admin),
+                  created=time.time())
+    if is_admin:  # данные со старой однопользовательской версии — первому админу
+        for t in ("jobs", "presets", "watchers"):
+            _exec(f"UPDATE {t} SET user_id=? WHERE user_id IS NULL", uid)
+    return uid
+
+
+def get_user(uid):
+    return _get("users", uid) if uid else None
+
+
+def user_by_email(email):
+    r = _query("SELECT * FROM users WHERE email=?", email.lower())
+    return r[0] if r else None
+
+
+def update_user(uid, **kw):
+    _update("users", uid, **kw)
+
+
+def count_users() -> int:
+    return _query("SELECT COUNT(*) AS n FROM users")[0]["n"]
+
+
+def list_users():
+    day = time.time() - 86400
+    return _query("""SELECT u.*,
+        (SELECT COALESCE(SUM(minutes),0) FROM jobs j WHERE j.user_id=u.id AND j.created>?) AS minutes_today,
+        (SELECT COALESCE(SUM(minutes),0) FROM jobs j WHERE j.user_id=u.id) AS minutes_total,
+        (SELECT COUNT(*) FROM jobs j WHERE j.user_id=u.id) AS jobs_total
+        FROM users u ORDER BY u.id DESC""", day)
+
+
+def minutes_today(uid) -> float:
+    return _query("SELECT COALESCE(SUM(minutes),0) AS m FROM jobs WHERE user_id=? AND created>?",
+                  uid, time.time() - 86400)[0]["m"]
+
+
+def active_jobs(uid) -> int:
+    return _query("SELECT COUNT(*) AS n FROM jobs WHERE user_id=? AND status IN ('queued','running')", uid)[0]["n"]
+
+
+# ---- accounts (OAuth-токены соцсетей) ----
+def get_account(uid, platform) -> dict:
+    r = _query("SELECT data FROM accounts WHERE user_id=? AND platform=?", uid, platform)
+    return r[0]["data"] if r else {}
+
+
+def save_account(uid, platform, data: dict):
+    cur = get_account(uid, platform)
+    with _lock, conn() as c:
+        c.execute("INSERT OR REPLACE INTO accounts(user_id,platform,data,updated) VALUES(?,?,?,?)",
+                  (uid, platform, json.dumps({**cur, **data}, ensure_ascii=False), time.time()))
+
+
+def remove_account(uid, platform):
+    _exec("DELETE FROM accounts WHERE user_id=? AND platform=?", uid, platform)
+
+
 # ---- jobs ----
-def create_job(kind, source, options, watcher_id=None) -> int:
-    return _insert("jobs", kind=kind, source=source, options=options, status="queued", progress="В очереди",
-                   created=time.time(), updated=time.time(), watcher_id=watcher_id)
+def create_job(user_id, kind, source, options, watcher_id=None) -> int:
+    return _insert("jobs", user_id=user_id, kind=kind, source=source, options=options, status="queued",
+                   progress="В очереди", created=time.time(), updated=time.time(), watcher_id=watcher_id)
 
 
 def update_job(job_id, **kw):
@@ -102,8 +179,10 @@ def get_job(job_id):
     return _get("jobs", job_id)
 
 
-def list_jobs(limit=50):
-    return _query("SELECT * FROM jobs ORDER BY id DESC LIMIT ?", limit)
+def list_jobs(user_id=None, limit=50):
+    if user_id is None:
+        return _query("SELECT * FROM jobs ORDER BY id DESC LIMIT ?", limit)
+    return _query("SELECT * FROM jobs WHERE user_id=? ORDER BY id DESC LIMIT ?", user_id, limit)
 
 
 # ---- clips ----
@@ -119,38 +198,50 @@ def get_clip(clip_id):
     return _get("clips", clip_id)
 
 
+def clip_owner(clip_id):
+    r = _query("SELECT j.user_id FROM clips c JOIN jobs j ON j.id=c.job_id WHERE c.id=?", clip_id)
+    return r[0]["user_id"] if r else None
+
+
 def update_clip(clip_id, **kw):
     _update("clips", clip_id, **kw)
 
 
+def old_clips(before: float):
+    return _query("SELECT * FROM clips WHERE created<? AND path!=''", before)
+
+
 # ---- presets ----
-def list_presets():
-    return _query("SELECT * FROM presets ORDER BY id")
+def list_presets(user_id):
+    return _query("SELECT * FROM presets WHERE user_id=? ORDER BY id", user_id)
 
 
-def get_preset(pid):
-    return _get("presets", pid)
+def get_preset(pid, user_id):
+    r = _query("SELECT * FROM presets WHERE id=? AND user_id=?", pid, user_id)
+    return r[0] if r else None
 
 
-def save_preset(pid, data: dict) -> int:
-    if pid:
+def save_preset(user_id, pid, data: dict) -> int:
+    if pid and get_preset(pid, user_id):
         _update("presets", pid, name=data["name"], data=data, updated=time.time())
         return pid
-    return _insert("presets", name=data["name"], data=data, updated=time.time())
+    return _insert("presets", user_id=user_id, name=data["name"], data=data, updated=time.time())
 
 
-def delete_preset(pid):
-    with _lock, conn() as c:
-        c.execute("DELETE FROM presets WHERE id=?", (pid,))
+def delete_preset(pid, user_id):
+    _exec("DELETE FROM presets WHERE id=? AND user_id=?", pid, user_id)
 
 
 # ---- watchers ----
-def list_watchers():
-    return _query("SELECT * FROM watchers ORDER BY id")
+def list_watchers(user_id=None):
+    if user_id is None:
+        return _query("SELECT * FROM watchers ORDER BY id")
+    return _query("SELECT * FROM watchers WHERE user_id=? ORDER BY id", user_id)
 
 
-def get_watcher(wid):
-    return _get("watchers", wid)
+def get_watcher(wid, user_id=None):
+    w = _get("watchers", wid)
+    return w if w and (user_id is None or w["user_id"] == user_id) else None
 
 
 def add_watcher(**kw) -> int:
@@ -161,9 +252,8 @@ def update_watcher(wid, **kw):
     _update("watchers", wid, **kw)
 
 
-def delete_watcher(wid):
-    with _lock, conn() as c:
-        c.execute("DELETE FROM watchers WHERE id=?", (wid,))
+def delete_watcher(wid, user_id):
+    _exec("DELETE FROM watchers WHERE id=? AND user_id=?", wid, user_id)
 
 
 # ---- posts (очередь публикаций) ----
@@ -175,26 +265,41 @@ def update_post(post_id, **kw):
     _update("posts", post_id, **kw)
 
 
+def get_post(post_id):
+    return _get("posts", post_id)
+
+
 def due_posts():
     return _query("SELECT * FROM posts WHERE status='pending' AND run_at<=? ORDER BY run_at", time.time())
 
 
-def list_posts(limit=100):
-    return _query("""SELECT p.*, c.title, c.thumb FROM posts p LEFT JOIN clips c ON c.id=p.clip_id
-                     ORDER BY CASE p.status WHEN 'pending' THEN 0 ELSE 1 END, p.run_at DESC LIMIT ?""", limit)
+def list_posts(user_id, limit=100):
+    return _query("""SELECT p.*, c.title, c.thumb FROM posts p JOIN clips c ON c.id=p.clip_id
+                     JOIN jobs j ON j.id=c.job_id WHERE j.user_id=?
+                     ORDER BY CASE p.status WHEN 'pending' THEN 0 ELSE 1 END, p.run_at DESC LIMIT ?""",
+                  user_id, limit)
 
 
-def last_post_time(platform) -> float:
-    r = _query("SELECT MAX(run_at) AS t FROM posts WHERE platform=? AND status IN ('pending','done')", platform)
+def post_owner(post_id):
+    r = _query("""SELECT j.user_id FROM posts p JOIN clips c ON c.id=p.clip_id JOIN jobs j ON j.id=c.job_id
+                  WHERE p.id=?""", post_id)
+    return r[0]["user_id"] if r else None
+
+
+def _user_posts_sql(extra: str) -> str:
+    return ("SELECT {sel} FROM posts p JOIN clips c ON c.id=p.clip_id JOIN jobs j ON j.id=c.job_id "
+            f"WHERE j.user_id=? AND p.platform=? AND p.status IN ('pending','done') {extra}")
+
+
+def last_post_time(user_id, platform) -> float:
+    r = _query(_user_posts_sql("").format(sel="MAX(p.run_at) AS t"), user_id, platform)
     return (r[0]["t"] if r and r[0]["t"] else 0) or 0
 
 
-def posts_on_day(platform, day_start, day_end) -> int:
-    r = _query("SELECT COUNT(*) AS n FROM posts WHERE platform=? AND status IN ('pending','done') "
-               "AND run_at>=? AND run_at<?", platform, day_start, day_end)
-    return r[0]["n"]
+def posts_on_day(user_id, platform, day_start, day_end) -> int:
+    return _query(_user_posts_sql("AND p.run_at>=? AND p.run_at<?").format(sel="COUNT(*) AS n"),
+                  user_id, platform, day_start, day_end)[0]["n"]
 
 
 def delete_post(post_id):
-    with _lock, conn() as c:
-        c.execute("DELETE FROM posts WHERE id=? AND status!='done'", (post_id,))
+    _exec("DELETE FROM posts WHERE id=? AND status!='done'", post_id)

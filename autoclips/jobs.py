@@ -9,7 +9,6 @@ from pathlib import Path
 
 import config
 import db
-import notify
 import presets
 from pipeline import ai, download, media, render, subtitles, transcribe, tts
 from publishers import PLATFORMS
@@ -25,21 +24,37 @@ def job_dir(job_id: int) -> Path:
     return d
 
 
-def load_preset(pid) -> dict:
-    row = db.get_preset(int(pid)) if pid else None
+class QuotaError(Exception):
+    pass
+
+
+def load_preset(user_id, pid) -> dict:
+    row = db.get_preset(int(pid), user_id) if pid else None
     if not row:
-        rows = db.list_presets()
+        rows = db.list_presets(user_id)
         row = rows[0] if rows else None
     p = presets.full(row["data"] if row else {})
     p["id"] = row["id"] if row else 0
     return p
 
 
-def submit(kind: str, source: str, preset_id=None, overrides: dict | None = None, watcher_id=None,
-           extra: dict | None = None) -> int:
+def check_quota(user: dict):
+    """Проверка лимитов перед запуском задачи."""
+    if user["is_admin"]:
+        return
+    if db.active_jobs(user["id"]) >= config.MAX_ACTIVE_JOBS:
+        raise QuotaError(f"Одновременно можно запустить не больше {config.MAX_ACTIVE_JOBS} задач — дождись окончания")
+    import auth
+    lim = auth.minutes_limit(user)
+    if lim is not None and db.minutes_today(user["id"]) >= lim:
+        raise QuotaError(f"Дневной лимит {lim} мин видео исчерпан — приходи завтра")
+
+
+def submit(user_id: int, kind: str, source: str, preset_id=None, overrides: dict | None = None,
+           watcher_id=None, extra: dict | None = None) -> int:
     """Снимок шаблона кладётся в задачу — правки шаблона потом не ломают идущие задачи."""
-    p = presets.merge(load_preset(preset_id), overrides or {})
-    jid = db.create_job(kind, source, {"preset": p, **(extra or {})}, watcher_id=watcher_id)
+    p = presets.merge(load_preset(user_id, preset_id), overrides or {})
+    jid = db.create_job(user_id, kind, source, {"preset": p, **(extra or {})}, watcher_id=watcher_id)
     _q.put(jid)
     return jid
 
@@ -70,7 +85,8 @@ def _caption(clip: dict, preset: dict) -> tuple[str, list[str]]:
 def publish_now(clip_id: int, platform: str) -> str:
     clip = db.get_clip(clip_id)
     desc, tags = _caption(clip, preset_of_clip(clip))
-    res = PLATFORMS[platform].publish(Path(clip["path"]), clip["title"], desc, tags)
+    uid = db.clip_owner(clip_id)
+    res = PLATFORMS[platform].publish(uid, Path(clip["path"]), clip["title"], desc, tags)
     pub = dict(db.get_clip(clip_id)["published"])
     pub[platform] = res
     db.update_clip(clip_id, published=pub, status="published")
@@ -84,20 +100,18 @@ def publish_clip(clip_id: int, platforms: list[str]) -> dict:
             continue
         try:
             results[p] = publish_now(clip_id, p)
-            notify.send(f"📤 {p}: {results[p]}")
         except Exception as e:
             log.exception("Публикация %s не удалась", p)
             results[p] = f"ошибка: {e}"
             pub = dict(db.get_clip(clip_id)["published"])
             pub[p] = results[p]
             db.update_clip(clip_id, published=pub)
-            notify.send(f"⚠️ {p}: не удалось опубликовать — {notify._esc(str(e))[:300]}")
     return results
 
 
-def next_slot(platform: str, P: dict) -> float:
+def next_slot(uid: int, platform: str, P: dict) -> float:
     """Следующее свободное время публикации: интервал, часы работы, лимит в сутки."""
-    t = max(time.time() + 60, db.last_post_time(platform) + P["interval_min"] * 60)
+    t = max(time.time() + 60, db.last_post_time(uid, platform) + P["interval_min"] * 60)
     for _ in range(400):
         d = dt.datetime.fromtimestamp(t)
         h_from, h_to = P["hours_from"], P["hours_to"]
@@ -106,7 +120,7 @@ def next_slot(platform: str, P: dict) -> float:
             t = day.replace(hour=h_from, minute=0, second=0, microsecond=0).timestamp()
             continue
         ds = d.replace(hour=0, minute=0, second=0, microsecond=0)
-        if P["daily_limit"] and db.posts_on_day(platform, ds.timestamp(),
+        if P["daily_limit"] and db.posts_on_day(uid, platform, ds.timestamp(),
                                                 (ds + dt.timedelta(days=1)).timestamp()) >= P["daily_limit"]:
             t = (ds + dt.timedelta(days=1)).replace(hour=h_from).timestamp()
             continue
@@ -116,10 +130,11 @@ def next_slot(platform: str, P: dict) -> float:
 
 def schedule_clip(clip_id: int, preset: dict) -> list[float]:
     P = preset["publish"]
+    uid = db.clip_owner(clip_id)
     times = []
     for plat in P["platforms"]:
         if plat in PLATFORMS:
-            t = next_slot(plat, P)
+            t = next_slot(uid, plat, P)
             db.add_post(clip_id, plat, t)
             times.append(t)
     db.update_clip(clip_id, status="queued")
@@ -133,19 +148,47 @@ def _route(clip_id: int, preset: dict):
     good = (clip["score"] or 0) >= preset["clips"]["min_score"] or not clip["score"]
     mode = P["mode"] if P["platforms"] else "review"
     if mode == "instant" and good:
-        notify.clip_ready(clip, review=False)
         publish_clip(clip_id, P["platforms"])
     elif mode == "queue" and good:
         schedule_clip(clip_id, preset)
-        notify.clip_ready(clip, review=False)
-    else:
-        notify.clip_ready(clip, review=bool(P["platforms"]))
+    # иначе клип ждёт проверки на сайте (статус ready)
+
+
+def _job_preset(job: dict) -> dict:
+    p = presets.full(job["options"].get("preset"))
+    u = db.get_user(job["user_id"]) or {}
+    p["voice"]["eleven_key"] = u.get("eleven_key", "")
+    return p
+
+
+def _charge(job: dict, seconds: float, charge: bool = True):
+    """Учёт минут. Если видео не влезает в остаток дневного лимита — задача отклоняется."""
+    import auth
+    u = db.get_user(job["user_id"]) or {"is_admin": 1}
+    minutes = round(seconds / 60, 1)
+    lim = auth.minutes_limit(u) if u.get("id") else None
+    if lim is not None:
+        used = db.minutes_today(u["id"])
+        if used + minutes > lim:
+            raise QuotaError(f"Видео {minutes:.0f} мин не влезает в дневной лимит: осталось {max(0, lim - used):.0f} мин "
+                             f"из {lim}")
+    if charge:
+        cur = (db.get_job(job["id"]) or {}).get("minutes") or 0
+        db.update_job(job["id"], minutes=cur + minutes)
+
+
+def _download(job: dict, work: Path) -> Path:
+    """Сначала узнаём длительность (лимит), потом качаем."""
+    _progress(job["id"], "Проверяю видео…")
+    _charge(job, download.remote_duration(job["source"]), charge=False)
+    _progress(job["id"], "Скачиваю видео…")
+    return download.download(job["source"], work)
 
 
 # ---------------- пайплайн 1: нарезка ----------------
 
 def _render_one(video: Path, info: dict, work: Path, name: str, preset: dict, segs: list[dict],
-                start: float, dur: float, hook: str, src_lang: str) -> Path:
+                start: float, dur: float, hook: str, src_lang: str, uid: int) -> Path:
     S, V, T = preset["subs"], preset["voice"], preset["translate"]
     need_tr = (V["enabled"] or S["lang"] == "translate") and src_lang != T["target"] and segs
     vertical = preset["layout"]["mode"] != "original"
@@ -161,15 +204,16 @@ def _render_one(video: Path, info: dict, work: Path, name: str, preset: dict, se
         dub = tts.dub_track(segs, texts, dur, work / f"{name}_tts", V)
     out = work / f"{name}.mp4"
     render.compose(video, out, preset, start, dur, ass, info["has_audio"], dub=dub,
-                   src_size=(info["width"], info["height"]))
+                   src_size=(info["width"], info["height"]), user_id=uid)
     return out
 
 
 def make_clips(job: dict, video: Path, work: Path, context: str = "", label: str = "") -> int:
     jid = job["id"]
-    preset = presets.full(job["options"].get("preset"))
+    preset = _job_preset(job)
     C = preset["clips"]
     info = media.probe(video)
+    _charge(job, info["duration"])
     _progress(jid, f"{label}Распознаю речь…")
     tr = transcribe.transcribe(media.extract_audio(video, work / "audio.wav"))
     _progress(jid, f"{label}Ищу громкие моменты…")
@@ -184,7 +228,7 @@ def make_clips(job: dict, video: Path, work: Path, context: str = "", label: str
         part = transcribe.slice_transcript(tr, hgl.start, hgl.end)
         name = f"{video.stem}_clip{i:02d}"
         out = _render_one(video, info, work, name, preset, part["segments"], hgl.start, hgl.end - hgl.start,
-                          hgl.hook, tr.get("language") or "")
+                          hgl.hook, tr.get("language") or "", job["user_id"])
         thumb = render.thumbnail(out, work / f"{name}.jpg")
         cid = db.add_clip(jid, path=str(out), thumb=str(thumb), title=hgl.title, description=hgl.description,
                           hashtags=hgl.hashtags, hook=hgl.hook, score=hgl.score, start=hgl.start,
@@ -198,8 +242,9 @@ def run_clips(job: dict):
     src = job["source"]
     if not src.startswith("file:") and download.is_live(src):
         flag = _stop_flags.setdefault(job["id"], threading.Event())
+        if not config.LIVE_ALLOWED and not (db.get_user(job["user_id"]) or {}).get("is_admin"):
+            raise QuotaError("Запись live-стримов отключена — используй ссылку на запись стрима (VOD)")
         total = 0
-        notify.send(f"🔴 Стрим в эфире, начинаю запись: {src}")
         chunk_min = config.LIVE_CHUNK_MINUTES
         for k, chunk in enumerate(download.record_live_chunks(src, work / "live", chunk_min, flag.is_set)):
             cw = work / f"part{k:04d}"
@@ -207,16 +252,16 @@ def run_clips(job: dict):
             try:
                 total += make_clips(job, chunk, cw, context="Это фрагмент идущего стрима.",
                                     label=f"[кусок {k + 1}] ")
-            except Exception as e:
+            except QuotaError:
+                raise
+            except Exception:
                 log.exception("Кусок %s не обработан", k)
-                notify.send(f"⚠️ Кусок {k + 1} стрима не обработан: {notify._esc(str(e))[:300]}")
             _progress(job["id"], f"Готово клипов: {total}. Записываю дальше…")
         return f"Стрим завершён. Клипов: {total}"
     if src.startswith("file:"):
         video = Path(src[5:])
     else:
-        _progress(job["id"], "Скачиваю видео…")
-        video = download.download(src, work)
+        video = _download(job, work)
     n = make_clips(job, video, work)
     return f"Готово: {n} клипов"
 
@@ -225,7 +270,7 @@ def run_clips(job: dict):
 
 def run_translate(job: dict):
     jid = job["id"]
-    preset = presets.full(job["options"].get("preset"))
+    preset = _job_preset(job)
     # перевод: субтитры на языке перевода; озвучка включена, если не выключена в форме
     preset["subs"]["lang"] = "translate"
     preset["voice"]["enabled"] = job["options"].get("voice", True)
@@ -234,9 +279,9 @@ def run_translate(job: dict):
     if job["source"].startswith("file:"):
         video = Path(job["source"][5:])
     else:
-        _progress(jid, "Скачиваю видео…")
-        video = download.download(job["source"], work)
+        video = _download(job, work)
     info = media.probe(video)
+    _charge(job, info["duration"])
     _progress(jid, "Распознаю речь…")
     tr = transcribe.transcribe(media.extract_audio(video, work / "audio.wav"))
     if not tr["segments"]:
@@ -257,7 +302,7 @@ def run_translate(job: dict):
     _progress(jid, "Свожу видео…")
     out = work / "translated.mp4"
     render.compose(video, out, preset, 0, info["duration"], ass, info["has_audio"], dub=dub,
-                   src_size=(info["width"], info["height"]))
+                   src_size=(info["width"], info["height"]), user_id=job["user_id"])
     (work / "subtitles.srt").write_text(_srt(segs), encoding="utf-8")
     thumb = render.thumbnail(out, work / "translated.jpg", at=min(2.0, info["duration"] / 2))
     cid = db.add_clip(jid, path=str(out), thumb=str(thumb), title=t.title, description=t.description,
@@ -286,17 +331,19 @@ def _worker():
             db.update_job(jid, status="running")
             msg = (run_translate if job["kind"] == "translate" else run_clips)(job)
             db.update_job(jid, status="done", progress=msg)
+        except QuotaError as e:
+            log.info("Job %s: лимит — %s", jid, e)
+            db.update_job(jid, status="error", error=str(e), progress="Лимит")
         except Exception as e:
             log.error("Job %s failed: %s", jid, traceback.format_exc())
             db.update_job(jid, status="error", error=str(e)[:2000], progress="Ошибка")
-            notify.send(f"❌ Задача #{jid} упала: {notify._esc(str(e))[:500]}")
 
 
-def start_workers(n: int = 2):
+def start_workers(n: int = 0):
     """n потоков: live-запись не блокирует обработку остальных задач."""
     for j in db.list_jobs(1000):
         if j["status"] in ("queued", "running"):
             db.update_job(j["id"], status="queued", progress="Перезапуск после рестарта")
             _q.put(j["id"])
-    for _ in range(n):
+    for _ in range(n or config.WORKERS):
         threading.Thread(target=_worker, daemon=True).start()

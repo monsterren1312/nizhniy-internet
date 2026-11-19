@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:400px;margin:40px auto">
+  <form class="card" method="post" action="/{{mode}}">
+    <h1 style="margin-bottom:12px">{{ "Вход" if mode=="login" else "Регистрация" }}</h1>
+    {% if error %}<div class="msg" style="border-color:var(--err);background:#3b1d1d">{{error}}</div>{% endif %}
+    {% if mode=="register" %}
+      <label>Имя или ник</label><input type="text" name="name" value="{{name or ''}}" maxlength="60">
+    {% endif %}
+    <label>Email</label><input type="text" name="email" value="{{email or ''}}" required autocomplete="email" inputmode="email">
+    <label>Пароль</label><input type="password" name="password" required minlength="8" autocomplete="{{ 'current-password' if mode=='login' else 'new-password' }}">
+    {% if mode=="register" %}
+      <div class="hint">Минимум 8 символов</div>
+      <label class="chk" style="margin-top:12px"><input type="checkbox" name="agree" required> Принимаю <a href="/terms" target="_blank" style="color:#c4a8ff">правила сервиса</a></label>
+    {% endif %}
+    <input type="hidden" name="next" value="{{next}}">
+    <p><button style="width:100%;padding:11px">{{ "Войти" if mode=="login" else "Создать аккаунт" }}</button></p>
+    <div class="muted" style="text-align:center">
+      {% if mode=="login" %}{% if signup %}Нет аккаунта? <a href="/register" style="color:#c4a8ff">Регистрация</a>{% endif %}
+      {% else %}Уже есть аккаунт? <a href="/login" style="color:#c4a8ff">Войти</a>{% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

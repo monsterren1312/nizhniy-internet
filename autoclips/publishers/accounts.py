@@ -1,47 +1,23 @@
-"""Хранилище подключённых аккаунтов (токены OAuth) в data/accounts.json."""
-import json
-import threading
-
-import config
-
-_PATH = config.DATA_DIR / "accounts.json"
-_lock = threading.Lock()
+"""Подключённые аккаунты соцсетей — у каждого пользователя свои (таблица accounts)."""
+import db
 
 
-def load() -> dict:
-    if _PATH.exists():
-        return json.loads(_PATH.read_text(encoding="utf-8"))
-    return {}
+def get(user_id: int, platform: str) -> dict:
+    return db.get_account(user_id, platform)
 
 
-def get(platform: str) -> dict:
-    acc = load().get(platform, {})
-    # значения из .env используются как запасной вариант
-    env = {
-        "youtube": {"refresh_token": config.YOUTUBE_REFRESH_TOKEN},
-        "tiktok": {"access_token": config.TIKTOK_ACCESS_TOKEN},
-        "instagram": {"access_token": config.INSTAGRAM_ACCESS_TOKEN, "user_id": config.INSTAGRAM_USER_ID},
-    }.get(platform, {})
-    return {**{k: v for k, v in env.items() if v}, **acc}
+def save(user_id: int, platform: str, data: dict):
+    db.save_account(user_id, platform, data)
 
 
-def save(platform: str, data: dict):
-    with _lock:
-        all_ = load()
-        all_[platform] = {**all_.get(platform, {}), **data}
-        _PATH.write_text(json.dumps(all_, ensure_ascii=False, indent=2), encoding="utf-8")
+def remove(user_id: int, platform: str):
+    db.remove_account(user_id, platform)
 
 
-def remove(platform: str):
-    with _lock:
-        all_ = load()
-        all_.pop(platform, None)
-        _PATH.write_text(json.dumps(all_, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def connected() -> dict:
+def connected(user_id: int) -> dict:
+    ig = get(user_id, "instagram")
     return {
-        "youtube": bool(get("youtube").get("refresh_token")),
-        "tiktok": bool(get("tiktok").get("access_token")),
-        "instagram": bool(get("instagram").get("access_token") and get("instagram").get("user_id")),
+        "youtube": bool(get(user_id, "youtube").get("refresh_token")),
+        "tiktok": bool(get(user_id, "tiktok").get("access_token")),
+        "instagram": bool(ig.get("access_token") and ig.get("user_id")),
     }

@@ -2,14 +2,14 @@
 {% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
 {% block content %}
 <h1>🤖 Автопилот</h1>
-<div class="muted">Сервис сам следит за каналами, режет/переводит и публикует по расписанию. Ты только получаешь уведомления в Telegram.</div>
+<div class="muted">Сервис сам следит за каналами, режет/переводит и публикует по расписанию — даже когда сайт закрыт.</div>
 
 <div class="grid">
   <form class="card" method="post" action="/watchers">
     <h2>+ Следить за каналом</h2>
     <div class="row">
       <div><label>Что отслеживать</label><select name="mode" id="mode" onchange="document.getElementById('act').style.display=this.value=='videos'?'block':'none'">
-        <option value="live">🔴 Стримы (Twitch / Kick / YouTube live)</option>
+        {% if live_allowed %}<option value="live">🔴 Стримы (Twitch / Kick / YouTube live)</option>{% endif %}
         <option value="videos">🆕 Новые видео на канале</option>
       </select></div>
       <div><label>Название</label><input type="text" name="name" placeholder="Мой твич"></div>
@@ -21,17 +21,17 @@
         <option value="clips">✂️ Нарезать на клипы</option><option value="translate">🌍 Перевести и озвучить</option></select></div>
       <div><label>Шаблон</label><select name="preset_id">{% for p in presets %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></div>
     </div>
-    <p><button>Добавить</button></p>
+    <p><button>Добавить</button> <span class="muted">{{watchers|length}} / {{max_watchers}}</span></p>
     <div class="hint">Куда и когда публиковать — задаётся в шаблоне (раздел «Публикация»). При добавлении канала уже вышедшие видео пропускаются.</div>
   </form>
 
   <div class="card">
     <h2>Как это работает</h2>
     <div class="muted" style="font-size:14px">
-      1. <b>Стримы:</b> как только канал выходит в эфир, запись идёт кусками по {{ 20 }} мин; каждый кусок сразу режется на клипы.<br><br>
+      1. <b>Стримы:</b> как только канал выходит в эфир, запись идёт кусками по {{chunk_min}} мин; каждый кусок сразу режется на клипы.<br><br>
       2. <b>Новые видео:</b> например, англоязычный YouTube-канал — каждое новое видео автоматически переводится и озвучивается.<br><br>
-      3. <b>Публикация:</b> по режиму шаблона — на проверку (кнопки ✅/🗓/❌ прямо в Telegram), сразу или по расписанию с интервалом и лимитом в день.<br><br>
-      4. <b>Telegram-бот:</b> просто отправь ему ссылку — запустится нарезка; <code>/tr ссылка</code> — перевод.
+      3. <b>Публикация:</b> по режиму шаблона — на проверку (клипы ждут тебя в «Моих видео»), сразу или по расписанию с интервалом и лимитом в день.<br><br>
+      4. Автопилот тратит те же минуты дневного лимита. Если лимит кончился — продолжит, когда он обновится.
     </div>
   </div>
 </div>

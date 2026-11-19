@@ -10,7 +10,6 @@ from pathlib import Path
 import edge_tts
 import requests
 
-import settings
 from .media import probe, run
 
 log = logging.getLogger(__name__)
@@ -59,18 +58,17 @@ def edge_voices(lang: str | None = None) -> list[dict]:
 
 # ---------------- ElevenLabs ----------------
 
-def _eleven_key() -> str:
-    k = settings.get("elevenlabs_api_key")
-    if not k:
+def _need(key: str) -> str:
+    if not key:
         raise RuntimeError("Не задан ElevenLabs API key (Настройки)")
-    return k
+    return key
 
 
-def eleven_voices() -> list[dict]:
-    if not settings.get("elevenlabs_api_key"):
+def eleven_voices(key: str) -> list[dict]:
+    if not key:
         return []
     try:
-        r = requests.get(f"{ELEVEN}/voices", headers={"xi-api-key": _eleven_key()}, timeout=20)
+        r = requests.get(f"{ELEVEN}/voices", headers={"xi-api-key": key}, timeout=20)
         r.raise_for_status()
         return [{"id": v["voice_id"], "name": v["name"] + (" (клон)" if v.get("category") == "cloned" else "")}
                 for v in r.json().get("voices", [])]
@@ -79,18 +77,18 @@ def eleven_voices() -> list[dict]:
         return []
 
 
-def eleven_clone(name: str, samples: list[tuple[str, bytes]]) -> str:
+def eleven_clone(key: str, name: str, samples: list[tuple[str, bytes]]) -> str:
     """Клонирует голос по образцам (1-3 минуты чистой речи). Возвращает voice_id."""
     files = [("files", (fn, data, "audio/mpeg")) for fn, data in samples]
-    r = requests.post(f"{ELEVEN}/voices/add", headers={"xi-api-key": _eleven_key()},
+    r = requests.post(f"{ELEVEN}/voices/add", headers={"xi-api-key": _need(key)},
                       data={"name": name, "remove_background_noise": "true"}, files=files, timeout=300)
     r.raise_for_status()
     return r.json()["voice_id"]
 
 
-def _eleven_say(text: str, out: Path, voice_id: str):
+def _eleven_say(key: str, text: str, out: Path, voice_id: str):
     r = requests.post(f"{ELEVEN}/text-to-speech/{voice_id}?output_format=mp3_44100_128",
-                      headers={"xi-api-key": _eleven_key()},
+                      headers={"xi-api-key": _need(key)},
                       json={"text": text, "model_id": "eleven_multilingual_v2",
                             "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}},
                       timeout=120)
@@ -105,7 +103,7 @@ def synth(text: str, out: Path, voice: dict) -> Path:
     if voice.get("provider") == "elevenlabs":
         if not voice.get("eleven_voice_id"):
             raise RuntimeError("В шаблоне не выбран голос ElevenLabs")
-        _eleven_say(text, out, voice["eleven_voice_id"])
+        _eleven_say(voice.get("eleven_key", ""), text, out, voice["eleven_voice_id"])
     else:
         rate = f"{int(voice.get('rate', 0)):+d}%"
         pitch = f"{int(voice.get('pitch', 0)):+d}Hz"
