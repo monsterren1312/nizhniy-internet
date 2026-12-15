@@ -80,7 +80,7 @@ async function run() {
         store[key] = { gone: true, at: Date.now() };
         save();
       } else {
-        lastError = err.message;
+        if (err.status !== 429) lastError = err.message; // лимит запросов — обычная пауза, а не сбой
         if (!queue.includes(key)) queue.push(key);
         await sleep((err.retryAfter || 30) * 1000);
       }

@@ -1,8 +1,6 @@
 // Единая точка доступа к данным: всё идёт через бэкенд (/api, его проксирует Vite).
 // Если бэкенд не ответил, возвращаем null, и страница прямо об этом пишет.
 
-import { DELIVERY_COST } from './mockData.js';
-
 const TIMEOUT_MS = 20000;
 
 async function get(path, params = {}) {
@@ -23,4 +21,4 @@ export const getRegions = (niche, period) => get('/api/regions', { niche, period
 export const getPlatforms = (region, niche) => get('/api/platforms', { region, niche });
 export const getSuppliers = (region, niche) => get('/api/suppliers', { region, niche });
 
-export { DELIVERY_COST };
+export const getWholesalers = (region, niche) => get('/api/wholesalers', { region, niche });

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CATEGORIES, NODES } from '../catalog.js';
 import { GOALS, VERDICTS, monthName, passes, reasons, score, verdict } from '../recommend.js';
 import { REGION_INFO } from '../regions.js';
+import Compare from './Compare.jsx';
 import { Icon, Ring, Select, Wait } from './Visuals.jsx';
 
 export function rankIdeas(ideas, filters, goal) {
@@ -12,9 +13,10 @@ export function rankIdeas(ideas, filters, goal) {
     .sort((a, b) => b.score - a.score);
 }
 
-export function IdeaCard({ idea, also = [], period, onOpen }) {
+export function IdeaCard({ idea, also = [], period, onOpen, picked, onPick }) {
   const v = VERDICTS[verdict(idea.score)];
   const node = NODES[idea.niche];
+  const key = `${idea.region}|${idea.niche}`;
   return (
     <div className={`card idea glow-${v.tone}`}>
       <div className="idea-top">
@@ -44,11 +46,14 @@ export function IdeaCard({ idea, also = [], period, onOpen }) {
       </dl>
       {also.length > 0 && <p className="muted small">Ещё: {also.map((a) => `${REGION_INFO[a.region].name} ${a.score}`).join(', ')}</p>}
       <div className="idea-actions">
-        <button className="btn btn-small" onClick={() => onOpen(idea, 'profit')}>
-          Прибыль
+        <button className="btn btn-small" onClick={() => onOpen(idea, 'launch')}>
+          План
         </button>
-        <button className="btn btn-small btn-ghost" onClick={() => onOpen(idea, 'stats')}>
+        <button className="btn btn-small" onClick={() => onOpen(idea, 'stats')}>
           Рынок
+        </button>
+        <button className="btn btn-small" aria-pressed={picked.includes(key)} onClick={() => onPick(key)}>
+          {picked.includes(key) ? 'В сравнении' : 'Сравнить'}
         </button>
       </div>
     </div>
@@ -57,7 +62,7 @@ export function IdeaCard({ idea, also = [], period, onOpen }) {
 
 const STEP = 9;
 
-export default function Ideas({ ideas, filters, goal, onGoal, period, failed, onOpen }) {
+export default function Ideas({ ideas, filters, goal, onGoal, period, failed, onOpen, picked, onPick, quotes, econFor }) {
   const [where, setWhere] = useState('all');
   const [category, setCategory] = useState('all');
   const [show, setShow] = useState('all');
@@ -86,6 +91,7 @@ export default function Ideas({ ideas, filters, goal, onGoal, period, failed, on
         <Select label="Что" value={category} onChange={setCategory} options={[['all', 'Все категории'], ...CATEGORIES.map((c) => [c.id, c.name])]} />
         <Select label="Вывод" value={show} onChange={setShow} options={[['all', 'Любой'], ...Object.entries(VERDICTS).map(([k, v]) => [k, v.name])]} />
       </div>
+      <Compare picked={picked} ideas={ideas} goal={goal} quotes={quotes} econFor={econFor} onPick={onPick} onOpen={onOpen} />
       {ready < total && (
         <p className="warn">
           История собрана для {ready} из {total} вариантов. Остальные добавятся сами.
@@ -94,7 +100,7 @@ export default function Ideas({ ideas, filters, goal, onGoal, period, failed, on
       {!cards.length && <p className="muted">Под эти фильтры ничего не подходит. Попробуйте убрать часть условий.</p>}
       <div className="ideas">
         {cards.slice(0, limit).map(([best, ...rest]) => (
-          <IdeaCard key={best.niche} idea={best} also={rest.slice(0, 3)} period={period} onOpen={onOpen} />
+          <IdeaCard key={best.niche} idea={best} also={rest.slice(0, 3)} period={period} onOpen={onOpen} picked={picked} onPick={onPick} />
         ))}
       </div>
       {cards.length > limit && (

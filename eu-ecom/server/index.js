@@ -3,12 +3,13 @@ import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 
-import * as demo from '../ecom/src/mockData.js';
 import { CATEGORIES, NODES, SUB_IDS } from '../ecom/src/catalog.js';
 import { nicheConfig } from './src/nicheConfig.js';
 import { REGIONS, regionId, periodDays } from './src/regions.js';
 import { demand, preload, wikimediaError } from './src/adapters/wikimedia.js';
 import { onlineBuyers, onlineRetail } from './src/adapters/eurostat.js';
+import { imports } from './src/adapters/comext.js';
+import { wholesalers } from './src/adapters/osm.js';
 import { rates } from './src/adapters/ecb.js';
 import { ebayConfigured, ebaySearch } from './src/adapters/ebay.js';
 import { dfsConfigured, searchVolume, growth3m } from './src/adapters/dataforseo.js';
@@ -183,23 +184,79 @@ app.get(
   })
 );
 
-// Поставщики: CJ и AliExpress живые при наличии ключей, остальное демо.
+// Каталоги, где можно найти конкретного поставщика. Запрос уже подставлен в ссылку.
+const CATALOGS = [
+  ['Alibaba', 'фабрики Азии, от партии', (q) => `https://www.alibaba.com/trade/search?SearchText=${q}`],
+  ['Made-in-China', 'фабрики Китая, от партии', (q) => `https://www.made-in-china.com/products-search/hot-china-products/${q.replaceAll('%20', '_')}.html`],
+  ['Global Sources', 'проверенные фабрики Азии', (q) => `https://www.globalsources.com/searchList/products?keyWord=${q}`],
+  ['AliExpress', 'от одной штуки, для образцов', (q) => `https://www.aliexpress.com/w/wholesale-${q.replaceAll('%20', '-')}.html`],
+  ['Europages', 'производители и оптовики Европы', (q) => `https://www.europages.co.uk/en/search?q=${q}`],
+  ['Faire', 'опт небольших брендов', (q) => `https://www.faire.com/search?q=${q}`],
+  ['Ankorstore', 'опт европейских брендов', (q) => `https://www.ankorstore.com/search?q=${q}`],
+];
+
+// Закупка: средние цены ввоза по странам (таможенная статистика), а с ключами ещё и товары CJ и AliExpress.
 app.get(
   '/api/suppliers',
   wrap(async (req, res) => {
     const region = regionId(req.query.region);
     const cfg = nicheConfig(req.query.niche);
-    const data = demo.suppliers(cfg.id);
     const errors = [];
     const sources = [
-      ['CJ Dropshipping', cjConfigured, () => cjProducts(cfg.queryEn)],
-      ['AliExpress', aliexpressConfigured, () => aliexpressProducts(cfg.queryEn, region, REGIONS[region].name)],
-    ].filter(([, on]) => on());
-    const lists = await Promise.all(sources.map(([, , fetcher]) => attempt(fetcher(), errors)));
-    const replaced = new Set(sources.filter((_, i) => lists[i]?.length).map(([name]) => name));
-    const live = lists.flatMap((l) => l || []).map((s) => ({ ...s, nicheId: cfg.mainSub, sellPrice: NODES[cfg.mainSub].price }));
-    data.items = [...live, ...data.items.filter((s) => !replaced.has(s.platform))];
-    res.json({ ...data, regionId: region, source: replaced.size ? 'mixed' : 'demo', errors });
+      [cjConfigured, () => cjProducts(cfg.queryEn)],
+      [aliexpressConfigured, () => aliexpressProducts(cfg.queryEn, region, REGIONS[region].name)],
+    ].filter(([on]) => on());
+    const [lists, trade] = await Promise.all([
+      Promise.all(sources.map(([, fetcher]) => attempt(fetcher(), errors))),
+      Promise.all(cfg.subs.map((id) => attempt(imports(region, NODES[id].code), errors))),
+    ]);
+    const main = NODES[cfg.mainSub];
+    const products = lists.flatMap((l) => l || []).map((s) => ({ ...s, kind: 'product', eu: false, nicheId: main.id, sellPrice: main.price }));
+    const customs = cfg.subs.flatMap((id, i) => {
+      const n = NODES[id];
+      return (trade[i]?.countries || []).map((c) => ({
+        id: `import-${region}-${id}-${c.id}`,
+        kind: 'import',
+        nicheId: id,
+        title: n.item,
+        supplier: 'Средняя цена ввоза',
+        platform: 'Таможенная статистика',
+        country: c.name,
+        eu: c.eu,
+        perKg: c.perKg,
+        price: Math.round(c.perKg * n.weight * 100) / 100,
+        share: c.share,
+        growth: c.growth,
+        priceChange: c.priceChange,
+        sellPrice: n.price,
+        moq: null,
+        delivery: null,
+        source: 'live',
+        url: null,
+      }));
+    });
+    const period = trade.find((t) => t?.to);
+    const q = encodeURIComponent(cfg.queryEn);
+    res.json({
+      regionId: region,
+      nicheId: cfg.id,
+      sellPrice: cfg.price ?? null,
+      items: [...products, ...customs],
+      trade: period ? { from: period.from, to: period.to, total: cfg.parent ? trade[0].total : null } : null,
+      query: cfg.queryEn,
+      catalogs: CATALOGS.map(([name, about, link]) => ({ name, about, url: link(q) })),
+      errors,
+    });
+  })
+);
+
+app.get(
+  '/api/wholesalers',
+  wrap(async (req, res) => {
+    const region = regionId(req.query.region);
+    const { category } = nicheConfig(req.query.niche);
+    const found = wholesalers(region, category);
+    res.json({ regionId: region, category, pending: !found, items: found?.items || [], fetchedAt: found?.fetchedAt || null });
   })
 );
 

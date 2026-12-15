@@ -13,10 +13,10 @@ function release() {
   else active -= 1;
 }
 
-export async function getJson(url, name) {
+export async function getJson(url, name, timeout = 15000) {
   await slot();
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'eu-ecom-dashboard/1.0', Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+    const res = await fetch(url, { headers: { 'User-Agent': 'eu-ecom-dashboard/1.0', Accept: 'application/json' }, signal: AbortSignal.timeout(timeout) });
     if (!res.ok) {
       const err = new Error(`${name}: ответ ${res.status}`);
       err.status = res.status;

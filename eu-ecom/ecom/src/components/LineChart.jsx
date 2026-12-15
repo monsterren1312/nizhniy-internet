@@ -34,9 +34,9 @@ export default function LineChart({ series, falling, format, label }) {
 
   // Если колебания небольшие, ось начинается не с нуля, иначе линия была бы плоской.
   const values = series.map((p) => p.value);
-  const top = Math.max(...values) || 1;
   const low = Math.min(...values);
-  const base = low > top * 0.35 ? low : 0;
+  const top = Math.max(...values, low < 0 ? 0 : -Infinity) || (low < 0 ? 0 : 1);
+  const base = low < 0 || low > top * 0.35 ? low : 0;
   const tick = niceStep(top - base || top);
   const min = Math.floor(base / tick) * tick;
   const max = Math.max(Math.ceil(top / tick) * tick, min + tick);
@@ -89,6 +89,7 @@ export default function LineChart({ series, falling, format, label }) {
           </text>
         </g>
       ))}
+      {min < 0 && <line x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} className="chart-cursor" />}
       <path d={area} fill={`url(#${fill})`} />
       <path d={line} pathLength="1" className="chart-line" />
       {series.map((p, i) =>

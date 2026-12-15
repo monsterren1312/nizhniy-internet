@@ -5,9 +5,9 @@ import { PERIODS, REGION_INFO } from '../regions.js';
 import SourceBadge from './SourceBadge.jsx';
 import { Growth, Icon, Wait, money, tone } from './Visuals.jsx';
 
-const STEPS = ['Категория', 'Подкатегория', 'Страна', 'Площадка', 'Поставщик'];
-const TITLES = ['Что будете продавать?', 'Что именно?', 'В какой стране?', 'На какой площадке?', 'У кого закупать?'];
-const NEXT = ['Дальше: подкатегория', 'Дальше: страна', 'Дальше: площадка', 'Дальше: поставщик'];
+const STEPS = ['Категория', 'Подкатегория', 'Страна', 'Площадка', 'Закупка'];
+const TITLES = ['Что будете продавать?', 'Что именно?', 'В какой стране?', 'На какой площадке?', 'Откуда закупать?'];
+const NEXT = ['Дальше: подкатегория', 'Дальше: страна', 'Дальше: площадка', 'Дальше: закупка'];
 
 function Choice({ active, title, big, bigTone = '', glow = bigTone, icon, lines, onClick }) {
   return (
@@ -100,18 +100,18 @@ export default function Wizard(props) {
             <Choice
               key={s.id}
               active={false}
-              title={s.title}
+              title={s.country}
               big={money(u.profit)}
               bigTone={tone(u.profit)}
               lines={[
-                `${s.platform}, ${s.country}`,
-                `закупка ${eur(s.price)}, от ${s.moq == null ? '?' : int(s.moq)} шт.`,
-                s.delivery ? `доставка ${s.delivery}` : 'срок доставки уточняйте',
+                s.title,
+                `закупка ${eur(s.price)}`,
+                s.kind === 'import' ? `${pct(s.share)} всего ввоза` : s.supplier,
               ]}
               onClick={() => onSupplier(s)}
             />
           ))}
-        {ready && step === 5 && !offers.length && <p>Для этой ниши нет предложений с ценой.</p>}
+        {ready && step === 5 && !offers.length && <p>Для этой ниши нет цен закупки.</p>}
       </div>
 
       <div className="wizard-nav">
@@ -128,7 +128,7 @@ export default function Wizard(props) {
           </button>
         ) : (
           <a className="btn btn-ghost" href="#suppliers">
-            Все поставщики
+            Все варианты
           </a>
         )}
       </div>

@@ -6,6 +6,7 @@ const PATHS = {
   overview: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z',
   start: 'M5 12.5l4.5 4.5L19 7.5',
   suppliers: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  launch: 'M12 3c4 3 5 7 5 11l-2 3H9l-2-3c0-4 1-8 5-11zM12 9v.1M9 17l-2 4M15 17l2 4',
   profit: 'M4 18l6-6 4 4 6-9M15 7h5v5',
   stats: 'M5 20v-7M12 20V4M19 20v-11',
   pets: 'M12 12c-3 0-5.5 3-5.5 5.4 0 1.6 1.2 2.6 2.7 2.6 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-1 2.7-2.6C17.5 15 15 12 12 12zM5 9v2M9.5 5v2.5M14.5 5v2.5M19 9v2',
@@ -79,6 +80,7 @@ export function Ring({ value, children, tone: color = '' }) {
 
 const PARTS = [
   ['buy', 'Закупка'],
+  ['duty', 'Пошлина'],
   ['delivery', 'Доставка'],
   ['commission', 'Комиссия'],
   ['vat', 'НДС'],
@@ -136,6 +138,36 @@ export function Growth({ demand, field = 'growth', format }) {
   if (demand && demand[field] === null) return <span className="muted loading-text">мало данных</span>;
   if (demand?.[field] == null) return <span className="muted">—</span>;
   return <span className={tone(demand[field])}>{format(demand[field])}</span>;
+}
+
+// Держит введённый текст, чтобы можно было стереть поле или набрать «12,».
+export function NumField({ label, unit, value, max, onChange }) {
+  const [text, setText] = useState(null);
+  useEffect(() => setText(null), [label]);
+  const shown = text ?? String(value == null ? '' : Math.round(value * 1000) / 1000).replace('.', ',');
+  const parsed = Number(shown.replace(',', '.'));
+  const bad = shown.trim() === '' || !Number.isFinite(parsed) || parsed < 0 || (max != null && parsed > max);
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <span className="field-box">
+        <input
+          inputMode="decimal"
+          value={shown}
+          aria-invalid={bad}
+          onChange={(e) => {
+            const t = e.target.value;
+            setText(t);
+            const n = Number(t.replace(',', '.'));
+            if (t.trim() !== '' && Number.isFinite(n) && n >= 0 && (max == null || n <= max)) onChange(n);
+          }}
+          onBlur={() => setText(null)}
+        />
+        <span className="muted">{unit}</span>
+      </span>
+      {bad && <span className="field-error">{max == null ? 'Введите число от 0' : `Введите число от 0 до ${max}`}</span>}
+    </label>
+  );
 }
 
 export function Wait({ failed }) {

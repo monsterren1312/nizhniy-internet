@@ -1,0 +1,8047 @@
+{
+ "DE": {
+  "fetchedAt": "2026-12-15T22:48:31.212Z",
+  "items": [
+   {
+    "name": "Wegs",
+    "city": "Coesfeld",
+    "site": "http://fruechtehaus-wegs.de/",
+    "phone": "+49 2541 981220",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/392372856"
+   },
+   {
+    "name": "Gärtnerei H. Diener Sohn",
+    "city": "Schülp",
+    "site": "https://www.diener-jungpflanzen.de/",
+    "phone": "+49 4833 450426",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/677596508"
+   },
+   {
+    "name": "Gerhard Regier GmbH",
+    "city": "Wyk auf Föhr",
+    "site": "https://regier.servicebund.de/",
+    "phone": "+49 4681 718",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/808974750"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": null,
+    "site": "https://edeka-foodservice.de/edeka-foodservice-in-meiner-naehe/waldershof",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/845363373"
+   },
+   {
+    "name": "Arnolds Blumengroßhandel",
+    "city": "Aachen",
+    "site": "https://arnolds-blumen.webnode.page/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/1251170899"
+   },
+   {
+    "name": "Geka GmbH Ruhlsdorf",
+    "city": "Nuthe-Urstromtal",
+    "site": "http://www.geka-gmbh-seyda.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/1494487600"
+   },
+   {
+    "name": "Frucht Hartmann GmbH",
+    "city": "Fulda",
+    "site": "https://www.fruchthartmann.de",
+    "phone": "+49 661 968934 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/1548699163"
+   },
+   {
+    "name": "CKK SCHUHE",
+    "city": "Berlin",
+    "site": "https://ckk-schuhe.de/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/1661631198"
+   },
+   {
+    "name": "Weingesellschaft Ruyter & Ast GmbH",
+    "city": "Bremen",
+    "site": "https://www.club-of-wine.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/1673365272"
+   },
+   {
+    "name": "Dramburg+Hertwig",
+    "city": "Lübeck",
+    "site": "https://dramburg-hertwig.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/1897797986"
+   },
+   {
+    "name": "Rittner Food Service GmbH & Co. KG",
+    "city": "Unterschleißheim",
+    "site": "https://rittnerfoodservice.servicebund.de/",
+    "phone": "+49 89 1307460",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2371095398"
+   },
+   {
+    "name": "Getränke Voßkamp",
+    "city": "Borken",
+    "site": "https://www.getraenke-vosskamp.de/",
+    "phone": "+49 2861 92447 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2659816126"
+   },
+   {
+    "name": "Gärtnereibedarf Kammlott GmbH",
+    "city": null,
+    "site": "http://www.kammlott.de",
+    "phone": "+49 361 7500630",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2773780887"
+   },
+   {
+    "name": "trendfleur",
+    "city": "Erfurt",
+    "site": "https://www.trendfleur.de",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2773780937"
+   },
+   {
+    "name": "Waldhoff",
+    "city": "Kassel",
+    "site": "https://www.waldhoff.de/",
+    "phone": "+49 561 98189-8",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2781799470"
+   },
+   {
+    "name": "SB Frischmarkt Heinsberg GmbH",
+    "city": "Heinsberg",
+    "site": "https://frischmarktheinsberg.servicebund.de",
+    "phone": "+49 2452 95250",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3034684171"
+   },
+   {
+    "name": "Valentin Löhmer Friseurbedarf",
+    "city": "Würzburg",
+    "site": "https://www.derloehmer.de/",
+    "phone": "+49 931 71015",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/3140680312"
+   },
+   {
+    "name": "Ökoring",
+    "city": "Mammendorf",
+    "site": "https://www.oekoring.com/#start",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3168618116"
+   },
+   {
+    "name": "Bratzler & Co",
+    "city": null,
+    "site": "http://www.bratzler.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3489327587"
+   },
+   {
+    "name": "Vinhoteca Portugal",
+    "city": "Rommerskirchen",
+    "site": "http://www.vinhoteca.de/",
+    "phone": "+49 2183 806780",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3714006063"
+   },
+   {
+    "name": "Joop Eskes GmbH",
+    "city": "Bocholt",
+    "site": "https://www.eskes-food.de/",
+    "phone": "+49 2871 186933",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3769292471"
+   },
+   {
+    "name": "Mediflora Lehrhuber GmbH",
+    "city": "Geisenhausen",
+    "site": "https://www.mediflora.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/3774719263"
+   },
+   {
+    "name": "Getränke Tadsen",
+    "city": "Büsum",
+    "site": "https://www.tadsen.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3844736057"
+   },
+   {
+    "name": "NOWEDA eG Apothekergenossenschaft",
+    "city": null,
+    "site": "https://www.noweda.de/",
+    "phone": "+49 36202 87 0",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/3845094086"
+   },
+   {
+    "name": "Kai Brüning Obst- und Gemüsegroßhandel GmbH",
+    "city": "Nortorf",
+    "site": "https://www.bruening-nortorf.de",
+    "phone": "+49 4392 92486 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3879001741"
+   },
+   {
+    "name": "Kastelplast",
+    "city": "Mainz",
+    "site": "https://kastelplast.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/4048341699"
+   },
+   {
+    "name": "Getränkehandel Andresen",
+    "city": null,
+    "site": null,
+    "phone": "+49 4822 1685",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4081092568"
+   },
+   {
+    "name": "Frischedienst Erbelding",
+    "city": null,
+    "site": "https://www.lebensmittel-erbelding.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4172510146"
+   },
+   {
+    "name": "K. Himmelmann",
+    "city": "Bad Arolsen",
+    "site": null,
+    "phone": "+49 5691 3608",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4336798875"
+   },
+   {
+    "name": "METRO GASTRO",
+    "city": "Baden-Baden",
+    "site": "https://www.metro.de/standorte/baden-baden",
+    "phone": "+49 7221 50620",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4389495642"
+   },
+   {
+    "name": "K.H. Schmitz GmbH",
+    "city": "Stolberg (Rhld.)",
+    "site": "https://www.wurstschmitz.de/",
+    "phone": "+49 2402 906969",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4390073382"
+   },
+   {
+    "name": "Getränke Hintz",
+    "city": "Büsum",
+    "site": "https://www.getraenkehintz.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4397065170"
+   },
+   {
+    "name": "Josef Maier GmbH & Co. KG",
+    "city": "Bad Wörishofen",
+    "site": "https://www.josef-maier.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4584356937"
+   },
+   {
+    "name": "Geflügel Flues",
+    "city": null,
+    "site": "https://flues-wuppertal.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4656618323"
+   },
+   {
+    "name": "Trend Fleur",
+    "city": null,
+    "site": "http://www.trendfleur.de",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/4718761374"
+   },
+   {
+    "name": "Landgard Cash & Carry",
+    "city": "Karlsruhe",
+    "site": "https://www.landgard.de/standorte/deutschland/cash-and-carry/karlsruhe-cash-carry",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/4718761375"
+   },
+   {
+    "name": "All4Hair Leipzig Friseurgroßhandel",
+    "city": "Leipzig",
+    "site": "https://de.all4hair.com/",
+    "phone": "+49 341 2302937",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/5077006119"
+   },
+   {
+    "name": "Madarati",
+    "city": "Berlin",
+    "site": "https://madarati.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5111880619"
+   },
+   {
+    "name": "MSE The Beauty Company",
+    "city": "Bönningstedt",
+    "site": "https://www.mse-beauty.com",
+    "phone": "+49 40 64563246",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/5299303026"
+   },
+   {
+    "name": "Boess Fachgroßhandel",
+    "city": "Karlsruhe",
+    "site": "http://www.boess-gmbh.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5324157610"
+   },
+   {
+    "name": "Satir",
+    "city": null,
+    "site": "http://www.satir-lebensmittel.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5357777129"
+   },
+   {
+    "name": "METRO GASTRO",
+    "city": "Karlsruhe",
+    "site": "https://www.metro.de/standorte/karlsruhe-rintheim",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5366378035"
+   },
+   {
+    "name": "Fruchtecke",
+    "city": null,
+    "site": "https://www.fruchtecke.de/",
+    "phone": "+49 911 323 990",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5559943264"
+   },
+   {
+    "name": "Tante Tomate",
+    "city": "Borken",
+    "site": "https://www.tantetomate.de/",
+    "phone": "+49 2861 891650",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5599851321"
+   },
+   {
+    "name": "Spitzer Gastro-Food-Service GmbH & CO.KG",
+    "city": "Recklinghausen",
+    "site": "https://www.spitzer-gastro.de/",
+    "phone": "+49 2361 93300",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5712752890"
+   },
+   {
+    "name": "Buß Byproducts GmbH",
+    "city": "Bocholt",
+    "site": "https://www.buss-byproducts.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5851100604"
+   },
+   {
+    "name": "Elektrogroßhandel Gäfgen",
+    "city": "Unnau",
+    "site": "https://www.gaefgen.de",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/5891226390"
+   },
+   {
+    "name": "Evenord",
+    "city": "Erlangen",
+    "site": "https://www.evenord.de/evenord-erlangen",
+    "phone": "+49 9131 533 833 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5907864069"
+   },
+   {
+    "name": "Rulag Werner Hirschmann KG",
+    "city": "Karlsruhe",
+    "site": "https://www.rulag.de",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/5983632286"
+   },
+   {
+    "name": "af pack Gastronomiebedarf",
+    "city": "Wuppertal",
+    "site": "https://af-pack24.com/",
+    "phone": "+49 202 28172983",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6130503740"
+   },
+   {
+    "name": "Serimed",
+    "city": "Zeulenroda-Triebes",
+    "site": "https://www.serimed.com",
+    "phone": "+49 36628 6770",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/6234229938"
+   },
+   {
+    "name": "Grossvertrieb Helmut Koenen",
+    "city": null,
+    "site": null,
+    "phone": "+49 2162 93150",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/6277412879"
+   },
+   {
+    "name": "SMS service GmbH",
+    "city": "Berlin",
+    "site": "https://www.boehm-elektromedizin-gmbh.de",
+    "phone": "+49 30 4089990",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/6293569176"
+   },
+   {
+    "name": "Seifer Getränkeservice",
+    "city": "Gescher",
+    "site": "https://www.seifer.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6302193199"
+   },
+   {
+    "name": "Landgard",
+    "city": null,
+    "site": "https://www.landgard.de/standorte/deutschland/cash-and-carry/bonn-cash-carry",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/6317753003"
+   },
+   {
+    "name": "B+F Bakery & Food GmbH",
+    "city": "Gronau",
+    "site": "https://www.bakery-food.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6333225736"
+   },
+   {
+    "name": "LAB Bleckmann",
+    "city": null,
+    "site": "https://www.lab-bleckmann.net/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6487420279"
+   },
+   {
+    "name": "SCHAPURO Fashion Wholesale GmbH",
+    "city": "Höheischweiler",
+    "site": "https://www.schapuro-wholesale.de",
+    "phone": "+49 6331 22222-0",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/6597363440"
+   },
+   {
+    "name": "Gartenbau Schönfeldt",
+    "city": "Reken",
+    "site": "https://www.gartenbau-schoenfeldt.de/",
+    "phone": "+49 2864 2661",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/6819358617"
+   },
+   {
+    "name": "Food-Tex GmbH & Co.KG",
+    "city": "Weilerbach",
+    "site": "https://www.food-tex.de",
+    "phone": "+49 6374 5197",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6960111614"
+   },
+   {
+    "name": "Hüsken",
+    "city": "Dorsten",
+    "site": "https://huesken.servicebund.de/",
+    "phone": "+49 2369 91940",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7104518800"
+   },
+   {
+    "name": "Krakau & Söhne Gewürze",
+    "city": "Dorsten",
+    "site": "https://www.krakau-gewuerze.de/",
+    "phone": "+49 2369 205180",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7104862877"
+   },
+   {
+    "name": "Getränke Essmann",
+    "city": "Dorsten",
+    "site": null,
+    "phone": "+49 2369 91930",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7105024892"
+   },
+   {
+    "name": "Peter Kok",
+    "city": "Barßel",
+    "site": "https://www.fruechte-blumen.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7113218693"
+   },
+   {
+    "name": "ME-HA Produktions- u. Vertriebs GmbH",
+    "city": "Hagen",
+    "site": "https://me-ha-suppen.de/",
+    "phone": "+49 2331 77397",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7125099410"
+   },
+   {
+    "name": "drinks unlimited",
+    "city": null,
+    "site": "https://drinks-unlimited.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7200340474"
+   },
+   {
+    "name": "Ruhe & Co.",
+    "city": null,
+    "site": "https://www.ruhe.de/standorte/hannover",
+    "phone": "+49 511 646649-10",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/7486968687"
+   },
+   {
+    "name": "Hitisy GmbH",
+    "city": "Egelsbach",
+    "site": "https://www.hitisy.de/",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/7548015889"
+   },
+   {
+    "name": "TAGWERK Großhandel für Naturkost GmbH",
+    "city": "Garching bei München",
+    "site": "https://tagwerkcenter.net/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7619851341"
+   },
+   {
+    "name": "ASGRO Süßwarenvertriebsgesellschaft",
+    "city": "Köthen (Anhalt)",
+    "site": "https://www.asgro.de/",
+    "phone": "+49 3496 219602",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7668841432"
+   },
+   {
+    "name": "Bördegarten Gemüse Verwaltungsgesellschaft GmbH",
+    "city": "Arensdorf",
+    "site": null,
+    "phone": "+49 3496 303310",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7668841437"
+   },
+   {
+    "name": "Schuwe",
+    "city": null,
+    "site": "https://schuwe-schlettau.de",
+    "phone": "+49 3733 66342",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7879910641"
+   },
+   {
+    "name": "Fachgroßhandel für Reinigung, Pflege und Inkontinenz",
+    "city": "Bad Sulza",
+    "site": "https://homberger.de/",
+    "phone": "+49 36421 3760",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/7919764236"
+   },
+   {
+    "name": "Westfalen Frischdienst Abholmarkt",
+    "city": null,
+    "site": "https://www.westfalenfrischdienst.de/",
+    "phone": "+49 2381 9049910",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8062563791"
+   },
+   {
+    "name": "Getränke Ahlers",
+    "city": "Achim",
+    "site": "https://ahlersgetraenke.de/",
+    "phone": "+49 4202 759-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8123906902"
+   },
+   {
+    "name": "Das Auto 24",
+    "city": "Coesfeld",
+    "site": "https://www.das-auto24.de",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/8186879761"
+   },
+   {
+    "name": "SilvaTrees",
+    "city": null,
+    "site": "https://www.silvatrees.com/",
+    "phone": "+49 89 7465450",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/8264180697"
+   },
+   {
+    "name": "Erbeko Textile Innovationen",
+    "city": null,
+    "site": "https://www.erbeko.de",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8355704904"
+   },
+   {
+    "name": "Istanbul Gastronomiebedarf",
+    "city": "Rüsselsheim am Main",
+    "site": "http://istanbulgida.de/",
+    "phone": "+49 6142 8347250",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8394734747"
+   },
+   {
+    "name": "Floristenbedarf & Geschenkartikel Fuhrmann",
+    "city": "Buttstädt",
+    "site": "http://www.floristenbedarf-fuhrmann.de/",
+    "phone": "+49 36372 91463",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/8405728517"
+   },
+   {
+    "name": "Food-Company Sahan",
+    "city": null,
+    "site": "http://www.food-company-sahan.de/",
+    "phone": "+49 7308 9291890",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8447019126"
+   },
+   {
+    "name": "kwoka",
+    "city": "Altdorf",
+    "site": "https://www.kwoka.com",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/8455306614"
+   },
+   {
+    "name": "Isar-Trachten",
+    "city": "Moosburg a.d. Isar",
+    "site": "https://www.isartrachten.de/",
+    "phone": "+49 8761 5505",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8483314317"
+   },
+   {
+    "name": "Top Form Handelsgesellschaft mbH",
+    "city": "Steinheim",
+    "site": null,
+    "phone": "+49 5233 953188",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/8485725295"
+   },
+   {
+    "name": "BioPlus Frisch & Feinkost GmbH",
+    "city": "Nürnberg",
+    "site": "https://www.biopluskorb.de",
+    "phone": "+49 911 6160577",
+    "categories": [
+     "home",
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8608521709"
+   },
+   {
+    "name": "Gustav Wegener u. Sohn GmbH u. Co. KG Fruchtgroßhandel",
+    "city": "Jork",
+    "site": "https://www.wegener-frucht.de/",
+    "phone": "+49 4162 9145-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8721170163"
+   },
+   {
+    "name": "EDEKA Foodservice Stiftung & Co. KG",
+    "city": null,
+    "site": "https://edeka-foodservice.de/",
+    "phone": "+49 765198050",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8762709396"
+   },
+   {
+    "name": "Rüdiger Dageförde",
+    "city": "Walsrode",
+    "site": "https://www.dagefoerde-gmbh.de/",
+    "phone": "+49 5161 989225",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/8779686027"
+   },
+   {
+    "name": "Buhleier Gastro-Service",
+    "city": "Röllbach",
+    "site": "https://www.buhleier.de",
+    "phone": "+49 9372 997 330",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8863012426"
+   },
+   {
+    "name": "Getränke Schenker",
+    "city": null,
+    "site": "https://www.getraenke-schenker.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8928684407"
+   },
+   {
+    "name": "Deutsche See",
+    "city": null,
+    "site": "https://www.deutschesee.de/geschaeftskunden/niederlassungen/bamberg/",
+    "phone": "+49 951 3091-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8929034875"
+   },
+   {
+    "name": "Dipak Sapré Rohstoffe Für Spitzenküchen GmbH",
+    "city": "Pretzfeld",
+    "site": "https://sapre.de",
+    "phone": "+49 9194 797907",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8995589884"
+   },
+   {
+    "name": "el rojito",
+    "city": "Hamburg",
+    "site": null,
+    "phone": "+49 40 60779670",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9007639346"
+   },
+   {
+    "name": "Bahlmann",
+    "city": "Seesen",
+    "site": "https://www.bahlmann.de/",
+    "phone": "+49 5381 8579",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9131790779"
+   },
+   {
+    "name": "Florpartner Ost",
+    "city": "Sülzetal",
+    "site": "http://florpartner.de",
+    "phone": "+49 39205 699471",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/9141748986"
+   },
+   {
+    "name": "Getränke Feldscher Hebel",
+    "city": "Osnabrück",
+    "site": "https://www.getraenke-hebel.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9163081719"
+   },
+   {
+    "name": "Coracas",
+    "city": "Wiesbaden",
+    "site": "https://www.coracas.de/",
+    "phone": "+49 611 260203",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9169961546"
+   },
+   {
+    "name": "Pfennigwerth Frischdienst GmbH",
+    "city": "Backnang",
+    "site": "http://www.pfennigwerth-frischdienst.de/",
+    "phone": "+49 7191 95 550",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9230694064"
+   },
+   {
+    "name": "medPROFI",
+    "city": "Augsburg",
+    "site": "https://www.medprofi.com/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/9425747466"
+   },
+   {
+    "name": "Tolls Kartoffelhandel",
+    "city": null,
+    "site": "https://www.tolls-kartoffeln.de/",
+    "phone": "+49 2159 92340",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9514327002"
+   },
+   {
+    "name": "Landgard Fachhandel",
+    "city": "Hainspitz",
+    "site": "https://www.landgard.de/standorte/deutschland/cash-and-carry/hainspitz-cash-carry",
+    "phone": "+49 36691 85020",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/9530239289"
+   },
+   {
+    "name": "HWB Nussfrucht GmbH",
+    "city": null,
+    "site": "https://www.hwb-nussfrucht.com/",
+    "phone": "+49 4841 8017-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9559843798"
+   },
+   {
+    "name": "ASL ADEMCO Sicherheitstechnik Logistikcentrum",
+    "city": "Hachenburg",
+    "site": "https://www.asl-ademco.de/",
+    "phone": "+49 2662 9541-0",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/9571022205"
+   },
+   {
+    "name": "Rauchhaupt",
+    "city": "Bennewitz",
+    "site": "https://www.rauchhaupt-servicebund.de",
+    "phone": "+49 3425 89550",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9602970680"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Zella-Mehlis",
+    "site": "https://edeka-foodservice.de/edeka-foodservice-in-meiner-naehe/zella-mehlis",
+    "phone": "+49 3682 478870",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9672280734"
+   },
+   {
+    "name": "hanotec",
+    "city": "Braunschweig",
+    "site": "https://hanotec.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/9816482859"
+   },
+   {
+    "name": "Obeta",
+    "city": null,
+    "site": "https://www.obeta.de/",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/9887977837"
+   },
+   {
+    "name": "Pretsch von Lercherhorst GMBH",
+    "city": null,
+    "site": "https://www.pretsch.de/home",
+    "phone": "+49991 290400",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9977837859"
+   },
+   {
+    "name": "Güdük",
+    "city": "Rostock",
+    "site": "https://www.gdk-rostock.de/",
+    "phone": "+49 381 207 15 99",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10026912047"
+   },
+   {
+    "name": "Nordmann Getränke",
+    "city": "Rostock",
+    "site": "https://nordmann.de/",
+    "phone": "+49 381 77 611 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10026912064"
+   },
+   {
+    "name": "Risse Rohkonserven und Handel",
+    "city": null,
+    "site": null,
+    "phone": "+49 35241 52238",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10076477317"
+   },
+   {
+    "name": "Sanacorp Pharmahandel GmbH",
+    "city": "Herne",
+    "site": "https://www.sanacorp.de/",
+    "phone": "+49 2325 64010",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/10108817071"
+   },
+   {
+    "name": "Airport Flowers Blumenhandelsgesellschaft mbH",
+    "city": "Kelsterbach",
+    "site": "https://www.lieblingsrosen.com/",
+    "phone": "+496107752102",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/10118870540"
+   },
+   {
+    "name": "Athmer & Liedt",
+    "city": "Coesfeld",
+    "site": "https://www.lm-kiel.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10119326886"
+   },
+   {
+    "name": "CC Cool Food",
+    "city": null,
+    "site": "http://www.cc-cool.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10217270308"
+   },
+   {
+    "name": "Vierlande",
+    "city": "Oberhausen-Rheinhausen",
+    "site": "https://www.vierlande.de/standort/oberhausen-rheinhausen/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10291859401"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Koblenz",
+    "site": "https://www.transgourmet.de/transgourmet-cash-carry",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10594469338"
+   },
+   {
+    "name": "Borkowski Handelsgesellschaft mbH - Spezialitäten",
+    "city": null,
+    "site": "https://www.borkowski.de",
+    "phone": "+49 531 310330",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10683584351"
+   },
+   {
+    "name": "Vinothek Scharfenberg",
+    "city": null,
+    "site": "https://wein-scharfenberg.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10697473940"
+   },
+   {
+    "name": "Faye",
+    "city": "Oldenburg",
+    "site": "https://www.faye-phd.de",
+    "phone": "+49 441 96945469",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10705553965"
+   },
+   {
+    "name": "Fleischgroßhandel Demirci",
+    "city": "Hannover",
+    "site": "https://fleischgrosshandel-demirci.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10725664596"
+   },
+   {
+    "name": "Younes Service GmbH",
+    "city": "Berlin",
+    "site": "http://younes-berlin.de/",
+    "phone": "+49 30 634130290",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10737240790"
+   },
+   {
+    "name": "Großmarkt Bremerhaven Eduard Ruge",
+    "city": "Bremerhaven",
+    "site": "https://www.grossmarkt-ruge.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10740001495"
+   },
+   {
+    "name": "Belz Konditoreibedarf",
+    "city": null,
+    "site": "https://www.hbelz.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10799653174"
+   },
+   {
+    "name": "EfeFırat",
+    "city": "Achim",
+    "site": null,
+    "phone": "+49 421 22305000",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10801608006"
+   },
+   {
+    "name": "Alfafood GmbH",
+    "city": "Augsburg",
+    "site": "https://alfafood.eu/filialen/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10819903678"
+   },
+   {
+    "name": "Mercato Di Dio",
+    "city": "Bamberg",
+    "site": "https://www.di-dio.de/",
+    "phone": "+49 951 967500",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10864134363"
+   },
+   {
+    "name": "Lavedima",
+    "city": null,
+    "site": "https://www.dienstbekleidung24.com/",
+    "phone": "+49 6621 945460",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/11025013543"
+   },
+   {
+    "name": "Punjabi Foods",
+    "city": "München",
+    "site": "https://punjabi-gmbh.de/",
+    "phone": "+49 89 3221 0319",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11048616429"
+   },
+   {
+    "name": "Bier-Schneider",
+    "city": "Mülheim-Kärlich",
+    "site": "http://www.bier-schneider.de",
+    "phone": "+49 2630 9320",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11059022065"
+   },
+   {
+    "name": "Fritz Römer Großverbraucher-Service GmbH",
+    "city": null,
+    "site": "https://www.roemer-team.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11245965727"
+   },
+   {
+    "name": "Fleischereibedarf Steudtner",
+    "city": "Zittau",
+    "site": null,
+    "phone": "+49 3583 700420",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11250853938"
+   },
+   {
+    "name": "Ilkyaz Getränke Abholmärkt",
+    "city": null,
+    "site": "https://www.ilkyaz-getraenke.de/",
+    "phone": "+49 30 959994300",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11392834381"
+   },
+   {
+    "name": "Meeres-Delikatessen GmbH",
+    "city": "Nürnberg",
+    "site": null,
+    "phone": "+49 911 382471",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11400949848"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Wiesbaden",
+    "site": null,
+    "phone": "+49 611 238760",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11518667819"
+   },
+   {
+    "name": "K+K Getränkefachgroßhandel",
+    "city": null,
+    "site": "https://www.kk-getraenke.de/",
+    "phone": "+49 3525 518990",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11607412449"
+   },
+   {
+    "name": "Eurofleurs - Elbers GmbH & Co. KG",
+    "city": null,
+    "site": "https://www.eurofleurs.de/",
+    "phone": "+49 2832 5000190",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/11868078869"
+   },
+   {
+    "name": "EXP Tech",
+    "city": null,
+    "site": "https://exp-tech.de/",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/11951046837"
+   },
+   {
+    "name": "Backbedarf Mayer",
+    "city": null,
+    "site": "https://www.backbedarf.bayern",
+    "phone": "+49 8041 6513",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12018638444"
+   },
+   {
+    "name": "Jobst Fruchtgroßhandel Sauerkrautfabrik e.K.",
+    "city": "Abensberg",
+    "site": "https://jobst-fruchtgrosshandel.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12111465497"
+   },
+   {
+    "name": "Medfood",
+    "city": null,
+    "site": "https://med-food.de/",
+    "phone": "+49 2922 8033872",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12144654047"
+   },
+   {
+    "name": "ROJA PHARMAZIE GMBH",
+    "city": null,
+    "site": "https://www.roja-pharmazie.de/de/home-de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/12158159244"
+   },
+   {
+    "name": "GIM & Lütticke",
+    "city": "Ehringshausen",
+    "site": "https://www.gim-luetticke.de/",
+    "phone": "+49 6449 92330",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12249859550"
+   },
+   {
+    "name": "Günter Hille",
+    "city": null,
+    "site": "https://hille-lebensmittel.de",
+    "phone": "+49 8851 434",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12269203345"
+   },
+   {
+    "name": "go GLAS",
+    "city": "Hengersberg",
+    "site": "https://www.go-glas.de/standorte/hengersberg/",
+    "phone": "+49 9901 9319 0",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/12328766428"
+   },
+   {
+    "name": "Le Terroir",
+    "city": null,
+    "site": "https://www.le-terroir.com/",
+    "phone": "+49 6123 703689",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12486512475"
+   },
+   {
+    "name": "Flora In",
+    "city": "Fulda",
+    "site": "https://flora-in.de/",
+    "phone": "+496613804163",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/12500552619"
+   },
+   {
+    "name": "Monolith Bakery und Confectionery",
+    "city": null,
+    "site": "https://zolotojkolos.de/",
+    "phone": "+499914022620",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12579557578"
+   },
+   {
+    "name": "Gärtnereinkauf",
+    "city": "Koblenz",
+    "site": "https://www.gaertner-ko.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/12584534199"
+   },
+   {
+    "name": "Fruchtimport vanWylick GmbH",
+    "city": "Olching",
+    "site": "https://www.vanwylick.de/de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12587346870"
+   },
+   {
+    "name": "Chefs Culinar Süd GmbH & Co. KG",
+    "city": "Zusmarshausen",
+    "site": "https://www.chefsculinar.de/index.htm",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12593235543"
+   },
+   {
+    "name": "Geithe & Ußner e.K.",
+    "city": "Weinböhla",
+    "site": "https://www.geithe-ussner.de/",
+    "phone": "+49 35243 32382",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/12601665683"
+   },
+   {
+    "name": "Heiderbeck GmbH",
+    "city": "Olching",
+    "site": "https://www.heiderbeck.com/",
+    "phone": "+49 8142 44 56 77 77",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12609889388"
+   },
+   {
+    "name": "Kleeno GmbH",
+    "city": "Hannover",
+    "site": "https://www.kleeno.de/",
+    "phone": "+495116701990",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/12645773187"
+   },
+   {
+    "name": "marilila",
+    "city": "Ottobrunn",
+    "site": "https://marilila.com/",
+    "phone": "+49 89 954 573 810",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/12670564703"
+   },
+   {
+    "name": "DK Pharma",
+    "city": null,
+    "site": "https://www.dkpharma-gmbh.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/12809388576"
+   },
+   {
+    "name": "ahinger products®",
+    "city": "Bad Lausick",
+    "site": "https://ahinger-products.com",
+    "phone": "+49 34345 60 461",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/12890394650"
+   },
+   {
+    "name": "Böttjer Frischdienst GmbH",
+    "city": "Hamburg",
+    "site": null,
+    "phone": "+49 40 819 737 390",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13018609507"
+   },
+   {
+    "name": "KIWATEC",
+    "city": "Bensheim",
+    "site": "https://kiwatec-shop.de/",
+    "phone": "+49 6251 8606541",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13041279891"
+   },
+   {
+    "name": "Obst- und Gemüsegroßhandel Bauer GmbH & Co. KG",
+    "city": null,
+    "site": "https://www.obstmarkt-bauer.de/",
+    "phone": "+49 7133 900950",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13065394558"
+   },
+   {
+    "name": "Punjabi Cash & Carry",
+    "city": null,
+    "site": "https://www.punjabi-gmbh.de/",
+    "phone": "+49 89 32210319",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13092522659"
+   },
+   {
+    "name": "Comestibles España",
+    "city": "Karlsruhe",
+    "site": "https://comestibles-espana.de/Grosshandel",
+    "phone": "+49 721 14540641",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13104557755"
+   },
+   {
+    "name": "EGG GmbH Hygiene-Fachhandel",
+    "city": null,
+    "site": "https://heggen-grosshandel.de/standorte?view=facility&id=4",
+    "phone": null,
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/13123466349"
+   },
+   {
+    "name": "Market Italiano",
+    "city": "Freiburg im Breisgau",
+    "site": "https://market-italiano.de/",
+    "phone": "+49 761 50 83 54",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13152563342"
+   },
+   {
+    "name": "Aramark GmbH - Refreshment Services Filiale Süd-Ost",
+    "city": null,
+    "site": "https://refreshment.aramark.de/",
+    "phone": "+49 89 3706180",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13198105819"
+   },
+   {
+    "name": "The Taj Taste Lebensmittel Großhandel",
+    "city": null,
+    "site": null,
+    "phone": "+49 89 37001365",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13274473631"
+   },
+   {
+    "name": "Depe Obst Gemüse Grosshandel",
+    "city": "Koblenz",
+    "site": null,
+    "phone": "+49 261 98899964",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13324035756"
+   },
+   {
+    "name": "Simon Ackermann GmbH",
+    "city": "Koblenz",
+    "site": "http://www.ackermann-fruchtimport.com/",
+    "phone": "+49 261 982580",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13324438039"
+   },
+   {
+    "name": "Sports Nut",
+    "city": "Tübingen",
+    "site": "https://sports-nut.de/",
+    "phone": null,
+    "categories": [
+     "sport"
+    ],
+    "map": "https://www.openstreetmap.org/node/13328475450"
+   },
+   {
+    "name": "Sagotex",
+    "city": null,
+    "site": "https://www.sagotex.de/",
+    "phone": "+49 511 27900541",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13336193579"
+   },
+   {
+    "name": "May Design GmbH",
+    "city": null,
+    "site": "https://www.may-design.com/",
+    "phone": "+49 5132 87990",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13457538878"
+   },
+   {
+    "name": "Scheulen",
+    "city": "Mönchengladbach",
+    "site": "https://www.scheulen.de/",
+    "phone": "+49 2166 55900",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13546951842"
+   },
+   {
+    "name": "Bloomways GmbH",
+    "city": "Altdorf bei Nürnberg",
+    "site": null,
+    "phone": "+4991879226080",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13649027468"
+   },
+   {
+    "name": "Landgard retailers GmbH & Co. KG",
+    "city": "Altdorf bei Nürnberg",
+    "site": null,
+    "phone": "+4991879226010",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13649027469"
+   },
+   {
+    "name": "gromed GmbH",
+    "city": "Geislingen an der Steige",
+    "site": "https://www.pflegebedarf-gromed.de/",
+    "phone": "+49 7331 200428",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/13678969161"
+   },
+   {
+    "name": "Trinkkontor",
+    "city": "Köln",
+    "site": null,
+    "phone": "+49 20652564-840",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13713452482"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Bremen",
+    "site": "https://www.transgourmet.de/cash-carry/bremen",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13714693651"
+   },
+   {
+    "name": "Piperconcept GmbH &co. KG",
+    "city": "Hameln",
+    "site": "https://www.pieperconcept.de",
+    "phone": "+49 5151 95740",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13752860149"
+   },
+   {
+    "name": "Hamelner Blumen-Großhandel GmbH",
+    "city": "Hameln",
+    "site": "https://www.hamelner-blumen.de/",
+    "phone": "+49 5151 13820",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13812790240"
+   },
+   {
+    "name": "Blumengroßhandel Osterkamp",
+    "city": "Kalkar",
+    "site": "https://blumen-osterkamp.de",
+    "phone": "+49 2824 998960",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13897443703"
+   },
+   {
+    "name": "Windorf & Sohn",
+    "city": "Herborn",
+    "site": "https://www.windorf-sohn.de/",
+    "phone": "+49 2772 40077",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/13911591355"
+   },
+   {
+    "name": "FEGA & Schmitt Elektrogroßhandel",
+    "city": "Schwalbach am Taunus",
+    "site": "https://www.fega-schmitt.de/unternehmen/standorte/elektrogrosshandel-frankfurt/",
+    "phone": "+49619695010",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/13962863547"
+   },
+   {
+    "name": "Borna",
+    "city": null,
+    "site": "https://www.borna-ol.de/",
+    "phone": "+49 441 39035-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13969378287"
+   },
+   {
+    "name": "Beukenhorst Kaffee",
+    "city": "Bocholt",
+    "site": "https://www.beukenhorst.de",
+    "phone": "+49 2871 2187120",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13971067725"
+   },
+   {
+    "name": "Foodservice Früchte Feldbrach München",
+    "city": "München",
+    "site": "https://fruechte-feldbrach.de",
+    "phone": "+49 89 72013660",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13992291838"
+   },
+   {
+    "name": "Hamberger",
+    "city": "München",
+    "site": "https://www.hamberger-cc.de/",
+    "phone": "+49 89 413 06-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13997565690"
+   },
+   {
+    "name": "Rüther Gastroservice",
+    "city": "Erwitte",
+    "site": "https://www.ruether-obst.de",
+    "phone": "+49 2943 97400",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14050118999"
+   },
+   {
+    "name": "PHAMETRA Pharma und Medica-Trading GmbH",
+    "city": null,
+    "site": "https://www.phametra.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14183184589"
+   },
+   {
+    "name": "Phadimed Pharma-Medica Vertriebs-GmbH",
+    "city": null,
+    "site": "https://www.phadimed.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14183184590"
+   },
+   {
+    "name": "I.M. Lehmann Herne GmbH",
+    "city": null,
+    "site": "https://www.lehmann-herne.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14183184591"
+   },
+   {
+    "name": "Otto Geilenkirchen",
+    "city": "Aachen",
+    "site": "https://www.otto-geilenkirchen.com/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14206013273"
+   },
+   {
+    "name": "Landgard-Deko & Floristikbedarf",
+    "city": "Griesheim",
+    "site": "https://www.landgard.de/standorte/blumen-pflanzen/deko-und-Floristikbedarf/griesheim-deko-und-floristikbedarf",
+    "phone": "+49 6155 8388-40",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/14306452651"
+   },
+   {
+    "name": "Altun Gastronomiebedarf GmbH&Co.KG",
+    "city": "Kiel",
+    "site": "https://altun-food.eu/Startseite/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14337041422"
+   },
+   {
+    "name": "Zhuo GmbH",
+    "city": "Mühlhausen/Thüringen",
+    "site": null,
+    "phone": "+49 3601 8889168",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14370292600"
+   },
+   {
+    "name": "AX electronic",
+    "city": "Mühlhausen/Thüringen",
+    "site": "https://www.ax-electronic.de/",
+    "phone": "+49 3601 88960",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/14386889955"
+   },
+   {
+    "name": "Fruchthof Northeim",
+    "city": "Mühlhausen/Thüringen",
+    "site": "https://www.fruchthof-northeim.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14391878493"
+   },
+   {
+    "name": "TIBA International Trading",
+    "city": null,
+    "site": "https://tiba-grosshandel.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14412243970"
+   },
+   {
+    "name": "Benzo",
+    "city": "Berlin",
+    "site": "http://www.benzo-berlin.de/",
+    "phone": "+49 30 40889920",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/24923069"
+   },
+   {
+    "name": "Hars & Hagebauer GmbH",
+    "city": null,
+    "site": "http://www.harshagebauer.de/standort-berlin/",
+    "phone": "+49 30 396050",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/27328113"
+   },
+   {
+    "name": "EDEKA",
+    "city": "Dettelbach",
+    "site": null,
+    "phone": "+49 9302 932700",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/27814883"
+   },
+   {
+    "name": "Selgros",
+    "city": "Stahnsdorf",
+    "site": "https://www.selgros.de/markt/stahnsdorf",
+    "phone": "+49 3329 6470",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/28027585"
+   },
+   {
+    "name": "Abels Früchte Welt GmbH",
+    "city": "Bonn",
+    "site": "https://www.abelsfruechtewelt.de",
+    "phone": "+49 228 668020",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/28805484"
+   },
+   {
+    "name": "Çiloğlu Handels GmbH",
+    "city": "Gärtringen",
+    "site": "https://www.ciloglu.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/29176629"
+   },
+   {
+    "name": "Landgard",
+    "city": "Aschheim",
+    "site": "https://www.landgard.de/",
+    "phone": "+49 89 991542 0",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/30091671"
+   },
+   {
+    "name": "Rindock's",
+    "city": "Norderstedt",
+    "site": "https://www.wunderlandfood.de/",
+    "phone": "+49 40 73447281",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/33463143"
+   },
+   {
+    "name": "Foodservice Brüning Rostock",
+    "city": "Rostock",
+    "site": "https://www.bruening-nortorf.de",
+    "phone": "+49 381 700621-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/34410736"
+   },
+   {
+    "name": "EDEKA C+C",
+    "city": "Oberau",
+    "site": "https://edekacc.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/35784995"
+   },
+   {
+    "name": "Wolff",
+    "city": "Aachen",
+    "site": "https://www.wolff-aachen.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/36931388"
+   },
+   {
+    "name": "TeKa Food GmbH",
+    "city": "Brühl",
+    "site": "https://teka-food.de/",
+    "phone": "+49 2232 94864",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/40888889"
+   },
+   {
+    "name": "Otto Dürr KG",
+    "city": "Stuttgart",
+    "site": "https://otto-duerr.de/",
+    "phone": "+49 711 133600",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/44029646"
+   },
+   {
+    "name": "FAIR Handelshaus Bayern e.G.",
+    "city": "Haimhausen",
+    "site": "https://www.fairhandelshaus.de/",
+    "phone": "+49 8133917807",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/44853478"
+   },
+   {
+    "name": "Flick Fashion Group GmbH",
+    "city": "Freudenberg",
+    "site": "https://www.flick-fashiongroup.de/",
+    "phone": "+49 2734 27510",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/45340103"
+   },
+   {
+    "name": "Germanex Trade & Services GmbH",
+    "city": "Hamburg",
+    "site": null,
+    "phone": "+494060080910",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/49837853"
+   },
+   {
+    "name": "Dunekacke & Wilms",
+    "city": "Hamburg",
+    "site": "https://dunekacke.de/",
+    "phone": "+49 40 696515-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/49837967"
+   },
+   {
+    "name": "Blumen Koch",
+    "city": "Dortmund",
+    "site": "https://koch-blumen.de/",
+    "phone": "+49 231 239465",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/53277016"
+   },
+   {
+    "name": "Obstgroßmarkt Mittelehrenbach",
+    "city": "Leutenbach",
+    "site": null,
+    "phone": "+49 9199 224",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/59553125"
+   },
+   {
+    "name": "Stockhausen Gastroservice",
+    "city": "Rellingen",
+    "site": "https://www.stockhausen-spezialitaeten.de/",
+    "phone": "+49 410130500",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/61808776"
+   },
+   {
+    "name": "SB Zentralmarkt",
+    "city": "Münster",
+    "site": "https://www.sb-zentralmarkt.de/",
+    "phone": "+49 251 609210",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/75296972"
+   },
+   {
+    "name": "Godske Group",
+    "city": null,
+    "site": "https://www.godske.com",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/80552071"
+   },
+   {
+    "name": "Dev Pack",
+    "city": "Saarbrücken",
+    "site": "https://devpackgmbh.com",
+    "phone": "+49 681 40106913",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/87332534"
+   },
+   {
+    "name": "Trinks GmbH",
+    "city": null,
+    "site": "https://www.trinks.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/87691987"
+   },
+   {
+    "name": "Med-X-Press",
+    "city": null,
+    "site": "https://www.med-x-press.de",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/87772624"
+   },
+   {
+    "name": "Med-X-Press GmbH",
+    "city": "Goslar",
+    "site": "https://www.med-x-press.de",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/87776571"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "C+C Großmarkt Weimar",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/weimar",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/88515357"
+   },
+   {
+    "name": "Kreyenhop + Kluge",
+    "city": "Oyten",
+    "site": "https://kreyenhop-kluge.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/89435173"
+   },
+   {
+    "name": "Frisch Frucht Erfurt GmbH",
+    "city": "Erfurt",
+    "site": "https://www.frischfruchterfurt.de",
+    "phone": "+49 362 032640 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/90863224"
+   },
+   {
+    "name": "S & W Fruchthandel GmbH",
+    "city": "Magdeburg",
+    "site": "http://www.sw-fruchthandel.de/firma/firma.htm",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/92384365"
+   },
+   {
+    "name": "Elektrogroßhandel Sautter",
+    "city": "Karlsruhe",
+    "site": "https://www.friedrich-sautter.de",
+    "phone": "+49 721 62060",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/92426743"
+   },
+   {
+    "name": "Handelshof",
+    "city": "Hamm",
+    "site": "https://www.handelshof.de/Maerkte/Hamm.HTML",
+    "phone": "+49 2381 905990",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/93359961"
+   },
+   {
+    "name": "Landhandel Ströh",
+    "city": null,
+    "site": null,
+    "phone": "+49 4550 995619-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/93505285"
+   },
+   {
+    "name": "LIVING CRAFTS GmbH",
+    "city": "Selbitz",
+    "site": "https://www.livingcrafts.de/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/93823935"
+   },
+   {
+    "name": "Niggemann Food Frischemarkt GmbH",
+    "city": "Bochum",
+    "site": "https://www.niggemann-food-frischemarkt.de",
+    "phone": "+49 234 903700",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/94494689"
+   },
+   {
+    "name": "Pang Reinheimer",
+    "city": null,
+    "site": "http://www.rei-pa.com/",
+    "phone": "+49 4131 98 16 61",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/94592756"
+   },
+   {
+    "name": "Getränke Hilf",
+    "city": "Burgebrach",
+    "site": "https://www.getraenke-hilf.com/",
+    "phone": "+49 9546 94040",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/94688877"
+   },
+   {
+    "name": "METRO GASTRO",
+    "city": "Trier",
+    "site": "https://www.metro.de/standorte/trier",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/96258961"
+   },
+   {
+    "name": "Yade Gastro",
+    "city": "Bergkamen",
+    "site": null,
+    "phone": "+49 2307 9267770;+49 2307 9267772",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/97203887"
+   },
+   {
+    "name": "Kott und Stolte",
+    "city": null,
+    "site": "https://www.kott-stolte.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/97726941"
+   },
+   {
+    "name": "ADIM Dönerproduktion Fleischgroßhandel",
+    "city": "Großröhrsdorf",
+    "site": null,
+    "phone": "+49 35952 44949",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/98547205"
+   },
+   {
+    "name": "igro-Schmidt GmbH & Co. KG - Großhandel Lebensmittel / Non-Food",
+    "city": "Norden",
+    "site": "https://www.igro-schmidt.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/99163451"
+   },
+   {
+    "name": "Fruchthof",
+    "city": "Plauen",
+    "site": "http://www.fruchthof-plauen.de/",
+    "phone": "+49 3741 14810",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/104160455"
+   },
+   {
+    "name": "Schmid",
+    "city": "Aichach",
+    "site": "https://zweiradreifen.biz/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/106356706"
+   },
+   {
+    "name": "Manss GmbH Frischeservice",
+    "city": "Hamm",
+    "site": "https://www.manss-foodservice.de",
+    "phone": "+49 2381 954-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/108546649"
+   },
+   {
+    "name": "Landgard",
+    "city": "Hude",
+    "site": "https://www.schmidt-floristik.com/filiale-hude",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/109378278"
+   },
+   {
+    "name": "Filippo’s Früchte & Getränke",
+    "city": "Stuttgart",
+    "site": "https://filippos-stuttgart.de",
+    "phone": "+49 711 25 18 49",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/111282377"
+   },
+   {
+    "name": "Drive Fulda GmbH",
+    "city": "Fulda",
+    "site": "https://drivefulda.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/111669122"
+   },
+   {
+    "name": "FLEIGRO",
+    "city": "Regensburg",
+    "site": "https://www.fleigro-frische.de/",
+    "phone": "+49 941 60809 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/111971691"
+   },
+   {
+    "name": "WM Fahrzeugteile",
+    "city": "Aachen",
+    "site": "https://www.wm.de/de/unternehmen/standorte/details/aachen.html",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/115993284"
+   },
+   {
+    "name": "Wilms",
+    "city": "Aachen",
+    "site": "https://wilms-aachen.de",
+    "phone": "+49 241 5330490",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/115994021"
+   },
+   {
+    "name": "Schraud & Baunach",
+    "city": "Würzburg",
+    "site": "https://schraud-und-baunach.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/118635700"
+   },
+   {
+    "name": "Paderflor",
+    "city": "Paderborn",
+    "site": "http://www.paderflor.de/",
+    "phone": "+49 5251 760110",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/118917116"
+   },
+   {
+    "name": "ApoVac GmbH",
+    "city": "Lorsch",
+    "site": "http://www.apovac.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/120865580"
+   },
+   {
+    "name": "Flick",
+    "city": null,
+    "site": "https://www.flick-fashiongroup.de/",
+    "phone": "+49 2385 93500",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/121119554"
+   },
+   {
+    "name": "C+C Wehner Groma",
+    "city": "Fulda",
+    "site": "https://www.groma.de/",
+    "phone": "+49 661 4958 200",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/125151736"
+   },
+   {
+    "name": "Klaas Puul",
+    "city": null,
+    "site": "https://www.klaaspuul.com/de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/130059976"
+   },
+   {
+    "name": "Fleischer-Einkauf Mainz/Wiesbaden eG",
+    "city": "Mainz",
+    "site": "https://www.fleischereinkauf-mainz.de",
+    "phone": "+49 6131 62010",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/134500728"
+   },
+   {
+    "name": "Apothekerfreund GmbH",
+    "city": "Höchstadt an der Aisch",
+    "site": "https://www.apothekerfreund.de",
+    "phone": "+49 9193 5010-330",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/140980560"
+   },
+   {
+    "name": "EDEKA",
+    "city": "Görlitz",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/goerlitz",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/148510155"
+   },
+   {
+    "name": "Foodservice Brüning Rügen",
+    "city": "Samtens",
+    "site": "https://www.bruening-nortorf.de",
+    "phone": "+49 38306 2370",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/150400380"
+   },
+   {
+    "name": "Getränke Wierer",
+    "city": "Eggstätt",
+    "site": null,
+    "phone": "+49 8056 257",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/151263204"
+   },
+   {
+    "name": "JBS",
+    "city": "Eschweiler",
+    "site": "https://jbs-trading.de/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/155701037"
+   },
+   {
+    "name": "JOSEF DEWENDER Lebensmittelgroßhandlung",
+    "city": "Bochum",
+    "site": "https://www.dewender.com",
+    "phone": "+49 234 5295-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/158176509"
+   },
+   {
+    "name": "Giftique Deko- und Floristenbedarf",
+    "city": "Saarbrücken",
+    "site": "https://giftique.de/",
+    "phone": "+49 6897 6898609",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/161599450"
+   },
+   {
+    "name": "Gemüsering Stuttgart GmbH",
+    "city": "Stuttgart",
+    "site": "https://www.gemuesering.de",
+    "phone": "+49 711 16865-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/163210087"
+   },
+   {
+    "name": "Union SB Großmarkt",
+    "city": "Überlingen",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/ueberlingen",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/165697511"
+   },
+   {
+    "name": "A+S Frucht GmbH & Co. KG",
+    "city": "Oldenburg",
+    "site": "https://www.as-frucht.de/",
+    "phone": "+49 441 936160",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/169541106"
+   },
+   {
+    "name": "Obstgroßmarkt Igensdorf",
+    "city": null,
+    "site": "https://obstgrossmarkt-igensdorf.de/",
+    "phone": "+49 9192 92500",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/173798259"
+   },
+   {
+    "name": "EDEKA C+C Großmarkt",
+    "city": null,
+    "site": "https://edeka-foodservice.de/angebote/leer",
+    "phone": "+49 491 928230",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/173943736"
+   },
+   {
+    "name": "Kirschnick",
+    "city": "Kölleda",
+    "site": null,
+    "phone": "+49 3635 46120",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/182736665"
+   },
+   {
+    "name": "BARLU Lebensmittel-Großhandel",
+    "city": "Velten",
+    "site": "https://www.barlu.de/",
+    "phone": "+49 3304 399399",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/183473924"
+   },
+   {
+    "name": "Weidner",
+    "city": "Friedberg",
+    "site": "https://www.weidner.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/183904419"
+   },
+   {
+    "name": "Foodservice Brüning Hamburg",
+    "city": "Hamburg",
+    "site": "https://www.bruening-nortorf.de",
+    "phone": "+49 4392 92486-60",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/189424097"
+   },
+   {
+    "name": "SW Motech",
+    "city": "Rauschenberg",
+    "site": "https://sw-motech.com",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/195009709"
+   },
+   {
+    "name": "Vierlande GmbH",
+    "city": "Stockach",
+    "site": "https://www.vierlande.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/196485734"
+   },
+   {
+    "name": "Foodservice Brüning Sylt",
+    "city": "Sylt",
+    "site": "https://www.bruening-nortorf.de",
+    "phone": "+49 4651 449165-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/196836671"
+   },
+   {
+    "name": "Monolith Ost GmbH",
+    "city": "Roth",
+    "site": "https://monolith-gruppe.net/unternehmen/standorte/standorte-deutschland/monolith-ost-gmbh.html",
+    "phone": "+49 9171 8255680",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/202307124"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Rothenburg ob der Tauber",
+    "site": null,
+    "phone": "+49 9861 2055",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/202377388"
+   },
+   {
+    "name": "Hochwald C+C",
+    "city": "Wadern",
+    "site": "https://wasgau-cc.de/maerkte/hochwald-cc/",
+    "phone": "+49 6871 90060",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/202497208"
+   },
+   {
+    "name": "BODAN GmBH",
+    "city": "Überlingen",
+    "site": "https://www.bodan.de/",
+    "phone": "+49 7551 9479-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/205630995"
+   },
+   {
+    "name": "SeeFrucht GmbH",
+    "city": "Salem",
+    "site": "https://www.seefrucht.com",
+    "phone": "+49 7553 91700",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/207831255"
+   },
+   {
+    "name": "Nahe C+C",
+    "city": "Bad Kreuznach",
+    "site": "https://wasgau-cc.de/maerkte/nahe-cc/",
+    "phone": "+49 671 894440",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/208141989"
+   },
+   {
+    "name": "Bäko Bäckereibedarf",
+    "city": "Schwülper",
+    "site": "http://www.baeko-weser-ems.de",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/213539470"
+   },
+   {
+    "name": "DR. BUTZE - Fachgroßhandel für Sauberkeit & Hygiene",
+    "city": "Klingenberg",
+    "site": "https://www.butze.de/",
+    "phone": "+49 35202 510 50",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/way/218979197"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Villingen-Schwenningen",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/villingen",
+    "phone": "+49 7721 92730",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/221095094"
+   },
+   {
+    "name": "Obstgroßmarkt Meckenbeuren E. Grundler OHG",
+    "city": "Meckenbeuren",
+    "site": "https://www.obstgrossmarkt.de/standorte/meckenbeuren.php",
+    "phone": "+497771 933910",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/233682362"
+   },
+   {
+    "name": "Sonepar Friedberg",
+    "city": "Friedberg",
+    "site": "https://www.sonepar.de",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/239358611"
+   },
+   {
+    "name": "VR Plus Agrar Standort Oldershausen",
+    "city": "Marschacht",
+    "site": "https://www.vr-plus.de/entdecken-sie-uns/filialen-ansprechpartner/filialen/uebersicht-filialen/geschaeftsstelle-oldershausen.html",
+    "phone": "+49 4133 6720",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/239381585"
+   },
+   {
+    "name": "Dr. Junghans Medical",
+    "city": "Bad Lausick",
+    "site": "https://www.dr-junghans.de",
+    "phone": "+49 34345 56010",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/262507868"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Pirna",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/pirna",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/266667383"
+   },
+   {
+    "name": "Medical Point",
+    "city": "Rheda-Wiedenbrück",
+    "site": "https://shop.medicalpoint.de/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/273129671"
+   },
+   {
+    "name": "easytronics",
+    "city": "Haltern am See",
+    "site": "https://www.easytronics.de/",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/289467227"
+   },
+   {
+    "name": "SB Union Großmarkt",
+    "city": "Petersberg",
+    "site": "https://sbunion.de/markt-petersberg/",
+    "phone": "+49 661 9436-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/290917101"
+   },
+   {
+    "name": "GAISER Schwarzwälder Frischebörse",
+    "city": "Waldachtal",
+    "site": "https://www.gaiser-frischeboerse.de",
+    "phone": "+49 7486 97980",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/293713443"
+   },
+   {
+    "name": "RMV Cleaning Products",
+    "city": "Burg",
+    "site": "https://www.rmv-cp.de/",
+    "phone": "+49 3921 7261970",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/way/311491739"
+   },
+   {
+    "name": "Akkus",
+    "city": null,
+    "site": "https://www.akkus-blumen.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/326193449"
+   },
+   {
+    "name": "Franken Obst",
+    "city": null,
+    "site": "https://frankenobst-gmbh.de/",
+    "phone": "+49 9192 994848",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/330139382"
+   },
+   {
+    "name": "Rullko SB-Großmarkt",
+    "city": null,
+    "site": "https://www.rullko.de",
+    "phone": "+49 2385 911110",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/350452916"
+   },
+   {
+    "name": "Frischdienst Hielscher",
+    "city": "Niedere Börde",
+    "site": "https://www.hielscher-frischdienst.de/",
+    "phone": "+49 39202 87745",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/363694926"
+   },
+   {
+    "name": "borchers fine food",
+    "city": "Oyten",
+    "site": "https://www.borchers-group.de/",
+    "phone": "+49 4207 666270",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/376740990"
+   },
+   {
+    "name": "EDEKA Foodservice Magdeburg",
+    "city": "Magdeburg",
+    "site": "https://edeka-foodservice.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/423204039"
+   },
+   {
+    "name": "EDEKA Foodservice",
+    "city": "Bad Mergentheim",
+    "site": "https://edeka-foodservice.de/ueber-uns/standorte/bad-mergentheim",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/488505048"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Dortmund",
+    "site": "https://www.transgourmet.de/",
+    "phone": "0800 1722722",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/495160737"
+   },
+   {
+    "name": "Schneider Früchte",
+    "city": "Netphen",
+    "site": "https://schneider-fruechte.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/507594284"
+   },
+   {
+    "name": "Großmarkt Freiburg",
+    "city": "Freiburg im Breisgau",
+    "site": "https://www.grossmarkt-freiburg.de",
+    "phone": "+49 761 509939",
+    "categories": [
+     "home",
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/532621884"
+   },
+   {
+    "name": "Emil Löffelhardt GmbH & Co. KG",
+    "city": "Göppingen",
+    "site": "https://www.loeffelhardt.de/",
+    "phone": "+49 7161 6732 0",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/551385739"
+   },
+   {
+    "name": "go Glas (Otto Glas)",
+    "city": "Ergolding",
+    "site": "https://www.go-glas.de/standorte/landshut-ergolding/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/603893809"
+   },
+   {
+    "name": "Pfälzer Markthalle",
+    "city": "Grünstadt",
+    "site": "https://pfaelzer-markthalle.de/",
+    "phone": "+49 6359 801640",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/630220669"
+   },
+   {
+    "name": "Groma Lebensmittelgroßhandel",
+    "city": "Schweinfurt",
+    "site": "https://www.groma.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/659553561"
+   },
+   {
+    "name": "apromed GmbH",
+    "city": "Harrislee",
+    "site": "https://www.apromed.de/",
+    "phone": "+49 461 9001332",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/680284354"
+   },
+   {
+    "name": "GVS Group",
+    "city": "Friedewald",
+    "site": "https://www.gvs-eg.de/",
+    "phone": null,
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/way/694507009"
+   },
+   {
+    "name": "Albrecht",
+    "city": "Bernau am Chiemsee",
+    "site": "http://www.albrechtgmbh.com/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/726967270"
+   },
+   {
+    "name": "Schlau",
+    "city": "Plauen",
+    "site": "https://www.schlau-grosshandel.de/filialsuche/storeDetail/8131",
+    "phone": "+49 3741 522504",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/749325497"
+   },
+   {
+    "name": "TGH-Wanzlik",
+    "city": "Möser",
+    "site": "https://www.wanzlik.eu/",
+    "phone": "+49 39222 2076",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/753532247"
+   },
+   {
+    "name": "Rossini Gastronomie GmbH",
+    "city": "Hannover",
+    "site": "https://www.rossini-gmbh.de/",
+    "phone": "+49 511 423388",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/812911275"
+   },
+   {
+    "name": "Blumengroßmarkt Karlsruhe",
+    "city": "Karlsruhe",
+    "site": "http://www.blumengrossmarkt-karlsruhe.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/839658403"
+   },
+   {
+    "name": "Fattoria LaVialla - Speisekammer Rosenhof",
+    "city": "Mintraching-Rosenhof",
+    "site": "https://www.lavialla.com/de-DE/speisekammer/wo-ist-die-speisekammer/speisekammer-rosenhof/",
+    "phone": "+49 8202 90008",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/902774525"
+   },
+   {
+    "name": "Acnos Pharma",
+    "city": "Aachen",
+    "site": "https://acnospharma.com/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/903041163"
+   },
+   {
+    "name": "Lumen Max GmbH",
+    "city": "Oberhausen",
+    "site": "https://lumenmax.de/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/938007973"
+   },
+   {
+    "name": "Hamberger Großmarkt Frankfurt GmbH & Co. KG",
+    "city": "Frankfurt am Main",
+    "site": "https://www.hamberger-cc.de/de/frankfurt",
+    "phone": "+49 69 66812040",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/955922526"
+   },
+   {
+    "name": "Ernst Strecker GmbH & Co. KG",
+    "city": "Deißlingen",
+    "site": "https://strecker.shop",
+    "phone": "+49 7159 922-510",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/966202969"
+   },
+   {
+    "name": "Bloomways GmbH",
+    "city": "Deißlingen",
+    "site": "https://bloomways.com",
+    "phone": "+49 7425 3391-30",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/966202970"
+   },
+   {
+    "name": "MEISSELPROFI",
+    "city": "Lüdinghausen",
+    "site": "https://meisselprofi.de/",
+    "phone": "+49 2591 9499020",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/966227526"
+   },
+   {
+    "name": "Getränke-Logistik Ratzeburg & Lange",
+    "city": "Sülzetal",
+    "site": "https://www.getraenke-glt-atw.de",
+    "phone": "+49 391 40048440",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/988884209"
+   },
+   {
+    "name": "Früchte Feldbrach GmbH",
+    "city": "Taufkirchen",
+    "site": "https://fruechte-feldbrach.de/",
+    "phone": "+49 89 7201 3660",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1012148207"
+   },
+   {
+    "name": "Obst Trautner",
+    "city": "Gräfenberg",
+    "site": "https://www.obst-trautner.de/",
+    "phone": "+49 9192 511",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1017659477"
+   },
+   {
+    "name": "Becker",
+    "city": "Barleben",
+    "site": "https://www.becker-schuhe.eu/",
+    "phone": "+49 39202 84400",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/1027205043"
+   },
+   {
+    "name": "Hamberger",
+    "city": "Bitterfeld-Wolfen",
+    "site": "https://www.hamberger-cc.de/de/standorte",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1063306650"
+   },
+   {
+    "name": "HSE GmbH Getränkegroßhandel",
+    "city": null,
+    "site": "https://www.hse-essen.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1104452649"
+   },
+   {
+    "name": "Obstgroßmarkt Fränkische Schweiz eG",
+    "city": null,
+    "site": "https://obstmarkt-pretzfeld.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1106380667"
+   },
+   {
+    "name": "FINCKE-Hygiene",
+    "city": "Bassenheim",
+    "site": "https://fincke.de",
+    "phone": "+49 2625 95880",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/way/1167341674"
+   },
+   {
+    "name": "Prietzel Lebensmittel Import",
+    "city": "Bochum",
+    "site": "https://www.prietzel-bochum.de/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1207810454"
+   },
+   {
+    "name": "Sanacorp Pharmahandel Niederlassung Neuenstein",
+    "city": "Neuenstein",
+    "site": null,
+    "phone": "+49 6677 6269333",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/1212980533"
+   },
+   {
+    "name": "Niemann",
+    "city": "Neuss",
+    "site": "https://www.niemann-gastro.de/",
+    "phone": "+49 2131 880970",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1235815189"
+   },
+   {
+    "name": "FIF Friviko International Food GmbH",
+    "city": "Nürnberg",
+    "site": null,
+    "phone": "+49 914 2975 79 21",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1266287056"
+   },
+   {
+    "name": "Sued-med Vertriebs-GmbH",
+    "city": "Bruckmühl",
+    "site": "https://sued-med.de/",
+    "phone": "+49 8062 904 55 0",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/1306575068"
+   },
+   {
+    "name": "Fruchthof Stendal",
+    "city": "Stendal",
+    "site": "https://www.fruchthof-stendal.de/",
+    "phone": "+49 3931 64690",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1385122843"
+   },
+   {
+    "name": "Sanacorp Pharmahandel GmbH",
+    "city": "Langenhagen",
+    "site": "https://www.sanacorp.de/",
+    "phone": "+49 511 7700260",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/1456844071"
+   },
+   {
+    "name": "Jordan",
+    "city": "Barbing",
+    "site": null,
+    "phone": "+49 9401 52804 0",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1559686713"
+   }
+  ]
+ },
+ "AT": {
+  "fetchedAt": "2026-12-15T22:52:16.585Z",
+  "items": [
+   {
+    "name": "Rasp",
+    "city": null,
+    "site": "https://www.rasp.at/",
+    "phone": "+43 662 6494650",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/990492133"
+   },
+   {
+    "name": "Gastro Haring GmbH",
+    "city": "Groß-Klein",
+    "site": "https://www.gastro-haring.at",
+    "phone": "+43 3456 2088",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/1773677699"
+   },
+   {
+    "name": "Unfried Obst und Gemüse Handelsges.m.b.H.",
+    "city": "Krems an der Donau",
+    "site": "https://www.unfried.info",
+    "phone": "+43 2732 831 74",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5738600006"
+   },
+   {
+    "name": "Polarfrost Tiefkühlkost",
+    "city": "Krems an der Donau",
+    "site": "https://polarfrost.at/",
+    "phone": "+43 2732 865 14",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5745103524"
+   },
+   {
+    "name": "Da Rocco - Fischhandels",
+    "city": "Wien",
+    "site": "https://www.darocco.org",
+    "phone": "+43 1 890 50 50",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6299245067"
+   },
+   {
+    "name": "Eishken Estate",
+    "city": "Wien",
+    "site": "https://www.eishken.at/",
+    "phone": "+43 1 889 37 33",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6299418510"
+   },
+   {
+    "name": "Kastner Abholmarkt Wien Süd",
+    "city": "Wien",
+    "site": "https://www.kastner.at/standorte/wien-sued",
+    "phone": "+4316167190",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6331810590"
+   },
+   {
+    "name": "NAHtur & Nackig",
+    "city": "Hall in Tirol",
+    "site": "https://www.nahtur-und-nackig.at/",
+    "phone": "+436609346957",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7489351359"
+   },
+   {
+    "name": "Jacoby Kögl GM Pharma",
+    "city": "Innsbruck",
+    "site": "https://www.jacoby-gm.at/standorte/innsbruck",
+    "phone": "+43 512 7271",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/8273744263"
+   },
+   {
+    "name": "Brigantes",
+    "city": "Wien",
+    "site": "https://brigantes.eu/",
+    "phone": "+43 664 26 30 800",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8348955436"
+   },
+   {
+    "name": "Agnello Obst-Gemüse-Südfrüchte Großhandels Gesmbh",
+    "city": "Graz",
+    "site": "http://www.agnello.at/",
+    "phone": "+43 316 71 46 00",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9538732895"
+   },
+   {
+    "name": "Transgourmet",
+    "city": null,
+    "site": "https://www.transgourmet.at/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10678759770"
+   },
+   {
+    "name": "Mapa plus",
+    "city": "Graz",
+    "site": "https://mapa.at/",
+    "phone": "+43 316 24 39 49 0",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/10915043580"
+   },
+   {
+    "name": "HME Elektro- & Gebäudetechnik",
+    "city": "Graz",
+    "site": "https://hme-gmbh.at/",
+    "phone": "+43 316 29 29 70",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/10915043581"
+   },
+   {
+    "name": "Brugger",
+    "city": "Kitzbühel",
+    "site": "https://www.brugger-kitzbuehel.at/",
+    "phone": "+43 5356 62348",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11988063680"
+   },
+   {
+    "name": "Birner",
+    "city": null,
+    "site": "https://www.birner.at/",
+    "phone": "+4314861329",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/12346374758"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Klagenfurt am Wörthersee",
+    "site": "https://www.transgourmet.at/standorte/transgourmet-klagenfurt",
+    "phone": "+43 50744 4100",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12544343988"
+   },
+   {
+    "name": "Mulackal",
+    "city": "Wien",
+    "site": "https://www.mulackal.com",
+    "phone": "+4313343508",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12956318480"
+   },
+   {
+    "name": "Sabex",
+    "city": "Wien",
+    "site": "https://sabex.at",
+    "phone": "+43 1 616 99 70",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12956340873"
+   },
+   {
+    "name": "Greenyard Fresh Austria",
+    "city": "Wien",
+    "site": "https://www.greenyardfresh.at/",
+    "phone": "+43 1 61 00 20 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13026826381"
+   },
+   {
+    "name": "Wiesenland",
+    "city": "Wien",
+    "site": "https://www.wiesenland.at/",
+    "phone": "+43 2236 379874",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13026826382"
+   },
+   {
+    "name": "Frank",
+    "city": "Saalfelden am Steinernen Meer",
+    "site": "https://www.lebensmittel-handel.at/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13828065384"
+   },
+   {
+    "name": "GOLDEN Foodbroker",
+    "city": "Linz",
+    "site": null,
+    "phone": "+43 732 318 774",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14061914761"
+   },
+   {
+    "name": "MD Trade",
+    "city": "Linz",
+    "site": "https://mdtrade.at",
+    "phone": "+43 732 947688",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14150197804"
+   },
+   {
+    "name": "Kofler Frischedienst & Tiefkühlkost",
+    "city": "Zams",
+    "site": "https://www.kofleronline.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14211912113"
+   },
+   {
+    "name": "MD-Fashion",
+    "city": "Hallwang",
+    "site": "https://www.miadonna.eu/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/14424788879"
+   },
+   {
+    "name": "Transgourmet Wien Nord",
+    "city": "Wien",
+    "site": "https://transgourmet.at/de/unternehmen/standorte/wien_nord",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/39467212"
+   },
+   {
+    "name": "Eurogast Salzburg",
+    "city": null,
+    "site": "https://salzburg.eurogast.at/",
+    "phone": "+43 662 454321",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/67999037"
+   },
+   {
+    "name": "Herba Chemosan Logistikzentrum, Pharmazeutischer Großhandel",
+    "city": "Graz",
+    "site": "https://www.herba-chemosan.at/hc-de/standorte/graz",
+    "phone": "+43 316 80 25 30 60",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/83054301"
+   },
+   {
+    "name": "Bäko Österreich",
+    "city": "Graz",
+    "site": null,
+    "phone": "+43 316 29 122 40",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/86419754"
+   },
+   {
+    "name": "Wodana",
+    "city": "Hohenems",
+    "site": "https://wodana.com/",
+    "phone": "+43 5576 751840",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/88540870"
+   },
+   {
+    "name": "Vonach Feine Fleischwaren",
+    "city": "Hohenems",
+    "site": "https://vff-vonach-feine-fleischwaren-gesmbhco-kg.business.site/",
+    "phone": "+43 5576 71220",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/88540874"
+   },
+   {
+    "name": "Metro",
+    "city": "Hartberg",
+    "site": "https://www.metro.at/metro-maerkte/hartberg",
+    "phone": "+43 50 806 644",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/92044592"
+   },
+   {
+    "name": "Hausmann",
+    "city": "Seiersberg-Pirka",
+    "site": "https://www.hausmann.at",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/96572684"
+   },
+   {
+    "name": "Kröswang GmbH",
+    "city": "Grieskirchen",
+    "site": "https://www.kroeswang.at/",
+    "phone": "+43 7248 68594",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/99014427"
+   },
+   {
+    "name": "Pichler GesmbH",
+    "city": "Kaindorf",
+    "site": null,
+    "phone": "+43 333422340",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/101780961"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Seiersberg",
+    "site": "https://www.transgourmet.at/",
+    "phone": "+43 316 297288-3300",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/110081397"
+   },
+   {
+    "name": "Abaseen Food",
+    "city": "Linz",
+    "site": "https://abaseen.eu",
+    "phone": "+43 670 60 00 66 0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/117141024"
+   },
+   {
+    "name": "Rumpl GmbH",
+    "city": "Graz",
+    "site": "https://www.rumpl.at/",
+    "phone": "+43 316 406 460",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/137712882"
+   },
+   {
+    "name": "Wedl",
+    "city": "Wien",
+    "site": "https://www.wedl.com/wedl-wien",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/202627941"
+   },
+   {
+    "name": "Lekkerland",
+    "city": "Ternitz",
+    "site": "https://www.lekkerland.at/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/240188090"
+   },
+   {
+    "name": "Genericon Pharma GmbH",
+    "city": "Graz",
+    "site": "https://www.genericon.at/",
+    "phone": "+43 316 90 03",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/241642531"
+   },
+   {
+    "name": "Eurogast C&C Abholmarkt",
+    "city": "Maishofen",
+    "site": "https://zellamsee.eurogast.at/page/services/cc-abholmarkt",
+    "phone": "+43 6542 57517-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/301432274"
+   },
+   {
+    "name": "Powerfoods",
+    "city": "Wöllersdorf",
+    "site": null,
+    "phone": "+43 2622 42010",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/391806879"
+   },
+   {
+    "name": "Gourmetfein",
+    "city": "Michaelnbach",
+    "site": "https://gourmetfein.com/",
+    "phone": "+43 7277 3295-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/409697628"
+   },
+   {
+    "name": "GRUBER Electric GmbH",
+    "city": "Kottingbrunn",
+    "site": "http://www.gruber-electric.com/",
+    "phone": "+43 2252 251080-0",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/444856963"
+   },
+   {
+    "name": "Transgourmet",
+    "city": "Krems an der Donau",
+    "site": "https://www.transgourmet.at/",
+    "phone": "+43 5 0744 3800",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/608598532"
+   },
+   {
+    "name": "Eisberg",
+    "city": "Marchtrenk",
+    "site": "https://www.eisberg-oesterreich.at/kontakt/",
+    "phone": "+43 7243 22 900-0",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/975464603"
+   },
+   {
+    "name": "PHOENIX Arzneiwarengroßhandlung GmbH",
+    "city": "Graz",
+    "site": "https://www.phoenix-gh.at/kontakt",
+    "phone": "+43 316 60720",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/way/996492260"
+   },
+   {
+    "name": "REKA HandelsgesmbH",
+    "city": "Graz",
+    "site": "https://www.reka.at/",
+    "phone": "+43 316 81 43 00",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/way/1105473170"
+   },
+   {
+    "name": "Blumen Leitner",
+    "city": "Graz",
+    "site": "https://www.blumenleitner.com/",
+    "phone": "+43 316 29 67 33",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1134036255"
+   }
+  ]
+ },
+ "FR": {
+  "fetchedAt": "2026-12-15T22:53:59.042Z",
+  "items": [
+   {
+    "name": "Grossiste Informatique",
+    "city": null,
+    "site": null,
+    "phone": "+262 269 63 55 04",
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/2442339578"
+   },
+   {
+    "name": "Ay Tek",
+    "city": null,
+    "site": "http://www.ay-tek.fr",
+    "phone": "+33 3 87 30 66 96",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5653890796"
+   },
+   {
+    "name": "Savéol - Siège Social",
+    "city": null,
+    "site": "https://www.saveol.com",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5856824222"
+   },
+   {
+    "name": "L'Argonaute",
+    "city": null,
+    "site": "http://www.largonaute.fr/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5985735925"
+   },
+   {
+    "name": "Marius Brun",
+    "city": "Arles",
+    "site": "https://brunrice.com/",
+    "phone": "+33 4 90 96 36 46",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6131362729"
+   },
+   {
+    "name": "Subéry Claude et Fils",
+    "city": "Rennes",
+    "site": "https://www.subery.com/",
+    "phone": "+33299544680",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7057352389"
+   },
+   {
+    "name": "Société Bétail Viande",
+    "city": "Vezin-le-Coquet",
+    "site": "https://www.betailviande.fr/",
+    "phone": "+33299149094",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7057352390"
+   },
+   {
+    "name": "Bio Rennes",
+    "city": "Rennes",
+    "site": "https://www.biorennes.com/",
+    "phone": "+33299145353",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7058015536"
+   },
+   {
+    "name": "La Criée Rennaise",
+    "city": "Rennes",
+    "site": "https://www.lacrieerennaise.com/",
+    "phone": "+33299144040",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7058015537"
+   },
+   {
+    "name": "Blot",
+    "city": "Rennes",
+    "site": "https://dedeprimeurs.wixsite.com/fruitsetlegumes",
+    "phone": "+33299149965",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7058015539"
+   },
+   {
+    "name": "Ouest Boisson",
+    "city": "Rennes",
+    "site": "https://www.ouestboissons.fr/",
+    "phone": "+33299591434",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7089841382"
+   },
+   {
+    "name": "Promocash",
+    "city": "Saint-Paul-lès-Dax",
+    "site": "https://www.dax.promocash.com/",
+    "phone": "+33 5 58 91 47 00",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7354462715"
+   },
+   {
+    "name": "Ma bonne viande",
+    "city": null,
+    "site": "https://www.mabonneviande.com/",
+    "phone": "+336 02 30 53 86",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7359998792"
+   },
+   {
+    "name": "Confisud",
+    "city": "Charleval",
+    "site": "https://www.confisud.fr/",
+    "phone": "+33 4 42 29 27 07",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7447962172"
+   },
+   {
+    "name": "Emma fantaisies - aliexfantaisies.com",
+    "city": "Aubervilliers",
+    "site": "https://aliexfantaisies.com",
+    "phone": "+33 1 48 34 29 82",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/7641073244"
+   },
+   {
+    "name": "Öz Itimat Food",
+    "city": null,
+    "site": "https://ozitimatfood.fr/",
+    "phone": "+33 2 32 33 57 94",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7853682992"
+   },
+   {
+    "name": "lpb",
+    "city": "La Ciotat",
+    "site": null,
+    "phone": "+33 4 42 70 71 70",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8042276142"
+   },
+   {
+    "name": "Goujon Bureau",
+    "city": null,
+    "site": "https://www.goujonbureau.fr/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/8595569111"
+   },
+   {
+    "name": "Les Comptoirs Sapmer",
+    "city": null,
+    "site": "https://www.sapmer.fr/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8635208626"
+   },
+   {
+    "name": "Atoll Palme",
+    "city": null,
+    "site": "https://www.atoll-palme.fr/points-de-vente/nos-boutiques-de-gros/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/9178471503"
+   },
+   {
+    "name": "Groupement Pharmaceutique Guadeloupéen (GPG)",
+    "city": "Les Abymes",
+    "site": "https://www.cerpba.com/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/9274668903"
+   },
+   {
+    "name": "El Maestro Destock",
+    "city": null,
+    "site": "https://www.jd-products-international.com",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9412614780"
+   },
+   {
+    "name": "Marcel Terrasse",
+    "city": null,
+    "site": null,
+    "phone": "+33384471938",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9595035475"
+   },
+   {
+    "name": "Ecotel Limoges",
+    "city": null,
+    "site": null,
+    "phone": "+33 5 64 17 07 04",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/9780945173"
+   },
+   {
+    "name": "ABR Dental",
+    "city": null,
+    "site": "http://abr-dental.fr",
+    "phone": "+33 3 83 30 32 02",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/10140980079"
+   },
+   {
+    "name": "IREKS",
+    "city": null,
+    "site": null,
+    "phone": "+33 383 326 662",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10140980086"
+   },
+   {
+    "name": "Agence Didier Petitpas",
+    "city": null,
+    "site": null,
+    "phone": "+33 164915882",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10144966417"
+   },
+   {
+    "name": "MD Boissons",
+    "city": null,
+    "site": null,
+    "phone": "+33 3 67 29 11 00",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10553108614"
+   },
+   {
+    "name": "JMC Distribution",
+    "city": null,
+    "site": null,
+    "phone": "+33 3 81 69 99 06",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10689521307"
+   },
+   {
+    "name": "Les Ateliers du Bocage : reprise de parc informatique, recyclage d'ordinateurs et téléphones mobiles (telephones)",
+    "city": "Le Pin",
+    "site": "https://ateliers-du-bocage.fr/decouvrir-nos-ateliers/entreprises-et-collectivites/informatique-et-telephonie",
+    "phone": "+33 5 49 81 09 72",
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/10783391150"
+   },
+   {
+    "name": "Les Ateliers du Bocage : aménagement et entretien des espaces verts, pose de clôtures (amenagement, clotures)",
+    "city": "Le Pin",
+    "site": "https://ateliers-du-bocage.fr/decouvrir-nos-ateliers/particuliers/espaces-verts-et-naturels",
+    "phone": "+33 6 82 05 09 00",
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/10783464244"
+   },
+   {
+    "name": "Reprise de parc informatique, lots d'ordinateurs",
+    "city": "Noisy-le-Grand",
+    "site": "https://ecosolidaire.org/nos-partenaires/",
+    "phone": "+33 1 49 32 15 96",
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/10784565638"
+   },
+   {
+    "name": "Charcuterie du Luberon",
+    "city": "Mallemort",
+    "site": "https://www.charcuterie-du-luberon.com/",
+    "phone": "+33 4 90 59 19 61",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10956608618"
+   },
+   {
+    "name": "Distrimay",
+    "city": "M'Tsangamouji",
+    "site": null,
+    "phone": "+262 639 20 47 19",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11385643625"
+   },
+   {
+    "name": "Pro à Pro",
+    "city": "Saint-Gilles",
+    "site": null,
+    "phone": "+33299557411",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11742246923"
+   },
+   {
+    "name": "DPS Market",
+    "city": null,
+    "site": "https://dpsmarket.com/poste/vaulx-en-velin/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11987611616"
+   },
+   {
+    "name": "Le Renard Malin",
+    "city": null,
+    "site": "https://www.jd-products-international.com/",
+    "phone": "+33 6 48 78 44 23",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11999040237"
+   },
+   {
+    "name": "Linge de Maison",
+    "city": null,
+    "site": null,
+    "phone": "+33 1 43 52 20 28",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/12007511801"
+   },
+   {
+    "name": "Good épices",
+    "city": null,
+    "site": "https://www.goodepices.com/",
+    "phone": "+33 2 61 53 05 90",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12031130163"
+   },
+   {
+    "name": "Metro",
+    "city": "Anglet",
+    "site": "https://www.metro.fr/halles/anglet",
+    "phone": "0 825 09 09 09",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12071194530"
+   },
+   {
+    "name": "Distrimax",
+    "city": "Tsingoni",
+    "site": "http://www.cananga.net/fr/enseigne/distrimax/",
+    "phone": "+262 269 61 01 02",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12082895525"
+   },
+   {
+    "name": "SICSOE - Solution Vin Logistique",
+    "city": "Cénac",
+    "site": "https://www.sicsoe.fr/",
+    "phone": "+33 5 56 21 00 10",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12097729249"
+   },
+   {
+    "name": "Art Resto",
+    "city": null,
+    "site": "http://art-resto.com/",
+    "phone": "+33 4 74 93 92 82",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12136815742"
+   },
+   {
+    "name": "Aska Interior",
+    "city": null,
+    "site": "https://www.aska-interior.com/",
+    "phone": "+33 3 88 30 12 14",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/12162974566"
+   },
+   {
+    "name": "Ulysse Cazabonne",
+    "city": "Margaux",
+    "site": "https://www.ulysse-cazabonne.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12205369996"
+   },
+   {
+    "name": "Mavi distribution",
+    "city": null,
+    "site": "https://mavidistribution.com/",
+    "phone": "+33 4 28 48 04 80",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12373731045"
+   },
+   {
+    "name": "Profish",
+    "city": "Colombelles",
+    "site": "https://www.profish.fr",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12607126681"
+   },
+   {
+    "name": "Lentilles Vertes du Berry",
+    "city": null,
+    "site": "https://www.lentilleduberry.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12730802502"
+   },
+   {
+    "name": "Cuisine et potager",
+    "city": "Le Pouzin",
+    "site": null,
+    "phone": "+33 4 81 02 15 20",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13253819848"
+   },
+   {
+    "name": "Vpack",
+    "city": "Pierres",
+    "site": null,
+    "phone": "+332 37 25 18 44",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/13504085865"
+   },
+   {
+    "name": "Cerp Reunion Sas",
+    "city": "Sainte-Marie",
+    "site": "https://www.cerp-sipr.com/",
+    "phone": "+262 262 94 05 05",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/14000003342"
+   },
+   {
+    "name": "Olifruit",
+    "city": null,
+    "site": null,
+    "phone": "+33 5 56 94 13 11",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14122133959"
+   },
+   {
+    "name": "Castel Expresso",
+    "city": "Château-Thierry",
+    "site": "https://castelexpresso.fr",
+    "phone": "+33 3 73 73 59 57",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14465798405"
+   },
+   {
+    "name": "Codifrance",
+    "city": null,
+    "site": "https://www.codifrance.fr/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/35159411"
+   },
+   {
+    "name": "D.P.S. Market",
+    "city": null,
+    "site": "https://dpsmarket.com/poste/grossiste-alimentaire-a-rennes/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/48920471"
+   },
+   {
+    "name": "CSD",
+    "city": "Alby-sur-Chéran",
+    "site": "https://csd.fr/",
+    "phone": "+33 4 50 68 37 37",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/62715244"
+   },
+   {
+    "name": "CPM Diffusion",
+    "city": null,
+    "site": "https://www.cpm-diffusion.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/83843384"
+   },
+   {
+    "name": "Promocash",
+    "city": "Cherbourg-en-Cotentin",
+    "site": null,
+    "phone": "+33 2 33 88 43 43",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/112196529"
+   },
+   {
+    "name": "Les Viviers du Cap",
+    "city": "Cherbourg-en-Cotentin",
+    "site": null,
+    "phone": "+33 2 33 23 94 75",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/112210011"
+   },
+   {
+    "name": "Transgourmet",
+    "city": null,
+    "site": null,
+    "phone": "+33 4 95 54 34 44",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/122469582"
+   },
+   {
+    "name": "SalaMarket",
+    "city": null,
+    "site": "https://salamarket76.fr/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/123194050"
+   },
+   {
+    "name": "Promocash",
+    "city": "Bourg-Saint-Maurice",
+    "site": "https://bourgsaintmaurice.promocash.com/",
+    "phone": "+33 4 79 01 91 40",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/131088226"
+   },
+   {
+    "name": "Le Père Glacet",
+    "city": null,
+    "site": null,
+    "phone": "+33 327 790 679",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/234152116"
+   },
+   {
+    "name": "Metro",
+    "city": "Cherbourg-en-Cotentin",
+    "site": "https://www.metro.fr/halles/cherbourg",
+    "phone": "0 825 09 09 09",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/239500932"
+   },
+   {
+    "name": "Sainfruit - Réseau Le Saint",
+    "city": null,
+    "site": "https://www.reseau-le-saint.com/sainfruit/",
+    "phone": "+33 5 56 63 09 09",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/469740929"
+   },
+   {
+    "name": "Patisaveurs",
+    "city": null,
+    "site": null,
+    "phone": "+33 5 59 62 92 92",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/929294603"
+   },
+   {
+    "name": "Destination Bio",
+    "city": null,
+    "site": "https://www.bricodeal.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/992186175"
+   },
+   {
+    "name": "Aunis Fruits - Réseau Le Saint",
+    "city": null,
+    "site": "https://www.reseau-le-saint.com/aunis-fruits/",
+    "phone": "+33 5 46 99 96 58",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1077145312"
+   },
+   {
+    "name": "Léman Primeurs",
+    "city": "Anthy-sur-Léman",
+    "site": "https://www.provencedauphine.fr/",
+    "phone": "+33 4 50 71 36 12",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1122315391"
+   },
+   {
+    "name": "Gravier Deco",
+    "city": "Mailhac",
+    "site": null,
+    "phone": "+33 6 52 89 76 50",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1491248689"
+   }
+  ]
+ },
+ "IT": {
+  "fetchedAt": "2026-12-15T23:00:56.789Z",
+  "items": [
+   {
+    "name": "Fugar Store",
+    "city": "Rimini",
+    "site": "https://www.fugar.it/",
+    "phone": "+39 0541 37 0616",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2718135770"
+   },
+   {
+    "name": "Pet Zoone",
+    "city": "Torino",
+    "site": null,
+    "phone": "+39011352836",
+    "categories": [
+     "pets"
+    ],
+    "map": "https://www.openstreetmap.org/node/4734925434"
+   },
+   {
+    "name": "Getränke Prünster",
+    "city": null,
+    "site": "https://www.pruenster.it/",
+    "phone": "+39 0473 641 213",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5035879072"
+   },
+   {
+    "name": "Giacomo Farina & Figli",
+    "city": null,
+    "site": null,
+    "phone": "+39 3481521638",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6097207885"
+   },
+   {
+    "name": "G.F.1 srl",
+    "city": null,
+    "site": null,
+    "phone": "+39 0585 53703",
+    "categories": [
+     "care",
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7312637952"
+   },
+   {
+    "name": "Dalla Libera Albano s.a.s",
+    "city": "Rubano",
+    "site": "http://www.dallaliberaalbano.it/",
+    "phone": "+39 049 630820",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7342589850"
+   },
+   {
+    "name": "Zucco Alimentari di Zucco Antonio",
+    "city": "San Chiaffredo",
+    "site": "https://www.zuccoalimentari.it/",
+    "phone": "+39 0171 411759",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7416675736"
+   },
+   {
+    "name": "Pirodda distribuzioni",
+    "city": "La Caletta",
+    "site": null,
+    "phone": "+390784810660",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7737497780"
+   },
+   {
+    "name": "G.M.A. Cilento",
+    "city": null,
+    "site": "https://www.gmacilento.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7794153173"
+   },
+   {
+    "name": "Natuzzi Distribuzione Food & Beverage",
+    "city": null,
+    "site": "https://www.natuzzidistribuzione.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8589328371"
+   },
+   {
+    "name": "Cash & Carry",
+    "city": "San Lazzaro di Savena",
+    "site": "https://www.cc-cash.it/home",
+    "phone": "+39 051 628 8292",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8998916080"
+   },
+   {
+    "name": "San Marco Beverage Network Venezia",
+    "city": null,
+    "site": "https://www.bevnet.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9078965274"
+   },
+   {
+    "name": "Summerfruit Srl",
+    "city": null,
+    "site": "https://www.summerfruit.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9134635771"
+   },
+   {
+    "name": "Villa Professional",
+    "city": null,
+    "site": "https://www.villaprofessional.it/it/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/9442863231"
+   },
+   {
+    "name": "D.O. Pet Addicted Food S.r.l.",
+    "city": null,
+    "site": "https://www.do-pet.com/",
+    "phone": "+39 0523 881536",
+    "categories": [
+     "pets",
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9459955173"
+   },
+   {
+    "name": "MiF Mercato Ingrosso Fiori Torino",
+    "city": "Torino",
+    "site": null,
+    "phone": "+39 011 2440966",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/9666722517"
+   },
+   {
+    "name": "Fiori e Piante Fiore Giuseppe",
+    "city": null,
+    "site": null,
+    "phone": "+39 342 599 0674",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/9967065626"
+   },
+   {
+    "name": "Paciocco",
+    "city": null,
+    "site": "https://www.ortofruttapaciocco.it/",
+    "phone": "+390854981151",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10783878218"
+   },
+   {
+    "name": "Etna Frutta",
+    "city": null,
+    "site": null,
+    "phone": "+39 095 7720287",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10861182937"
+   },
+   {
+    "name": "Pisacane",
+    "city": null,
+    "site": "https://www.pisacanenautica.it/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/10871030216"
+   },
+   {
+    "name": "Migross Cash and Carry",
+    "city": null,
+    "site": "https://cashcarry.migross.it",
+    "phone": "+39 0371 010301",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11135580814"
+   },
+   {
+    "name": "Maglificio Giampy",
+    "city": "Barletta",
+    "site": "https://maglificiogiampy.com",
+    "phone": "+393288084464",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/11336507165"
+   },
+   {
+    "name": "CosmetiCenter",
+    "city": null,
+    "site": "http://www.cosmeticenter.it/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/11399264198"
+   },
+   {
+    "name": "Biemme ingrosso cartoleria giocattoli",
+    "city": null,
+    "site": "https://www.biemmecancelleria.com/",
+    "phone": "+39 055 538 1040",
+    "categories": [
+     "kids"
+    ],
+    "map": "https://www.openstreetmap.org/node/11971550469"
+   },
+   {
+    "name": "Campatelli | Bilance e Attrezzature per Negozi Alimentari",
+    "city": "Siena",
+    "site": "https://www.bilancecampatelli.com/",
+    "phone": "+39 0577 222649",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11973678173"
+   },
+   {
+    "name": "Distob Food",
+    "city": null,
+    "site": null,
+    "phone": "+39 338 2301664",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11987406737"
+   },
+   {
+    "name": "Agrumi Distefano",
+    "city": null,
+    "site": "https://www.agrumidistefano.it",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12109353122"
+   },
+   {
+    "name": "Antonicelli Elettrodomestici",
+    "city": null,
+    "site": "https://www.antonicellielettrodomestici.it/",
+    "phone": "+39 0805356470",
+    "categories": [
+     "electronics"
+    ],
+    "map": "https://www.openstreetmap.org/node/12228451543"
+   },
+   {
+    "name": "Lucgel",
+    "city": null,
+    "site": null,
+    "phone": "+39 0743 673794",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12747230130"
+   },
+   {
+    "name": "Teodori distribuzione alimentare",
+    "city": null,
+    "site": null,
+    "phone": "+39 0733 292095",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12815223666"
+   },
+   {
+    "name": "Travel Technologies Srl.",
+    "city": "Roma",
+    "site": null,
+    "phone": "+39 06 65671393",
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/12818943825"
+   },
+   {
+    "name": "OCSA food",
+    "city": "Capurso",
+    "site": "https://www.ocsasrl.it/",
+    "phone": "+39 080 455 0420",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12923664258"
+   },
+   {
+    "name": "Royal Fruit SRL",
+    "city": null,
+    "site": null,
+    "phone": "+39 0771 513592",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12931357713"
+   },
+   {
+    "name": "Forcina Marco & C. SAS",
+    "city": null,
+    "site": null,
+    "phone": "+39 0771 500462",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12931357714"
+   },
+   {
+    "name": "Gigabyte Distribuzione",
+    "city": null,
+    "site": "https://www.gigabytedistribuzione.it/",
+    "phone": null,
+    "categories": [
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/13043113213"
+   },
+   {
+    "name": "Zeoli Fruit",
+    "city": "Cisterna di Latina",
+    "site": "https://www.zeolifruit.com/",
+    "phone": "+39 06 96871047",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13045194445"
+   },
+   {
+    "name": "Kinemed",
+    "city": null,
+    "site": "https://kinemed.it/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/13046601200"
+   },
+   {
+    "name": "Crespi S.r.l.",
+    "city": null,
+    "site": "https://www.crespi.ud.it/",
+    "phone": "+39 0432 699263",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13136828827"
+   },
+   {
+    "name": "Quality Service s.a.s.",
+    "city": "Pasian di Prato",
+    "site": "http://www.qualityservicesas.it/",
+    "phone": "+39 0432 691567",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13353280447"
+   },
+   {
+    "name": "Clandestino nella Luna",
+    "city": null,
+    "site": "https://clandestinonellaluna.it",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/13900872039"
+   },
+   {
+    "name": "La Galcianese",
+    "city": "Prato",
+    "site": "http://lagalcianese.it/",
+    "phone": "+39 0574 689002",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14299000450"
+   },
+   {
+    "name": "Redavid Fruit S.r.l.",
+    "city": null,
+    "site": "https://www.redavidfruit.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14421731659"
+   },
+   {
+    "name": "Frescogel S.r.l.",
+    "city": null,
+    "site": "https://www.frescogel.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14421731692"
+   },
+   {
+    "name": "Greco Dolciaria",
+    "city": "Roma",
+    "site": "https://www.grecodolciaria.com/",
+    "phone": "+39 06 72670740",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/41114743"
+   },
+   {
+    "name": "Cash&Carry Migross",
+    "city": "Busto Arsizio",
+    "site": "https://cashcarry.migross.it/#punti-vendita",
+    "phone": "+39 0331 166 2600",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/99399641"
+   },
+   {
+    "name": "Fusi Modesto",
+    "city": null,
+    "site": "https://www.fusimodesto.it/",
+    "phone": "+39 0577 373066",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/138307692"
+   },
+   {
+    "name": "Artigiali",
+    "city": "Salorno - Salurn",
+    "site": "https://www.artigiali.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/164246418"
+   },
+   {
+    "name": "Mercato Ittico Civitanovese",
+    "city": null,
+    "site": "https://www.mercatoitticocivitanovese.it",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/183050165"
+   },
+   {
+    "name": "Apofruit Longiano",
+    "city": "Longiano",
+    "site": "https://www.apofruit.it/il-gruppo/apofruit/longiano/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/184925595"
+   },
+   {
+    "name": "MARR Romagna",
+    "city": null,
+    "site": "https://www.marr.it/MARR-Romagna",
+    "phone": "+39 0541 746666",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/223657664"
+   },
+   {
+    "name": "C+C Cash&Carry Padova Via Prima Strada",
+    "city": null,
+    "site": "https://www.cc-cash.it/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/665780297"
+   },
+   {
+    "name": "Tuttoricambi Srl",
+    "city": "Borgomanero",
+    "site": null,
+    "phone": "+39 0322 801784",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/746320245"
+   },
+   {
+    "name": "Medusa Fruit",
+    "city": null,
+    "site": null,
+    "phone": "+39 0931 1852571",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1087004446"
+   },
+   {
+    "name": "Il Galletto",
+    "city": null,
+    "site": "https://www.ilgallettoop.it/",
+    "phone": "+39 095 7953826",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1092944960"
+   },
+   {
+    "name": "3 Moretti",
+    "city": null,
+    "site": null,
+    "phone": "+39 095 7987400",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1305821941"
+   },
+   {
+    "name": "Da.Ga. Fish - Sede Operativa Ingrosso",
+    "city": null,
+    "site": "https://www.dagafish.com/",
+    "phone": "+39 0803218566",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1320822294"
+   },
+   {
+    "name": "Prodotti Ittici Carofiglio Ingrosso",
+    "city": null,
+    "site": "https://www.carofiglio.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1322974963"
+   },
+   {
+    "name": "Cippone & Di Bitetto",
+    "city": null,
+    "site": "https://cipponedibitetto.it/",
+    "phone": "+39 0805890801",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1416621267"
+   },
+   {
+    "name": "Agrunoto",
+    "city": null,
+    "site": null,
+    "phone": "+39 333 3634182",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1497701695"
+   },
+   {
+    "name": "Monaco S.r.l.",
+    "city": "Castellana Grotte",
+    "site": "https://monacosrl.eu/",
+    "phone": "+39 080 4962287",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1540805304"
+   },
+   {
+    "name": "Bevande Bombana",
+    "city": "Mozzecane",
+    "site": null,
+    "phone": "+39 045 634 0794",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1559896741"
+   }
+  ]
+ },
+ "ES": {
+  "fetchedAt": "2026-12-15T23:03:54.787Z",
+  "items": [
+   {
+    "name": "Almacén de Coloniales Jose Luis García, S.L.",
+    "city": "Pola de Siero",
+    "site": null,
+    "phone": "+34 985720299",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2297012131"
+   },
+   {
+    "name": "Dalia Sistemas S. L.",
+    "city": "Monforte de Lemos",
+    "site": null,
+    "phone": "+34 982402776",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2599660614"
+   },
+   {
+    "name": "Dayel",
+    "city": "Gines",
+    "site": "https://dayel.es/",
+    "phone": "+34 954714311",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5049605032"
+   },
+   {
+    "name": "Voltatge cosmètics (Magatzem)",
+    "city": null,
+    "site": "https://www.voltagecosmetics.com",
+    "phone": "+34 666505152",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/5761962590"
+   },
+   {
+    "name": "Cash Bierzo",
+    "city": null,
+    "site": null,
+    "phone": "+34 987 455 402",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5802073693"
+   },
+   {
+    "name": "Xiao Par",
+    "city": null,
+    "site": null,
+    "phone": "+34 689619015",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6728370998"
+   },
+   {
+    "name": "Cash Gómez Díaz",
+    "city": "Atarfe",
+    "site": null,
+    "phone": "+34 958 43 89 53",
+    "categories": [
+     "kids"
+    ],
+    "map": "https://www.openstreetmap.org/node/7009736027"
+   },
+   {
+    "name": "Citricos Garcia Domenech",
+    "city": "Benimuslem",
+    "site": "http://www.citricosgarciadomenech.com",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7943649084"
+   },
+   {
+    "name": "Cash Record",
+    "city": "Lugo",
+    "site": "https://cashrecord.com/",
+    "phone": "+34 982209418",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8250274552"
+   },
+   {
+    "name": "Comercial Janel",
+    "city": "Ferrol",
+    "site": "https://comercialjanel.gal",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8866143710"
+   },
+   {
+    "name": "Perfums Vilagel - majorista",
+    "city": null,
+    "site": null,
+    "phone": "+34 938144007",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/10981645636"
+   },
+   {
+    "name": "ICR Ibèrica SA Magatzem",
+    "city": null,
+    "site": "https://www.icriberica.com/",
+    "phone": "+34 938932695;+34 938143495",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/10981660510"
+   },
+   {
+    "name": "Rico Tomé & Patricia Pilar",
+    "city": "Torrox-Costa",
+    "site": "https://ricotomeypatriciapilar.com",
+    "phone": "+34 951 55 08 08",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11380096144"
+   },
+   {
+    "name": "BetaGrande",
+    "city": "Hinojos",
+    "site": "https://betagrande.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11565529458"
+   },
+   {
+    "name": "Comerco Cash & Carry",
+    "city": null,
+    "site": "https://www.comerco.es/",
+    "phone": "+34 958 15 78 23",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12437474054"
+   },
+   {
+    "name": "Almendrun",
+    "city": "Tomelloso",
+    "site": "https://almendrun.es/",
+    "phone": "+34 926 97 84 88",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12615775877"
+   },
+   {
+    "name": "S.A.T. 9775 HORTIMAN",
+    "city": "Tomelloso",
+    "site": null,
+    "phone": "+34 926 51 16 55",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12618731099"
+   },
+   {
+    "name": "Hermoso",
+    "city": null,
+    "site": null,
+    "phone": "+34 958823435",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12897255375"
+   },
+   {
+    "name": "Relax Fruits and Vegetables",
+    "city": null,
+    "site": "https://relaxfv.com/",
+    "phone": "+34 687 87 20 68",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13013504326"
+   },
+   {
+    "name": "Fabrica de pastes de La Moianèsa",
+    "city": null,
+    "site": "https://www.lamoianesa.com/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/13015346801"
+   },
+   {
+    "name": "Distribuciones López Bustos",
+    "city": null,
+    "site": null,
+    "phone": "+34 958600419",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081397376"
+   },
+   {
+    "name": "Frutas Hermanos Braojos",
+    "city": null,
+    "site": "http://www.frutasbraojos.com/",
+    "phone": "+34 958603817",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081456068"
+   },
+   {
+    "name": "Almacenes Morón",
+    "city": null,
+    "site": "https://almacenesmoron.es/",
+    "phone": "+34 958821215",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081490644"
+   },
+   {
+    "name": "Agro logística Alborán",
+    "city": null,
+    "site": "http://www.agrologisticaalboran.com/",
+    "phone": "+34 958889109",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081490648"
+   },
+   {
+    "name": "Trops",
+    "city": null,
+    "site": "https://www.trops.es/",
+    "phone": "+34 858901800",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081676296"
+   },
+   {
+    "name": "Maquifrut",
+    "city": null,
+    "site": "https://maquifrut.com/",
+    "phone": "+34 958603368",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13081700093"
+   },
+   {
+    "name": "Hortícola Guadalfeo",
+    "city": null,
+    "site": "https://www.hguadalfeo.com/",
+    "phone": "+34 958602304",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13083922199"
+   },
+   {
+    "name": "Eurocastell",
+    "city": null,
+    "site": null,
+    "phone": "+34 958830406",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13100017818"
+   },
+   {
+    "name": "Cooperativa La Palma",
+    "city": null,
+    "site": "https://www.granadalapalma.com/",
+    "phone": "+34 958623903",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13101152954"
+   },
+   {
+    "name": "Alhóndiga",
+    "city": null,
+    "site": "https://launioncorp.com/",
+    "phone": "+34 958623151",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13109123468"
+   },
+   {
+    "name": "Industria Higuera Alpujarreña",
+    "city": null,
+    "site": "https://higossecos.com/",
+    "phone": "+34 958 82 51 24",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13110229726"
+   },
+   {
+    "name": "La Caña",
+    "city": null,
+    "site": null,
+    "phone": "+34 958834920",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13110477851"
+   },
+   {
+    "name": "Semilleros Saliplant",
+    "city": null,
+    "site": "https://www.saliplant.com/",
+    "phone": "+34 958824812",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13110477894"
+   },
+   {
+    "name": "Hermanos Pérez Castillo",
+    "city": null,
+    "site": null,
+    "phone": "+34 958656637",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13123861621"
+   },
+   {
+    "name": "Frutas El Portón",
+    "city": null,
+    "site": "https://www.frutaselporton.es/",
+    "phone": "+34 958627030",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13141081381"
+   },
+   {
+    "name": "Barranco del Cigarral",
+    "city": null,
+    "site": null,
+    "phone": "+34 958627093",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13141131903"
+   },
+   {
+    "name": "Agrojete",
+    "city": null,
+    "site": "https://agrojete.com/",
+    "phone": "+34 958645118",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13158074202"
+   },
+   {
+    "name": "Sat Campos de Granada",
+    "city": null,
+    "site": "https://www.camposdegranada.com/",
+    "phone": "+34 958623136",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13174923997"
+   },
+   {
+    "name": "Frutas de Cara",
+    "city": null,
+    "site": "http://www.frutasdecara.com/",
+    "phone": "+34 958600699",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13175348525"
+   },
+   {
+    "name": "Agrupación de Labradores El Pozuelo",
+    "city": null,
+    "site": "http://www.agrupozuelo.com/",
+    "phone": "+34 958829258",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13183362353"
+   },
+   {
+    "name": "Granada La Palma",
+    "city": null,
+    "site": "https://www.granadalapalma.com/",
+    "phone": "+34 958623903",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13183362355"
+   },
+   {
+    "name": "Distribuciones Cañadú",
+    "city": null,
+    "site": null,
+    "phone": "+34 958612219",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13393660039"
+   },
+   {
+    "name": "Frutas Manzano",
+    "city": null,
+    "site": "https://www.frutasmanzano.com/",
+    "phone": "+34 958612588",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13393660044"
+   },
+   {
+    "name": "Tropical Fruit Paradise",
+    "city": null,
+    "site": "https://tropicalfruitparadise.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13393660057"
+   },
+   {
+    "name": "Delta Cafés",
+    "city": "Picanya",
+    "site": "https://www.hommaxsistemas.com/es",
+    "phone": "+34 961 75 16 24",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13623389999"
+   },
+   {
+    "name": "Decline Sports",
+    "city": null,
+    "site": "https://decline.es/",
+    "phone": "+34 673 25 05 44",
+    "categories": [
+     "sport"
+    ],
+    "map": "https://www.openstreetmap.org/node/13689391647"
+   },
+   {
+    "name": "Hortalan",
+    "city": null,
+    "site": "https://hortalan.com/",
+    "phone": "+34 958969164",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13893782223"
+   },
+   {
+    "name": "Novas y Mar",
+    "city": "Cambre",
+    "site": "http://www.novasymar.es/",
+    "phone": "+34 981 67 46 46",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14073016466"
+   },
+   {
+    "name": "Finca El Edén",
+    "city": null,
+    "site": "https://www.fincaeleden.es/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14119511583"
+   },
+   {
+    "name": "CaserPeix",
+    "city": null,
+    "site": "https://www.caserpeix.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14132931884"
+   },
+   {
+    "name": "La Praviana",
+    "city": "Valdelafuente",
+    "site": null,
+    "phone": "+34 987 20 26 20",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14322949153"
+   },
+   {
+    "name": "Vilar Alimentació",
+    "city": "Torelló",
+    "site": "https://www.vilaralimentacio.com/",
+    "phone": "+34 938 59 01 39",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14364956618"
+   },
+   {
+    "name": "Jaume Corrius S.L.",
+    "city": "Torelló",
+    "site": "http://www.corrius.cat/",
+    "phone": "+34 938505005",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14366398557"
+   },
+   {
+    "name": "Mercat Central de Fruites i Hortalisses",
+    "city": null,
+    "site": "https://www.mercabarna.es/sectors-activitat/fruites-i-hortalisses/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/117917835"
+   },
+   {
+    "name": "Frutalpi, SCCL",
+    "city": "Alpicat",
+    "site": "http://www.frutalpi.com/cat/Introduccio.html",
+    "phone": "+34 973736314",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/331304027"
+   },
+   {
+    "name": "Mercat Central del Peix",
+    "city": null,
+    "site": "https://www.mercabarna.es/sectors-activitat/peix-i-marisc/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/644557049"
+   },
+   {
+    "name": "Grupo Videla",
+    "city": null,
+    "site": "https://grupovidela.com/",
+    "phone": "+34 932 62 69 40",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/644557077"
+   },
+   {
+    "name": "Grupo SADA",
+    "city": null,
+    "site": "https://www.sadagrupo.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/661772434"
+   },
+   {
+    "name": "Emflash",
+    "city": null,
+    "site": "http://emflash.com/",
+    "phone": "+34 933369071",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/707305726"
+   },
+   {
+    "name": "Frutas Kabila",
+    "city": "Sartaguda",
+    "site": null,
+    "phone": "+34948667024",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1466866729"
+   },
+   {
+    "name": "Llotja de Pescadors",
+    "city": null,
+    "site": "https://www.cpbarna.com/la-lonja/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1553389621"
+   },
+   {
+    "name": "Gros Mercat Mercabarna",
+    "city": null,
+    "site": "https://centros.gmcash.es/cat/cataluna/barcelona/barcelona/gros-mercat-mercabarna",
+    "phone": "+34 932 59 33 52",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1557563100"
+   },
+   {
+    "name": "Biomarket",
+    "city": null,
+    "site": "https://www.mercabarna.es/sectors-activitat/biomarket/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1566653225"
+   },
+   {
+    "name": "Companyia General Càrnia",
+    "city": null,
+    "site": "https://carnia.es/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1569389587"
+   }
+  ]
+ },
+ "NL": {
+  "fetchedAt": "2026-12-15T23:05:58.083Z",
+  "items": [
+   {
+    "name": "HANOS",
+    "city": "Heerenveen",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Heerenveen",
+    "phone": "+31 513 630303",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2419824088"
+   },
+   {
+    "name": "HANOS",
+    "city": "Zwolle",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Zwolle",
+    "phone": "+31 38 4256825",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2497686315"
+   },
+   {
+    "name": "HANOS",
+    "city": "Delft",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Denhaag-Delft",
+    "phone": "+31 15 8000400",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2596749669"
+   },
+   {
+    "name": "BRUTE Jeeps",
+    "city": "'s-Gravenhage",
+    "site": "https://www.brutejeeps.com/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608609439"
+   },
+   {
+    "name": "Mades Cosmetics",
+    "city": "'s-Gravenhage",
+    "site": "https://www.mades.nl/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608609872"
+   },
+   {
+    "name": "Mario Otten AGF",
+    "city": "'s-Gravenhage",
+    "site": "http://www.marioottenagf.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608610860"
+   },
+   {
+    "name": "Vanka Kawat",
+    "city": "'s-Gravenhage",
+    "site": "https://www.vanka-kawat.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608611548"
+   },
+   {
+    "name": "Peitsman",
+    "city": "'s-Gravenhage",
+    "site": "https://www.peitsman.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608614915"
+   },
+   {
+    "name": "Gunung Mas",
+    "city": "'s-Gravenhage",
+    "site": "https://www.gunungmas.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608616580"
+   },
+   {
+    "name": "Sligro",
+    "city": "'s-Gravenhage",
+    "site": "https://www.sligro.nl/vestigingen/den-haag-forepark.html",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608616708"
+   },
+   {
+    "name": "Nesia Food",
+    "city": "'s-Gravenhage",
+    "site": "https://nesiafood.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608616731"
+   },
+   {
+    "name": "Royal Matic",
+    "city": "'s-Gravenhage",
+    "site": "https://royalmatic.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608616913"
+   },
+   {
+    "name": "Entrada",
+    "city": "'s-Gravenhage",
+    "site": "https://www.entrada-restaurants.nl/locaties/17/entrada-import.html",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608618107"
+   },
+   {
+    "name": "D. de Vries",
+    "city": "'s-Gravenhage",
+    "site": "https://www.devriesagf.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608619882"
+   },
+   {
+    "name": "Fresh Food Den Haag",
+    "city": "'s-Gravenhage",
+    "site": "https://freshfoodamsterdam.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608621284"
+   },
+   {
+    "name": "Jaggoe import",
+    "city": "'s-Gravenhage",
+    "site": "https://jaggoeimport.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608625664"
+   },
+   {
+    "name": "Amar Import en Export",
+    "city": "'s-Gravenhage",
+    "site": "https://amarimport.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608626890"
+   },
+   {
+    "name": "Wah Nam Hong",
+    "city": "'s-Gravenhage",
+    "site": "https://wahnamhong.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608629410"
+   },
+   {
+    "name": "J&B Foods",
+    "city": "'s-Gravenhage",
+    "site": "https://jbfoods.eu/nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608635146"
+   },
+   {
+    "name": "Vanka Kawat Daily",
+    "city": "'s-Gravenhage",
+    "site": "https://www.vanka-kawat.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608639026"
+   },
+   {
+    "name": "Menken van den Assem",
+    "city": "'s-Gravenhage",
+    "site": "https://www.menkenvandenassem.nl/nl_NL/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608640311"
+   },
+   {
+    "name": "Van Leersum",
+    "city": "'s-Gravenhage",
+    "site": "https://www.vanleersumdranken.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2608640444"
+   },
+   {
+    "name": "ProBeauty",
+    "city": "Doetinchem",
+    "site": "https://probeauty.nl",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/2669937222"
+   },
+   {
+    "name": "HANOS Shop",
+    "city": "Apeldoorn",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOSSHOP-NL",
+    "phone": "+31 55 2061700",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2684318833"
+   },
+   {
+    "name": "HANOS",
+    "city": "Apeldoorn",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Apeldoorn",
+    "phone": "+31 55 5294545",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2684319505"
+   },
+   {
+    "name": "Van Wees",
+    "city": "Amersfoort",
+    "site": "https://www.vanweesholland.com",
+    "phone": "+31 33 461 6426",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2684746954"
+   },
+   {
+    "name": "Groente en fruit groothandel A.H. Gerth",
+    "city": "Amersfoort",
+    "site": "https://groentehandelgerth.nl/",
+    "phone": "+31 33 470 1063",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2684747014"
+   },
+   {
+    "name": "Ministry of Beauty",
+    "city": "Apeldoorn",
+    "site": "https://www.ministryofbeauty.nl",
+    "phone": "+31 55 543 1111",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/2685237604"
+   },
+   {
+    "name": "Scheria Kip Kalkoen & Wild",
+    "city": "Leidschendam",
+    "site": "https://www.scheria.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2687392425"
+   },
+   {
+    "name": "Holland Tyre",
+    "city": "Assen",
+    "site": "https://hollandtyre.eu/",
+    "phone": "+31 592 333 030",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/2707184432"
+   },
+   {
+    "name": "Roest Leusden",
+    "city": "Leusden",
+    "site": "https://roestleusden.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2708348429"
+   },
+   {
+    "name": "Huetink",
+    "city": "Lemelerveld",
+    "site": "https://www.huetinklelies.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2711489976"
+   },
+   {
+    "name": "HANOS",
+    "city": "Eindhoven",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Eindhoven",
+    "phone": "+31 40 2925200",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2713167873"
+   },
+   {
+    "name": "HANOS",
+    "city": "Haarlem",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Haarlem",
+    "phone": "+31 23 5344244",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2720651864"
+   },
+   {
+    "name": "Hair Point",
+    "city": "'s-Gravenhage",
+    "site": "https://hair-point.nl/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/2729500436"
+   },
+   {
+    "name": "HANOS",
+    "city": "Nes",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Ameland",
+    "phone": "+31 519 542292",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2732924472"
+   },
+   {
+    "name": "PR Coffee",
+    "city": "Nieuw-Vennep",
+    "site": "https://www.prcoffee.nl",
+    "phone": "+31 252 274 537",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2734901140"
+   },
+   {
+    "name": "Groenveld Vlees",
+    "city": "Nieuw-Vennep",
+    "site": "https://www.groenveldvlees.com/",
+    "phone": "+31 252 43 06 00",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2734902178"
+   },
+   {
+    "name": "De Kweker",
+    "city": "Amsterdam",
+    "site": "https://dekweker.nl/",
+    "phone": "+31 20 506 3010",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2736734790"
+   },
+   {
+    "name": "Kwekerij Overmars",
+    "city": "Olst",
+    "site": "http://www.kwekerijovermars.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2737746727"
+   },
+   {
+    "name": "HANOS",
+    "city": "Groningen",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Groningen",
+    "phone": "+31 50 5973600",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2742465945"
+   },
+   {
+    "name": "Lijfering Drankengroothandel",
+    "city": "Groningen",
+    "site": null,
+    "phone": "+31 50 7114011",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2742693016"
+   },
+   {
+    "name": "Willem Dijk AGF BV",
+    "city": "Enschede",
+    "site": "https://www.willemdijk.nl",
+    "phone": "+31 53 432 5800",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2756013499"
+   },
+   {
+    "name": "Morsink's Horecaprodukten",
+    "city": "Enschede",
+    "site": "https://www.morsinkhoreca.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2756013753"
+   },
+   {
+    "name": "VHC Kreko",
+    "city": "Ede",
+    "site": "https://www.kreko.nl",
+    "phone": "+31 318 625 050",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2761387214"
+   },
+   {
+    "name": "Horeca-Plus",
+    "city": "Nuth",
+    "site": "https://www.horeca-plus.nl",
+    "phone": "+31 45 577 84 09",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2767789766"
+   },
+   {
+    "name": "Bijnen Meubel group",
+    "city": "Hulst",
+    "site": "https://www.bijnen.nl",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2770713512"
+   },
+   {
+    "name": "HANOS",
+    "city": "Oudeschild",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Texel",
+    "phone": "+31 222 312669",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2778090499"
+   },
+   {
+    "name": "Tyrenet Nooteboom",
+    "city": "Gouda",
+    "site": null,
+    "phone": "+31 88 118 2700",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/2782291049"
+   },
+   {
+    "name": "Zijdenbos vleeswaren",
+    "city": "Schiedam",
+    "site": "https://www.zijdenbos.nl/",
+    "phone": "+31 10 437 2100",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2785436028"
+   },
+   {
+    "name": "Bidfood",
+    "city": "Schiedam",
+    "site": "https://www.bidfood.nl/",
+    "phone": "+31 88 8008 900",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2785437446"
+   },
+   {
+    "name": "Salih Kipproducten",
+    "city": "Rotterdam",
+    "site": "https://www.salihkipproducten.nl",
+    "phone": "+31 6 25088699",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2788920206"
+   },
+   {
+    "name": "Voets Specialiteiten",
+    "city": "Schijndel",
+    "site": "https://www.voetsspecialiteiten.nl/",
+    "phone": "+31 73 549 6881",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2792387720"
+   },
+   {
+    "name": "Angro",
+    "city": "Schijndel",
+    "site": "https://www.angro.nl/",
+    "phone": "+31 73 547 8865",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/2794150135"
+   },
+   {
+    "name": "HANOS",
+    "city": "Maastricht",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Maastricht",
+    "phone": "+31 43 2074800",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2795458354"
+   },
+   {
+    "name": "YoBella",
+    "city": "Rotterdam",
+    "site": "https://www.yobellacosmetics.nl/",
+    "phone": "+31 10 476 4141",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/2798553774"
+   },
+   {
+    "name": "Heuver",
+    "city": "Hardenberg",
+    "site": "https://www.heuver.nl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/2802960617"
+   },
+   {
+    "name": "Jan Swier",
+    "city": "Zwaagdijk-Oost",
+    "site": "https://www.janswier.nl/",
+    "phone": "+31 228 567 712",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2810889025"
+   },
+   {
+    "name": "Horeca-Plus",
+    "city": "Maastricht",
+    "site": "https://www.horeca-plus.nl",
+    "phone": "+31 43 362 05 92",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2811768221"
+   },
+   {
+    "name": "DuoVita",
+    "city": "Vlissingen",
+    "site": "http://www.duovita.nl/",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/2816893566"
+   },
+   {
+    "name": "NRG fitness B.V.",
+    "city": "Roosendaal",
+    "site": "https://www.nrgfitness.nl/",
+    "phone": "+31 165 512 603",
+    "categories": [
+     "sport"
+    ],
+    "map": "https://www.openstreetmap.org/node/2817648047"
+   },
+   {
+    "name": "Leonidas Bonbons",
+    "city": "Roosendaal",
+    "site": "https://www.leonidas-bonbons.nl/nl",
+    "phone": "+31 165 534 141",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2817648198"
+   },
+   {
+    "name": "Biggelaar Koffie B.V.",
+    "city": "Roosendaal",
+    "site": "https://biggelaarkoffie.nl/",
+    "phone": "+31 165 536 894",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2817655673"
+   },
+   {
+    "name": "Nagasaki FishFood",
+    "city": "Roosendaal",
+    "site": "https://www.nagasakifishfood.nl/",
+    "phone": "+31 165 549 907",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2817944471"
+   },
+   {
+    "name": "Verzamelgebouw Delta Agrifood Business",
+    "city": "Bergen op Zoom",
+    "site": "https://streekproductenuitwaterpoort.nl/",
+    "phone": "+31 6 53364764",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2818944861"
+   },
+   {
+    "name": "HANOS",
+    "city": "Amsterdam-Duivendrecht",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Amsterdam",
+    "phone": "+31 20 4609999",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2827485843"
+   },
+   {
+    "name": "Wijngaarden Veilig Goed B.V.",
+    "city": "Sliedrecht",
+    "site": "https://www.veiliggoed.nl/",
+    "phone": "+31 184 434 455",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/2829669246"
+   },
+   {
+    "name": "Hoogwijk",
+    "city": "Daarle",
+    "site": "https://vleesvandrenthen.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2832173365"
+   },
+   {
+    "name": "HANOS",
+    "city": "Hoensbroek",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Heerlen",
+    "phone": "+31 45 5632360",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2835109361"
+   },
+   {
+    "name": "Horesca Smulders",
+    "city": "Goirle",
+    "site": "https://www.horescasmulders.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2837315798"
+   },
+   {
+    "name": "De Bie",
+    "city": "Nieuwegein",
+    "site": "https://debie.org/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2837371174"
+   },
+   {
+    "name": "HANOS-ISPC",
+    "city": "Nieuwegein",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-ISPC-Utrecht",
+    "phone": "+31 30 2808500",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2837396227"
+   },
+   {
+    "name": "BON Import",
+    "city": "Almere",
+    "site": "https://www.bonimport.nl",
+    "phone": "+31 36 5366086",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2840340947"
+   },
+   {
+    "name": "King Cuisine",
+    "city": "Tilburg",
+    "site": "https://www.kingcuisine.nl/nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2843617488"
+   },
+   {
+    "name": "Meledi Horeca Groothandel",
+    "city": "Tilburg",
+    "site": "https://www.meledi.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2844635430"
+   },
+   {
+    "name": "Duko",
+    "city": "Nijverdal",
+    "site": "https://duko.com/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2846596311"
+   },
+   {
+    "name": "J. Cruijssen Groenten & Fruit",
+    "city": "Tilburg",
+    "site": "https://www.groenteenfruittilburg.nl/",
+    "phone": "+31 6 25076772",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2850427853"
+   },
+   {
+    "name": "Van Meerendonk Dranken B.V.",
+    "city": "Tilburg",
+    "site": "https://www.vanmeerendonkdranken.nl/",
+    "phone": "+31 13 543 4319",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2850428340"
+   },
+   {
+    "name": "Hildesheim",
+    "city": "Purmerend",
+    "site": null,
+    "phone": "+31 299 666 766",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2875613407"
+   },
+   {
+    "name": "Dick Schaap",
+    "city": "Purmerend",
+    "site": "https://www.dickschaap.nl/",
+    "phone": "+31 299 650 824",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2875613666"
+   },
+   {
+    "name": "Baltus",
+    "city": "Vaassen",
+    "site": "https://www.baltusholland.com/nl/",
+    "phone": "+31 578 579999",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/2882221416"
+   },
+   {
+    "name": "World of Drinks",
+    "city": "Middelburg",
+    "site": "https://worldofdrinks.nl/klantenservice/contact",
+    "phone": "+31 111 463 388",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2907835298"
+   },
+   {
+    "name": "HANOS",
+    "city": "Venlo",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Venlo",
+    "phone": "+31 77 3551212",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2924649662"
+   },
+   {
+    "name": "Choose Your Shoes",
+    "city": "Heythuysen",
+    "site": "https://cysgroup.eu",
+    "phone": "+31 475 389 130",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/2929728419"
+   },
+   {
+    "name": "HANOS",
+    "city": "Nijmegen",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-Nijmegen",
+    "phone": "+31 24 3717999",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2953576203"
+   },
+   {
+    "name": "Three stars horeca groothandel",
+    "city": "Utrecht",
+    "site": "https://3-stars.nl",
+    "phone": "+31 30 294 0564",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3004765804"
+   },
+   {
+    "name": "Roelofsen AGF",
+    "city": "Elst",
+    "site": "https://www.roelofsenbv.nl",
+    "phone": "+31 481 707044",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3008630983"
+   },
+   {
+    "name": "Waterdrinker Green Trade Center",
+    "city": "Aalsmeer",
+    "site": "https://www.waterdrinker.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/4206667203"
+   },
+   {
+    "name": "Sligro",
+    "city": "Purmerend",
+    "site": "https://www.sligro.nl/vestigingen/de-kweker-purmerend.html",
+    "phone": "+31 299 427 482",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4587534071"
+   },
+   {
+    "name": "Calpe Industrial Products",
+    "city": "Barneveld",
+    "site": "https://www.calpe.nl",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/5244531912"
+   },
+   {
+    "name": "HANOS",
+    "city": "Hengelo",
+    "site": "https://www.hanos.nl/groothandel/HANOS-Hengelo",
+    "phone": "+31 74 800 0900",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5796614469"
+   },
+   {
+    "name": "Meledi",
+    "city": "Utrecht",
+    "site": "https://www.meledi.nl/vestiging-utrecht",
+    "phone": "+31 30 2387495",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5876663307"
+   },
+   {
+    "name": "Vars Food",
+    "city": "Amersfoort",
+    "site": "https://varsfoods.nl/",
+    "phone": "+31 20 2093875",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6899987542"
+   },
+   {
+    "name": "HANOS",
+    "city": "Doetinchem",
+    "site": "https://www.hanos.nl/Groothandels/Groothandel/HANOS-Doetinchem-1.htm",
+    "phone": "+31 314 344434",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6919855985"
+   },
+   {
+    "name": "Jari Techniek",
+    "city": "Assen",
+    "site": "https://www.jaritechniek.nl/",
+    "phone": "+31 592 749 303",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/7123337270"
+   },
+   {
+    "name": "Mrs. Jansen Agency",
+    "city": "Roosendaal",
+    "site": "https://www.mrsjansen.nl/",
+    "phone": "+31 6 24396477",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/7916369967"
+   },
+   {
+    "name": "Pantyshoppen.nl",
+    "city": "Haaren",
+    "site": "https://www.pantyshoppen.nl",
+    "phone": "+31 85 902 8004",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8665329134"
+   },
+   {
+    "name": "Depomarkt XXL",
+    "city": "'s-Gravenhage",
+    "site": "https://depomarkt.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9122283062"
+   },
+   {
+    "name": "Westland Salades",
+    "city": "'s-Gravenhage",
+    "site": "https://www.westlandsalades.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9122829269"
+   },
+   {
+    "name": "Smits uien",
+    "city": "'s-Gravenhage",
+    "site": "https://smitsuien.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9122829270"
+   },
+   {
+    "name": "VHC Jongens BV",
+    "city": "Oostzaan",
+    "site": "https://www.vhcjongensbv.nl",
+    "phone": "+31 75 684 3055",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10050918424"
+   },
+   {
+    "name": "Curaçao Pharmacal Company",
+    "city": "Zeelandia",
+    "site": null,
+    "phone": "+599 9 461 4300",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/10226971961"
+   },
+   {
+    "name": "Discount Food & Supplies",
+    "city": null,
+    "site": null,
+    "phone": "+297 523 7940",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10273201238"
+   },
+   {
+    "name": "Scooter Selex BV",
+    "city": null,
+    "site": "https://www.scooterselex.nl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/11078679084"
+   },
+   {
+    "name": "EasyParts.nl",
+    "city": null,
+    "site": "https://www.easyparts.nl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/11150769474"
+   },
+   {
+    "name": "Feyen",
+    "city": "Coevorden",
+    "site": "https://feyen.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11775904951"
+   },
+   {
+    "name": "Total Car Projects",
+    "city": "Elst",
+    "site": "https://totalcarprojects.nl",
+    "phone": "+31 6 233 935 53",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/12243690900"
+   },
+   {
+    "name": "HANOS-ISPC",
+    "city": "Breda",
+    "site": "https://www.hanos.nl/nl/groothandel/HANOS-ISPC-Breda",
+    "phone": "+31 76 5726726",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12862257484"
+   },
+   {
+    "name": "Sports Trading Leusden",
+    "city": "Leusden",
+    "site": "https://sportstradingleusden.com/",
+    "phone": "+31 33 285 2064",
+    "categories": [
+     "sport"
+    ],
+    "map": "https://www.openstreetmap.org/node/13459985293"
+   },
+   {
+    "name": "AND Cheesetrade",
+    "city": "Leeuwarden",
+    "site": "https://www.andcheesetrade.nl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13907921346"
+   },
+   {
+    "name": "Richmond Interiors",
+    "city": "Heerhugowaard",
+    "site": "https://richmondinteriors.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/14067821190"
+   },
+   {
+    "name": "NOIX Notenatelier",
+    "city": "De Meern",
+    "site": "https://noix.nl",
+    "phone": "+31 85 40 09 669",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/14433047643"
+   },
+   {
+    "name": "Zeeuwse Visveilingen",
+    "city": null,
+    "site": "http://www.zeeuwsevisveilingen.nl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/276883372"
+   },
+   {
+    "name": "GreenSales",
+    "city": null,
+    "site": "https://www.pietervanderlinden.nl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1202490332"
+   }
+  ]
+ },
+ "PL": {
+  "fetchedAt": "2026-12-15T23:09:03.539Z",
+  "items": [
+   {
+    "name": "Eurocash S.A. - Centrum Dystrybucji Stargard",
+    "city": null,
+    "site": "https://grupaeurocash.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/514607687"
+   },
+   {
+    "name": "Centrum Dystrybucyjne Stokrotki",
+    "city": "Rzeszów",
+    "site": null,
+    "phone": "+48 749 62 70",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/566829689"
+   },
+   {
+    "name": "Eurocash",
+    "city": "Wadowice",
+    "site": null,
+    "phone": "+48 33 873 05 87",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/2528655385"
+   },
+   {
+    "name": "META",
+    "city": "Wrocław",
+    "site": "http://www.meta.com.pl",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/2975434940"
+   },
+   {
+    "name": "Hurtownia Napojów Hetman",
+    "city": "Żory",
+    "site": "http://www.restauracjahetman.pl/hurt.html",
+    "phone": "+48324340172",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3190334119"
+   },
+   {
+    "name": "Extra-Fish",
+    "city": null,
+    "site": null,
+    "phone": "+48 91 578 26 23",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/3714866644"
+   },
+   {
+    "name": "Octopus Auto-części",
+    "city": "Wrocław",
+    "site": "http://www.octopus.pl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/node/3759005158"
+   },
+   {
+    "name": "JOWI Hanel i Usługi - Hurtownia artykułów spożywczych",
+    "city": "Opole",
+    "site": "https://allegro.pl/listing/user/listing.php?us_id=11379836",
+    "phone": "+48 77 441 89 16",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/4445697204"
+   },
+   {
+    "name": "MB Pharma",
+    "city": "Leszno",
+    "site": "http://www.mbpharma.pl/",
+    "phone": "+48 65 520 42 34",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/4642129638"
+   },
+   {
+    "name": "Ka-Ma",
+    "city": "Andrychów",
+    "site": "https://kama-andrychow.com/",
+    "phone": "+48 33 843 66 28",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/4862324845"
+   },
+   {
+    "name": "Brandbox",
+    "city": "Skawina",
+    "site": "https://brandbox.com.pl/",
+    "phone": "+48 12 276 00 16",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/5592848153"
+   },
+   {
+    "name": "Sezam Furman Sp. z o.o. Oddział Wejherowo",
+    "city": "Wejherowo",
+    "site": null,
+    "phone": "+48 58 675 09 47",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5713379212"
+   },
+   {
+    "name": "Hurtownia Hair&Beauty",
+    "city": null,
+    "site": "https://e-hairandbeauty.com/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/5923683651"
+   },
+   {
+    "name": "SEBA Hurtownia Fryzjerska",
+    "city": "Wejherowo",
+    "site": "http://www.sebasklep.pl/",
+    "phone": "+48 58 572 61 46",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/5949578528"
+   },
+   {
+    "name": "Medent Centrum Zaopatrzenia Medycznego",
+    "city": "Wejherowo",
+    "site": "https://www.medent.com.pl/",
+    "phone": "+48 58 672 01 83",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/5997841063"
+   },
+   {
+    "name": "Makton Katowice",
+    "city": null,
+    "site": "http://makton.com.pl",
+    "phone": "+48 32 359 42 72;+48 32 359 42 73",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6357108187"
+   },
+   {
+    "name": "Ryby Laguna Katowice",
+    "city": null,
+    "site": "https://www.rybylaguna.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6357108188"
+   },
+   {
+    "name": "Eurocash Serwis Sp. z o.o.",
+    "city": "Komorniki",
+    "site": "http://serwis.grupaeurocash.pl/",
+    "phone": "+48616583300",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6586070068"
+   },
+   {
+    "name": "KOSIMA hurtownia kosmetyczna",
+    "city": "Łódź",
+    "site": "https://www.kosima.pl",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/6900493907"
+   },
+   {
+    "name": "Jot-Ł",
+    "city": null,
+    "site": "https://jot-l.pl",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7191503059"
+   },
+   {
+    "name": "Common Rail Sp. z o.o.",
+    "city": "Zielona Góra",
+    "site": null,
+    "phone": "+48 68 322 22 69",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/7367378060"
+   },
+   {
+    "name": "MARTEX",
+    "city": "Tarnów",
+    "site": null,
+    "phone": "+48 14 627 77 25",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7725785507"
+   },
+   {
+    "name": "ACM Agrocentrum",
+    "city": "Kielce",
+    "site": "https://www.agrocentrum.com.pl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/7726214233"
+   },
+   {
+    "name": "Hurtownia Wodan",
+    "city": null,
+    "site": "https://mariowodan.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/7746800087"
+   },
+   {
+    "name": "Firma Handlowa Astra",
+    "city": "Kowalewo Pomorskie",
+    "site": "https://www.e-atletico.pl",
+    "phone": "+48 56 684 19 07",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8175168517"
+   },
+   {
+    "name": "COALA",
+    "city": null,
+    "site": null,
+    "phone": "+48 42 645 70 50",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/8186640830"
+   },
+   {
+    "name": "Rovita",
+    "city": "Niedomice",
+    "site": "http://www.rovita.pl/?page_id=92",
+    "phone": "+48 14 645 75 55",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8218753889"
+   },
+   {
+    "name": "Hurtownia Warzyw Owoców i Cytrusów Owoc",
+    "city": "Andrychów",
+    "site": "https://hurtowniaowoc.pl/",
+    "phone": "+48 33 875 20 78",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8291770299"
+   },
+   {
+    "name": "Koneser SC",
+    "city": null,
+    "site": "https://www.facebook.com/pg/Koneser-SC-Hurtownia-napoj%C3%B3w-alkoholowych-i-bezalkoholowych-1590944641039150",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8508566874"
+   },
+   {
+    "name": "ITUM",
+    "city": "Rybnik",
+    "site": "https://itum.com.pl/",
+    "phone": "+48324210826",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/8835669612"
+   },
+   {
+    "name": "Rejuvi",
+    "city": null,
+    "site": "https://hurtownia-kosmetyczna.com.pl/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/8865372193"
+   },
+   {
+    "name": "Tam-Pol Sp. z o.o.",
+    "city": "Bydgoszcz",
+    "site": "https://www.tam-pol.com.pl/",
+    "phone": "+48 508 008 185",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/9050922970"
+   },
+   {
+    "name": "DenTech",
+    "city": "Rzeszów",
+    "site": "https://dentech.pl",
+    "phone": "+48178523609",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/9233932787"
+   },
+   {
+    "name": "Primus",
+    "city": null,
+    "site": "https://www.zabawkiprimus.pl",
+    "phone": null,
+    "categories": [
+     "kids"
+    ],
+    "map": "https://www.openstreetmap.org/node/9284603308"
+   },
+   {
+    "name": "Anglia Outlet",
+    "city": null,
+    "site": "http://angliaoutlet.pl",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/9284606117"
+   },
+   {
+    "name": "Citro-trans",
+    "city": "Katowice",
+    "site": null,
+    "phone": "+48 502 041 669",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9526617669"
+   },
+   {
+    "name": "Fiore",
+    "city": "Łódź",
+    "site": "https://fiore.pl/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/9599165049"
+   },
+   {
+    "name": "Hurtownia AGD \"ALFATOM\"",
+    "city": "Białystok",
+    "site": "http://www.alfatom.bialystok.pl/",
+    "phone": "+48 85 651 13 58",
+    "categories": [
+     "electronics"
+    ],
+    "map": "https://www.openstreetmap.org/node/9680312908"
+   },
+   {
+    "name": "PPHU EWA Sławomir Wojcieszak",
+    "city": "Ostrów Wielkopolski",
+    "site": null,
+    "phone": "+48 62 735 16 18",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/9879052024"
+   },
+   {
+    "name": "Mlekovita",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://mlekovita.com.pl/pl/",
+    "phone": "+48 41 265 12 49",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10098301979"
+   },
+   {
+    "name": "Laskopol Sp.J. Hurtownia mięsa",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://laskopol.pl/",
+    "phone": "+48 41 265 69 10",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10098360022"
+   },
+   {
+    "name": "Publima Centrum Dystrybucji Mięsa i Wędlin",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://publima.pl/",
+    "phone": "+48 41 263 31 10; +48 41 247 91 55",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10114387343"
+   },
+   {
+    "name": "Interbis Hurtowania Alkoholi",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": null,
+    "phone": "+48 412479009",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10114387344"
+   },
+   {
+    "name": "Eurocash Cash&Carry",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://hurtownie.eurocash.pl",
+    "phone": "+48 41 265 18 15",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10114387381"
+   },
+   {
+    "name": "Mega-Hit",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://mega-hit.ostrowiec.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10114387388"
+   },
+   {
+    "name": "Kidem",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": "https://kidem.pl",
+    "phone": "+48 41 263 00 83; +48 41 265 43 25",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/10119159829"
+   },
+   {
+    "name": "Hurtownia Kwiatów \"Paula\"",
+    "city": null,
+    "site": "https://paulakwiaty.pl/",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/10789791455"
+   },
+   {
+    "name": "Pharmalink",
+    "city": "Wrocław",
+    "site": "https://www.pharmalink.pl",
+    "phone": null,
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/10964192186"
+   },
+   {
+    "name": "PGF",
+    "city": null,
+    "site": "https://pgf.com.pl",
+    "phone": "+48 71 790 83 02",
+    "categories": [
+     "health"
+    ],
+    "map": "https://www.openstreetmap.org/node/10964192187"
+   },
+   {
+    "name": "Krymar Odzież Damska",
+    "city": "Warszawa",
+    "site": null,
+    "phone": "+48227395666",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/11217964605"
+   },
+   {
+    "name": "Mlekovita",
+    "city": null,
+    "site": "https://mlekovita.com.pl/pl/kontakt/oddzialy-i-hurtownie",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/11307779970"
+   },
+   {
+    "name": "Bazar Bis",
+    "city": null,
+    "site": null,
+    "phone": "+48 54 283 58 36",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12137399001"
+   },
+   {
+    "name": "Hurtownia Odzieży Seven",
+    "city": null,
+    "site": "https://www.facebook.com/p/Hurtownia-Odzie%C5%BCy-Seven-100081131011841/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/12205943133"
+   },
+   {
+    "name": "Hurtownia elektryczna ESMONT",
+    "city": "Brzeg Dolny",
+    "site": "https://esmont24.pl/",
+    "phone": "+48 71 307 22 85",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/node/12270954215"
+   },
+   {
+    "name": "Mo-Ja",
+    "city": null,
+    "site": null,
+    "phone": "+48 41 342 85 68",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12563434718"
+   },
+   {
+    "name": "Nowpol Hurtownia Spożywcza",
+    "city": "Zduńska Wola",
+    "site": "https://nowpol.com.pl/",
+    "phone": "+48 731 648 779",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/12900422613"
+   },
+   {
+    "name": "Jobirex",
+    "city": null,
+    "site": "https://jobirex.pl/",
+    "phone": "+48 41 361 43 21",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/13136760695"
+   },
+   {
+    "name": "Ziarnex spółka z ograniczoną odpowiedzialnością sp. k.",
+    "city": null,
+    "site": "http://ziarnex.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13226822618"
+   },
+   {
+    "name": "MAREX - Środki Czystości",
+    "city": "Warszawa",
+    "site": "https://marexmm.waw.pl/",
+    "phone": "+48 22 651 03 69",
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/13299119521"
+   },
+   {
+    "name": "Ticomax",
+    "city": null,
+    "site": null,
+    "phone": "+48 533 968 336",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/node/13887889209"
+   },
+   {
+    "name": "eximp hurtownia obuwia",
+    "city": null,
+    "site": "https://www.eximp.pl/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/14000455158"
+   },
+   {
+    "name": "Euduco",
+    "city": "Przemyśl",
+    "site": "https://euduco.com/",
+    "phone": null,
+    "categories": [
+     "care"
+    ],
+    "map": "https://www.openstreetmap.org/node/14005157281"
+   },
+   {
+    "name": "AMEGRA",
+    "city": "Warszawa",
+    "site": "https://amegra.pl/",
+    "phone": "+48 885 885 435",
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/node/14281954290"
+   },
+   {
+    "name": "Hurtownia Fryzjera",
+    "city": null,
+    "site": "https://hurtowniafryzjera.pl/",
+    "phone": null,
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/node/14335921599"
+   },
+   {
+    "name": "E-Center",
+    "city": null,
+    "site": "http://www.e-center.pl/",
+    "phone": null,
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/143200315"
+   },
+   {
+    "name": "Onninen Opole Hurtownia Hydrauliczna i Elektryczna",
+    "city": "Opole",
+    "site": "https://onninen.pl/pl-PL/opole",
+    "phone": "+48 77 402 92 80",
+    "categories": [
+     "electronics",
+     "devices"
+    ],
+    "map": "https://www.openstreetmap.org/way/207024974"
+   },
+   {
+    "name": "Oaza",
+    "city": "Gorzów Wielkopolski",
+    "site": "https://oaza.net.pl",
+    "phone": "+48 661 400 185",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/227502972"
+   },
+   {
+    "name": "MAK-1",
+    "city": "Tarnów",
+    "site": "http://mak1.eu",
+    "phone": "+48 14 627 78 41; +48 14 627 78 33",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/229516740"
+   },
+   {
+    "name": "Gardom Hurtownia AGD",
+    "city": "Kielce",
+    "site": null,
+    "phone": "+48 41 369 24 57",
+    "categories": [
+     "electronics",
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/291666480"
+   },
+   {
+    "name": "Eurocash Cash & Carry",
+    "city": "Starogard Gdański",
+    "site": "https://hurtownie.eurocash.pl/kontakt/mapa-hurtowni/hurtownie.html?provinceId=4&cityId=21",
+    "phone": "+48 58 561 00 23",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/304809806"
+   },
+   {
+    "name": "Rarytas",
+    "city": "Starogard Gdański",
+    "site": null,
+    "phone": "+48 58 562 34 33",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/312807349"
+   },
+   {
+    "name": "Inter-Aga",
+    "city": "Dygowo",
+    "site": "https://interaga.pl",
+    "phone": "+48 94 358 42 97",
+    "categories": [
+     "kids"
+    ],
+    "map": "https://www.openstreetmap.org/way/324948087"
+   },
+   {
+    "name": "Hurtownia Papierniczo-Chemiczna \"Barbara\"",
+    "city": "Barcin",
+    "site": null,
+    "phone": "+48 52 564 02 39",
+    "categories": [
+     "electronics"
+    ],
+    "map": "https://www.openstreetmap.org/way/359095297"
+   },
+   {
+    "name": "Konshurt",
+    "city": "Jarosław",
+    "site": "http://konshurt.com.pl/kontakt/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/431076735"
+   },
+   {
+    "name": "Hurtownia warzyw i owoców \"Czech\"",
+    "city": "Końskie",
+    "site": null,
+    "phone": "+48 603 978 061",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/444608013"
+   },
+   {
+    "name": "Hurtownia Kwiatów Sztucznych i Zniczy",
+    "city": "Lwówek Śląski",
+    "site": "https://www.facebook.com/Hurtownia-Kwiat%C3%B3w-Sztucznych-i-Zniczy-sprzeda%C5%BC-tylko-hurtowa-593060981049890/",
+    "phone": "+48 667 212 131",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/501246449"
+   },
+   {
+    "name": "Eurocash Cash&Carry",
+    "city": "Kielce",
+    "site": "https://hurtownie.eurocash.pl/kontakt/mapa-hurtowni/hurtownie.html?provinceId=26&cityId=192",
+    "phone": "+48 41 346 01 14",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/536439744"
+   },
+   {
+    "name": "Bruno Tassi",
+    "city": "Rzeszów",
+    "site": "https://bruno-tassi.pl/",
+    "phone": "+48 17 861 14 14;+48 17 283 16 09",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/536724639"
+   },
+   {
+    "name": "Meblomontaż",
+    "city": "Komorniki",
+    "site": "https://beabeleza.pl/",
+    "phone": "+48618667756",
+    "categories": [
+     "beauty"
+    ],
+    "map": "https://www.openstreetmap.org/way/550587402"
+   },
+   {
+    "name": "VanKing Celkar Group",
+    "city": "Niepołomice",
+    "site": "https://vanking.pl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/664733068"
+   },
+   {
+    "name": "Waldi - Hurtownia Owoców i Warzyw",
+    "city": "Kielce",
+    "site": "http://www.waldi.kielce.pl/",
+    "phone": "+48 41 313 6979",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/683760219"
+   },
+   {
+    "name": "F.H.U. MINI-MAX S.C.",
+    "city": "Rybnik",
+    "site": "http://amura.pl/",
+    "phone": null,
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/833883454"
+   },
+   {
+    "name": "Prestige Decor",
+    "city": null,
+    "site": "https://prestigedecor.com.pl",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/871101272"
+   },
+   {
+    "name": "Boys of Toys Sp. z o.o.",
+    "city": "Koprki",
+    "site": "https://boysoftoys.com/",
+    "phone": "+48 732 321 163",
+    "categories": [
+     "kids"
+    ],
+    "map": "https://www.openstreetmap.org/way/882126194"
+   },
+   {
+    "name": "Red Fish",
+    "city": "Będzin",
+    "site": "http://redfish.com.pl",
+    "phone": "+48 509 905 248; +48 697 050 088",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/963977610"
+   },
+   {
+    "name": "DROSOL",
+    "city": null,
+    "site": "https://www.drosol.pl",
+    "phone": "+48 32 761 93 25",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/973581980"
+   },
+   {
+    "name": "Hurtownia Ogrodnicza Agrofama",
+    "city": "Ostrowiec Świętokrzyski",
+    "site": null,
+    "phone": "+48 41 265 12 10",
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1088180358"
+   },
+   {
+    "name": "Wiking PHU",
+    "city": null,
+    "site": null,
+    "phone": "+48 22 879 96 63",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1095617049"
+   },
+   {
+    "name": "M.K. Kaczmarek",
+    "city": null,
+    "site": "https://mk-kaczmarek.pl/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1181206986"
+   },
+   {
+    "name": "Hart",
+    "city": "Rzeszów",
+    "site": "https://www.hartphp.com.pl/",
+    "phone": "+48 17 8640006",
+    "categories": [
+     "auto"
+    ],
+    "map": "https://www.openstreetmap.org/way/1382677204"
+   },
+   {
+    "name": "Giełda Kwiatów WSOP Częstochowa",
+    "city": "Częstochowa",
+    "site": "https://wsop.com.pl",
+    "phone": null,
+    "categories": [
+     "home"
+    ],
+    "map": "https://www.openstreetmap.org/way/1549343250"
+   }
+  ]
+ },
+ "SE": {
+  "fetchedAt": "2026-12-15T23:10:59.728Z",
+  "items": [
+   {
+    "name": "Olsegården",
+    "city": null,
+    "site": "http://www.olsegarden.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/5908945113"
+   },
+   {
+    "name": "Snabbgross",
+    "city": null,
+    "site": "https://www.snabbgross.se/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6581982419"
+   },
+   {
+    "name": "C&E Gastronoimport",
+    "city": null,
+    "site": "https://www.gastro-import.se/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/6799612417"
+   },
+   {
+    "name": "Snabbgross i Örebro",
+    "city": "Örebro",
+    "site": "https://www.snabbgross.se/butik/6010",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/node/13413936426"
+   },
+   {
+    "name": "KosterFiskarn",
+    "city": "Skövde",
+    "site": "https://www.kosterfiskarn.se/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/125561957"
+   },
+   {
+    "name": "OC Oscarson",
+    "city": null,
+    "site": "https://www.ocoscarson.com/",
+    "phone": null,
+    "categories": [
+     "fashion"
+    ],
+    "map": "https://www.openstreetmap.org/way/140183131"
+   },
+   {
+    "name": "Smögens fiskauktion",
+    "city": null,
+    "site": "http://www.smogens-fiskauktion.com/",
+    "phone": null,
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/174105985"
+   },
+   {
+    "name": "Matgard",
+    "city": "Hammarö",
+    "site": "https://matgard.se/",
+    "phone": "+4654521840",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/294514406"
+   },
+   {
+    "name": "Axfood Snabbgross",
+    "city": "Linköping",
+    "site": "https://www.snabbgross.se/",
+    "phone": "+46 13 31 52 10",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1041693428"
+   },
+   {
+    "name": "Snabbgross",
+    "city": "Luleå",
+    "site": "https://www.snabbgross.se/butik/6004",
+    "phone": "+46 920 107 00",
+    "categories": [
+     "food"
+    ],
+    "map": "https://www.openstreetmap.org/way/1385348547"
+   }
+  ]
+ }
+}

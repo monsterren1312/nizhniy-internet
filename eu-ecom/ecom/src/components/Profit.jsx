@@ -1,40 +1,9 @@
-import { useEffect, useState } from 'react';
 import { int, eur, pct, combineSources } from '../format.js';
-import { missingCosts, rankOffers } from '../economics.js';
+import { missingCosts, rankOffers, weightOf } from '../economics.js';
 import SourceBadge from './SourceBadge.jsx';
 import { NODES } from '../catalog.js';
 import { REGION_INFO } from '../regions.js';
-import { CostBar, CountUp, Wait } from './Visuals.jsx';
-
-// Держит введённый текст, чтобы можно было стереть поле или набрать «12,».
-function NumField({ label, unit, value, max, onChange }) {
-  const [text, setText] = useState(null);
-  useEffect(() => setText(null), [label]);
-  const shown = text ?? String(value ?? '').replace('.', ',');
-  const parsed = Number(shown.replace(',', '.'));
-  const bad = shown.trim() === '' || !Number.isFinite(parsed) || parsed < 0 || (max != null && parsed > max);
-  return (
-    <label className="field">
-      <span>{label}</span>
-      <span className="field-box">
-        <input
-          inputMode="decimal"
-          value={shown}
-          aria-invalid={bad}
-          onChange={(e) => {
-            const t = e.target.value;
-            setText(t);
-            const n = Number(t.replace(',', '.'));
-            if (t.trim() !== '' && Number.isFinite(n) && n >= 0 && (max == null || n <= max)) onChange(n);
-          }}
-          onBlur={() => setText(null)}
-        />
-        <span className="muted">{unit}</span>
-      </span>
-      {bad && <span className="field-error">{max == null ? 'Введите число от 0' : `Введите число от 0 до ${max}`}</span>}
-    </label>
-  );
-}
+import { CostBar, CountUp, NumField, Wait } from './Visuals.jsx';
 
 export default function Profit({ suppliers: data, region, platform, econ: base, priceSource, failed, supplierId, onSupplier, onPrice, onCosts }) {
   if (!data || !platform) return <Wait failed={failed} />;
@@ -60,7 +29,7 @@ export default function Profit({ suppliers: data, region, platform, econ: base, 
     onPrice(v);
   };
   const loss = u.profit < 0;
-  const missing = missingCosts(econ);
+  const missing = missingCosts(econ, current);
 
   return (
     <section className="block">
@@ -71,7 +40,7 @@ export default function Profit({ suppliers: data, region, platform, econ: base, 
           </p>
           <h1>{s.title}</h1>
           <p className="muted">
-            {s.supplier}, {s.platform}, {s.country}
+            {s.supplier}, {s.country}
           </p>
         </div>
         <SourceBadge source={combineSources([s.source, priceSource === 'custom' ? null : priceSource])} />
@@ -109,16 +78,37 @@ export default function Profit({ suppliers: data, region, platform, econ: base, 
         <div className="card profit-form">
           <h2>Ваши расходы</h2>
           <NumField label="Цена продажи" unit="€" value={econ.price} onChange={changePrice} />
+          {s.perKg && <NumField label="Вес товара с упаковкой" unit="кг" value={weightOf(s.nicheId, econ)} onChange={(v) => onCosts({ weight: [s.nicheId, v] })} />}
+          {s.eu === false && <NumField label="Пошлина на ввоз" unit="%" max={100} value={current.duty} onChange={(v) => onCosts({ duty: [s.nicheId, v] })} />}
           <NumField label="Доставка покупателю" unit="€" value={econ.delivery} onChange={(v) => onCosts({ delivery: v })} />
           <NumField label="Комиссия площадки" unit="%" max={100} value={econ.commission} onChange={(v) => onCosts({ commission: v })} />
           <NumField label="НДС в цене" unit="%" max={100} value={econ.vat} onChange={(v) => onCosts({ vat: v })} />
           <NumField label="Реклама на продажу" unit="€" value={econ.ads} onChange={(v) => onCosts({ ads: v })} />
+          <p className="warn">Доставка 5 €, комиссия 15% и реклама 5 € — предположения. Впишите свои цифры.</p>
           <p className="warn">НДС подставлен для страны: {REGION_INFO[region].name}, обычная ставка {REGION_INFO[region].vat}%.</p>
+          {s.perKg && (
+            <p className="warn">
+              Закупка = {eur(s.perKg)} за кг × вес. Это средняя цена всех, кто ввозит «{NODES[s.nicheId].codeName}» из страны: {s.country}. Точную цену даст поставщик.
+            </p>
+          )}
+          {s.eu === false && (
+            <p className="warn">
+              Ставку пошлины смотрите в{' '}
+              <a href={`https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&Taric=${NODES[s.nicheId].code}00`} target="_blank" rel="noreferrer">
+                справочнике TARIC
+              </a>
+              .
+            </p>
+          )}
           {missing.length > 0 && <p className="warn">Пока не учтены: {missing.join(', ')}. Настоящая прибыль будет ниже.</p>}
         </div>
       </div>
 
-      <h2>Другие предложения</h2>
+      <a className="btn btn-main" href="#launch">
+        Посчитать бюджет запуска
+      </a>
+
+      <h2>Другие варианты закупки</h2>
       <div className="card offers">
         {offers
           .filter((o) => o.s.id !== s.id)
@@ -132,9 +122,9 @@ export default function Profit({ suppliers: data, region, platform, econ: base, 
               }}
             >
               <span>
-                <b>{o.s.title}</b>
+                <b>{o.s.country}</b>
                 <span className="muted small">
-                  {o.s.platform}, {o.s.country}
+                  {o.s.title}, закупка {eur(o.s.price)}
                 </span>
               </span>
               <b className={o.u.profit < 0 ? 'down' : 'up'}>{o.u.profit < 0 ? '−' : ''}{eur(Math.abs(o.u.profit))}</b>

@@ -2,12 +2,13 @@ const day = (d) => new Date(d.length === 7 ? `${d}-01` : d).toLocaleDateString('
 
 const KEYED = { ebay: 'eBay', dataforseo: 'Google (DataForSEO)', amazon: 'Amazon', cj: 'CJ Dropshipping', aliexpress: 'AliExpress', alibaba: 'Alibaba' };
 
-export default function Sources({ st, market, failed }) {
+export default function Sources({ st, market, trade, failed }) {
   if (failed || !st) return <div className="sources muted small">{failed ? 'Сервер не отвечает' : 'Проверяю источники…'}</div>;
   const demand = market?.niches.find((n) => n.demand?.asOf)?.demand;
   const open = [
     ['Wikimedia', demand && `по ${day(demand.asOf)}`],
     ['Евростат', market?.retail && day(market.retail.month)],
+    ['Таможня ЕС', trade && `по ${day(trade.to)}`],
     ['Курсы ЕЦБ', market?.rates && day(market.rates.date)],
   ];
   const keys = Object.entries(KEYED);

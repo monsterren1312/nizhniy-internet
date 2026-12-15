@@ -114,6 +114,7 @@ button.card[aria-pressed='true'], .platform.selected { box-shadow: inset 0 0 0 2
 .bar { display: flex; gap: 3px; width: 100%; height: 16px; margin: 26px 0 14px; }
 .bar span { flex: 0 1 0; min-width: 3px; border-radius: 6px; transition: flex-grow 0.5s var(--ease); }
 .part-buy { background: #fff; }
+.part-duty { background: #d6d6db; }
 .part-delivery { background: #b4b4bb; }
 .part-commission { background: #85858d; }
 .part-vat { background: #62626a; }
@@ -252,6 +253,34 @@ button.card[aria-pressed='true'], .platform.selected { box-shadow: inset 0 0 0 2
 .chip:hover { background: var(--card-2); }
 .chip[aria-pressed='true'] { box-shadow: inset 0 0 0 1.5px #fff; }
 
+/* ---------- закупка и запуск ---------- */
+
+.batch + .warn { margin-top: 18px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.card.stats { margin-bottom: 0; }
+.wholesalers { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.wholesalers .card { display: grid; gap: 6px; padding: 18px; align-content: start; overflow-wrap: anywhere; }
+.catalog { text-decoration: none; transition: background 0.2s; }
+.catalog:hover { background: var(--card-2); }
+.quote-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 28px; align-items: center; }
+.quote-form h2, .quote-form .idea-actions, .quote-form .warn { grid-column: 1 / -1; margin: 0; }
+.quote-form .filter { background: var(--card-2); justify-content: space-between; }
+.field-text { grid-template-columns: 1fr 180px; }
+.field-text input { text-align: left; }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.scenarios .kv { margin-top: 14px; }
+.todo { display: grid; padding-block: 10px; }
+.todo > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; }
+.todo > div + div { border-top: 1px solid var(--line); }
+.todo label { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.todo label span span { display: block; }
+.todo input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--good); }
+.compare { overflow-x: auto; margin-top: 12px; }
+.compare th b { color: #fff; }
+.compare td, .compare th { white-space: nowrap; }
+
 /* ---------- статистика ---------- */
 
 .card-title { margin-bottom: 8px; }
@@ -296,7 +325,9 @@ button.card[aria-pressed='true'], .platform.selected { box-shadow: inset 0 0 0 2
   .main { padding: 10px 16px 112px; }
   .card { border-radius: 22px; padding: 18px; }
   .niche-tiles { display: flex; overflow-x: auto; gap: 10px; margin: 0 -16px; padding: 2px 16px 4px; scroll-snap-type: x proximity; scroll-padding: 16px; scrollbar-width: none; }
-  .ideas { grid-template-columns: 1fr; }
+  .ideas, .scenarios { grid-template-columns: 1fr; }
+  .todo > div { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .todo > div > a { margin-left: 34px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; }
   .filter-block { min-width: 0; }
   .filter-block > * { min-width: 0; }

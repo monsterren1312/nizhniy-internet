@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getIdeas, getMarket, getRegions, getPlatforms, getSuppliers, getStatus, DELIVERY_COST } from './api.js';
-import { platformPrice } from './economics.js';
+import { getIdeas, getMarket, getRegions, getPlatforms, getSuppliers, getStatus } from './api.js';
+import { GUESS, PLAN, platformPrice } from './economics.js';
 import { CATEGORIES, NODES } from './catalog.js';
 import { FILTERS, GOALS, NO_FILTERS, passes } from './recommend.js';
 import { PERIODS, REGION_INFO } from './regions.js';
@@ -13,19 +13,20 @@ import Wizard from './components/Wizard.jsx';
 import Niches from './components/Niches.jsx';
 import Platforms from './components/Platforms.jsx';
 import Suppliers from './components/Suppliers.jsx';
+import Launch from './components/Launch.jsx';
 import Profit from './components/Profit.jsx';
 import Stats from './components/Stats.jsx';
 
 const SECTIONS = [
   { id: 'overview', label: 'Обзор' },
   { id: 'ideas', label: 'Идеи' },
-  { id: 'start', label: 'Подбор' },
   { id: 'suppliers', label: 'Закупка' },
   { id: 'profit', label: 'Прибыль' },
+  { id: 'launch', label: 'Запуск' },
   { id: 'stats', label: 'Рынок' },
 ];
 // Эти разделы открываются по ссылкам, в меню их нет.
-const ROUTES = [...SECTIONS.map((s) => s.id), 'niches', 'platforms'];
+const ROUTES = [...SECTIONS.map((s) => s.id), 'start', 'niches', 'platforms'];
 
 // Где показан список ниш и есть что фильтровать.
 const WITH_MORE = ['overview', 'ideas', 'start', 'niches'];
@@ -96,7 +97,11 @@ function readSaved() {
     platformId: typeof s.platformId === 'string' ? s.platformId : 'amazon',
     goal: Object.hasOwn(GOALS, s.goal) ? s.goal : 'balance',
     filters: Object.fromEntries(Object.entries(NO_FILTERS).map(([k, v]) => [k, FILTERS[k][1].some(([o]) => o === s.filters?.[k]) ? s.filters[k] : v])),
-    costs: { delivery: DELIVERY_COST, ads: 0, commission: {}, vat: {}, ...s.costs },
+    costs: { delivery: GUESS.delivery, ads: GUESS.ads, commission: {}, vat: {}, duty: {}, weight: {}, ...(s.plan ? s.costs : null) },
+    plan: { ...PLAN, ...s.plan },
+    quotes: Array.isArray(s.quotes) ? s.quotes.filter((q) => Object.hasOwn(NODES, q.nicheId)) : [], // свои предложения поставщиков
+    picked: Array.isArray(s.picked) ? s.picked : [], // идеи для сравнения: «DE|pets.dogs»
+    done: s.done || {}, // отметки в списке дел
   };
 }
 
@@ -107,7 +112,7 @@ const go = (id) => {
 export default function App() {
   const section = useSection();
   const [saved, setSaved] = useState(readSaved);
-  const { region, niche, period, platformId, filters, goal, costs } = saved;
+  const { region, niche, period, platformId, filters, goal, costs, plan, quotes, picked, done } = saved;
   const patch = (p) => setSaved((s) => ({ ...s, ...p }));
   useEffect(() => {
     try {
@@ -135,7 +140,9 @@ export default function App() {
   const market = marketState.data?.region.id === region ? match(marketState.data, { period }) : null;
   const regions = match(regionsState.data, { nicheId: niche, period });
   const platforms = match(platformsState.data, { regionId: region, nicheId: niche });
-  const suppliers = match(suppliersState.data, { regionId: region, nicheId: niche });
+  const fetched = match(suppliersState.data, { regionId: region, nicheId: niche });
+  const own = quotes.filter((q) => NODES[niche].subs.includes(q.nicheId)).map((q) => ({ ...q, kind: 'own', source: 'own', sellPrice: NODES[q.nicheId].price }));
+  const suppliers = fetched && { ...fetched, items: [...own, ...fetched.items] };
 
   const ideas = match(ideasState.data, { period });
   const isPending = Boolean(market?.niches.some((n) => n.demand?.pending));
@@ -151,8 +158,10 @@ export default function App() {
     price: customPrice ?? basePrice.value,
     delivery: costs.delivery,
     ads: costs.ads,
-    commission: costs.commission[commissionKey] ?? 0,
+    commission: costs.commission[commissionKey] ?? GUESS.commission,
     vat: costs.vat[region] ?? REGION_INFO[region].vat,
+    duties: costs.duty,
+    weights: costs.weight,
   };
   const priceSource = customPrice == null ? basePrice.source : 'custom';
 
@@ -161,13 +170,15 @@ export default function App() {
     setCustomPrice(null);
     if (p.niche) setSupplierId(null);
   };
-  const setCost = ({ commission, vat, ...rest }) =>
+  const setCost = ({ commission, vat, duty, weight, ...rest }) =>
     setSaved((s) => ({
       ...s,
       costs: {
         ...s.costs,
         ...rest,
         commission: commission == null ? s.costs.commission : { ...s.costs.commission, [commissionKey]: commission },
+        duty: duty ? { ...s.costs.duty, [duty[0]]: duty[1] } : s.costs.duty,
+        weight: weight ? { ...s.costs.weight, [weight[0]]: weight[1] } : s.costs.weight,
         vat: vat == null ? s.costs.vat : { ...s.costs.vat, [region]: vat },
       },
     }));
@@ -185,13 +196,18 @@ export default function App() {
     go(where);
   };
 
+  const togglePick = (key) => setSaved((s) => ({ ...s, picked: s.picked.includes(key) ? s.picked.filter((k) => k !== key) : [...s.picked, key].slice(-5) }));
+  const addQuote = (q) => setSaved((s) => ({ ...s, quotes: [...s.quotes, { ...q, id: `own-${Date.now()}` }] }));
+  const removeQuote = (id) => setSaved((s) => ({ ...s, quotes: s.quotes.filter((q) => q.id !== id) }));
+  // Расходы для любой идеи в сравнении: НДС её страны, остальное общее.
+  const econFor = (r) => ({ ...econ, price: null, commission: GUESS.commission, vat: costs.vat[r] ?? REGION_INFO[r].vat });
   const onNiche = (id) => pick({ niche: id });
   const onRegion = (id) => pick({ region: id });
   const onPlatform = (id) => pick({ platformId: id });
   const failed = marketState.failed;
   const shown = (market?.niches || []).filter((n) => passes({ ...n.demand, buyers: n.buyers?.value }, filters));
   const errors = [...new Set([market, platforms, suppliers, ideas].flatMap((d) => d?.errors || []))];
-  const shared = { region, niche, nicheName, period, market, niches: shown, regions, platforms, platform, suppliers, econ, priceSource, failed, ideas, filters, goal, onOpen: openIdea, onNiche, onRegion, onPlatform, onSupplier: openProfit };
+  const shared = { region, niche, nicheName, period, market, niches: shown, regions, platforms, platform, suppliers, econ, priceSource, failed, ideas, filters, goal, onOpen: openIdea, picked, onPick: togglePick, quotes, onNiche, onRegion, onPlatform, onSupplier: openProfit };
 
   return (
     <div className="app">
@@ -205,7 +221,7 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <Sources st={status.data} market={market} failed={failed} />
+        <Sources st={status.data} market={market} trade={suppliers?.trade} failed={failed} />
       </header>
 
       <main className="main">
@@ -214,12 +230,23 @@ export default function App() {
 
         <div className="page" key={section}>
           {section === 'overview' && <Overview {...shared} />}
-          {section === 'ideas' && <Ideas {...shared} onGoal={(v) => patch({ goal: v })} />}
+          {section === 'ideas' && <Ideas {...shared} econFor={econFor} onGoal={(v) => patch({ goal: v })} />}
           {section === 'start' && <Wizard {...shared} step={step} onStep={setStep} />}
           {section === 'niches' && <Niches {...shared} />}
           {section === 'platforms' && <Platforms {...shared} />}
-          {section === 'suppliers' && <Suppliers {...shared} />}
+          {section === 'suppliers' && <Suppliers {...shared} onAddQuote={addQuote} onRemoveQuote={removeQuote} />}
           {section === 'profit' && <Profit {...shared} supplierId={supplierId} onSupplier={pickSupplier} onPrice={setCustomPrice} onCosts={setCost} />}
+          {section === 'launch' && (
+            <Launch
+              {...shared}
+              supplierId={supplierId}
+              plan={plan}
+              onPlan={(p) => patch({ plan: { ...plan, ...p } })}
+              done={done}
+              onDone={(k) => patch({ done: { ...done, [k]: !done[k] } })}
+              onCosts={setCost}
+            />
+          )}
           {section === 'stats' && <Stats {...shared} />}
         </div>
       </main>

@@ -11,7 +11,7 @@ export const signedPct = (x) => (x == null ? '—' : `${x > 0 ? '+' : x < 0 ? '�
 
 // Сводная пометка для блока по пометкам его частей.
 export function combineSources(list) {
-  const s = list.filter(Boolean);
+  const s = list.filter(Boolean).map((x) => (x === 'own' ? 'live' : x)); // свои цифры считаем настоящими
   if (s.length && s.every((x) => x === 'live')) return 'live';
   if (s.some((x) => x === 'live' || x === 'mixed')) return 'mixed';
   return 'demo';
