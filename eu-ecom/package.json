@@ -1,0 +1,13 @@
+{
+  "name": "eu-ecom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "start": "concurrently -k -n server,site -c magenta,green \"npm --prefix server start\" \"npm --prefix ecom run dev -- --open\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
