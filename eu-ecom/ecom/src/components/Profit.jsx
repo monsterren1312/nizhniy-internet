@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { int, eur, pct, combineSources } from '../format.js';
-import { missingCosts, unitProfit } from '../economics.js';
+import { missingCosts, rankOffers } from '../economics.js';
 import SourceBadge from './SourceBadge.jsx';
-import { CostBar, CountUp } from './Visuals.jsx';
+import { REGION_INFO } from '../regions.js';
+import { CostBar, CountUp, Wait } from './Visuals.jsx';
 
 // Держит введённый текст, чтобы можно было стереть поле или набрать «12,».
 function NumField({ label, unit, value, max, onChange }) {
@@ -34,13 +35,10 @@ function NumField({ label, unit, value, max, onChange }) {
   );
 }
 
-export default function Profit({ data, nicheName, platform, econ, supplierId, onSupplier, onPrice, onCosts }) {
-  if (!data || !platform) return <p className="muted">Загружаю…</p>;
+export default function Profit({ suppliers: data, region, nicheName, platform, econ, priceSource, failed, supplierId, onSupplier, onPrice, onCosts }) {
+  if (!data || !platform) return <Wait failed={failed} />;
 
-  const offers = data.items
-    .map((s) => ({ s, u: unitProfit(s.price, econ) }))
-    .filter((o) => o.u)
-    .sort((a, b) => b.u.profit - a.u.profit);
+  const offers = rankOffers(data.items, econ);
   const current = offers.find((o) => o.s.id === supplierId) || offers[0];
   if (!current) {
     return (
@@ -61,14 +59,14 @@ export default function Profit({ data, nicheName, platform, econ, supplierId, on
       <div className="block-head">
         <div>
           <p className="muted">
-            {nicheName}, {platform.name}
+            {nicheName}, {platform.name}, {REGION_INFO[region].name}
           </p>
           <h1>{s.title}</h1>
           <p className="muted">
             {s.supplier}, {s.platform}, {s.country}
           </p>
         </div>
-        <SourceBadge source={combineSources([s.source, platform.fields?.avgCheck])} />
+        <SourceBadge source={combineSources([s.source, priceSource === 'custom' ? null : priceSource])} />
       </div>
 
       <div className="profit">
@@ -107,6 +105,7 @@ export default function Profit({ data, nicheName, platform, econ, supplierId, on
           <NumField label="Комиссия площадки" unit="%" max={100} value={econ.commission} onChange={(v) => onCosts({ commission: v })} />
           <NumField label="НДС в цене" unit="%" max={100} value={econ.vat} onChange={(v) => onCosts({ vat: v })} />
           <NumField label="Реклама на продажу" unit="€" value={econ.ads} onChange={(v) => onCosts({ ads: v })} />
+          <p className="warn">НДС подставлен для страны: {REGION_INFO[region].name}, обычная ставка {REGION_INFO[region].vat}%.</p>
           {missing.length > 0 && <p className="warn">Пока не учтены: {missing.join(', ')}. Настоящая прибыль будет ниже.</p>}
         </div>
       </div>

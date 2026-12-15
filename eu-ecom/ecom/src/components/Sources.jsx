@@ -1,25 +1,31 @@
-const SOURCE_NAMES = {
-  ebay: 'eBay',
-  dataforseo: 'DataForSEO',
-  amazon: 'Amazon',
-  cj: 'CJ Dropshipping',
-  aliexpress: 'AliExpress',
-  alibaba: 'Alibaba',
-};
+const day = (d) => new Date(d.length === 7 ? `${d}-01` : d).toLocaleDateString('ru-RU', d.length === 7 ? { month: 'long', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
-export default function Sources({ loading, st }) {
-  if (loading) return <div className="sources muted small">Проверяю источники…</div>;
-  if (!st) return <div className="sources muted small">Сервер не запущен, показаны демо-данные</div>;
-  const names = Object.entries(SOURCE_NAMES);
+const KEYED = { ebay: 'eBay', dataforseo: 'Google (DataForSEO)', amazon: 'Amazon', cj: 'CJ Dropshipping', aliexpress: 'AliExpress', alibaba: 'Alibaba' };
+
+export default function Sources({ st, market, failed }) {
+  if (failed || !st) return <div className="sources muted small">{failed ? 'Сервер не отвечает' : 'Проверяю источники…'}</div>;
+  const demand = market?.niches.find((n) => n.demand?.asOf)?.demand;
+  const open = [
+    ['Wikimedia', demand && `по ${day(demand.asOf)}`],
+    ['Евростат', market?.retail && day(market.retail.month)],
+    ['Курсы ЕЦБ', market?.rates && day(market.rates.date)],
+  ];
+  const keys = Object.entries(KEYED);
+  const on = open.filter(([, v]) => v).length + keys.filter(([k]) => st[k]).length;
   return (
     <details className="sources small">
       <summary>
-        Источники: {names.filter(([k]) => st[k]).length} из {names.length}
+        Источники: {on} из {open.length + keys.length}
       </summary>
       <ul>
-        {names.map(([k, name]) => (
+        {open.map(([name, v]) => (
+          <li key={name}>
+            {name} <span className="muted">{v || 'загрузка'}</span>
+          </li>
+        ))}
+        {keys.map(([k, name]) => (
           <li key={k}>
-            {name} <span className={st[k] ? '' : 'muted'}>{st[k] ? 'есть ключи' : 'нет ключей'}</span>
+            {name} <span className="muted">{st[k] ? 'есть ключи' : 'нет ключей'}</span>
           </li>
         ))}
       </ul>

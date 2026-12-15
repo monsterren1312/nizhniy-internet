@@ -2,7 +2,8 @@
 // Важно: Browse API показывает только АКТИВНЫЕ объявления. Это не продажи и не спрос.
 // Число объявлений говорит о конкуренции, а не об объёме продаж.
 
-import { cached, HOUR } from '../cache.js';
+import { cached, MINUTE } from '../cache.js';
+import { toEur } from './ecb.js';
 
 const BASE = () => process.env.EBAY_API_BASE || 'https://api.ebay.com';
 const SCOPE = 'https://api.ebay.com/oauth/api_scope';
@@ -10,8 +11,6 @@ const SCOPE = 'https://api.ebay.com/oauth/api_scope';
 export function ebayConfigured() {
   return Boolean(process.env.EBAY_CLIENT_ID && process.env.EBAY_CLIENT_SECRET);
 }
-
-const marketplace = () => process.env.EBAY_MARKETPLACE || 'EBAY_DE';
 
 let token = null; // { value, expires }
 
@@ -40,11 +39,10 @@ function median(arr) {
 
 const round2 = (x) => (x == null ? null : Math.round(x * 100) / 100);
 
-export async function ebaySearch(q) {
+export async function ebaySearch(q, mp) {
   const query = String(q || '').trim();
   if (!query) throw new Error('eBay: пустой запрос');
-  const mp = marketplace();
-  return cached(`ebay:${mp}:${query.toLowerCase()}`, HOUR, async () => {
+  return cached(`ebay:${mp}:${query.toLowerCase()}`, 15 * MINUTE, async () => {
     const access = await getToken();
     const url = new URL(`${BASE()}/buy/browse/v1/item_summary/search`);
     url.searchParams.set('q', query);
@@ -59,8 +57,13 @@ export async function ebaySearch(q) {
       throw new Error(`eBay: ошибка поиска (${res.status} ${msg})`);
     }
     const items = j.itemSummaries || [];
-    const priced = items.filter((i) => i.price && i.price.currency === 'EUR' && Number(i.price.value) > 0);
-    const prices = priced.map((i) => Number(i.price.value));
+    // На eBay.pl цены в злотых: пересчитываем в евро по курсу ЕЦБ.
+    const priced = [];
+    for (const i of items) {
+      const eur = Number(i.price?.value) > 0 ? await toEur(Number(i.price.value), i.price.currency) : null;
+      if (eur) priced.push({ ...i, eur });
+    }
+    const prices = priced.map((i) => i.eur);
     const avg = prices.length ? prices.reduce((a, b) => a + b, 0) / prices.length : null;
     return {
       source: 'live',
@@ -73,7 +76,7 @@ export async function ebaySearch(q) {
       currency: 'EUR',
       top: priced.slice(0, 5).map((i) => ({
         title: i.title,
-        price: Number(i.price.value),
+        price: round2(i.eur),
         url: i.itemWebUrl,
         image: i.image?.imageUrl || null,
         condition: i.condition || null,

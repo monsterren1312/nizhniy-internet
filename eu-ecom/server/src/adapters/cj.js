@@ -1,8 +1,9 @@
 // CJ Dropshipping API 2.0 (официальный).
 // Токен живёт около 15 дней, а получать его можно не чаще раза в 5 минут, поэтому держим его в памяти.
-// Цены в API в долларах, пересчитываем по курсу USD_EUR из .env.
+// Цены в API в долларах, пересчитываем по курсу ЕЦБ.
 
 import { cached, HOUR } from '../cache.js';
+import { rates } from './ecb.js';
 
 const BASE = () => process.env.CJ_API_BASE || 'https://developers.cjdropshipping.com/api2.0/v1';
 
@@ -48,7 +49,8 @@ export async function cjProducts(queryEn) {
       if (res.status === 401) token = null;
       throw new Error(`CJ: ошибка поиска (${res.status} ${j.message || ''})`.trim());
     }
-    const rate = Number(process.env.USD_EUR) || 0.92;
+    const fx = await rates();
+    const rate = 1 / fx.perEur.USD;
     return (j.data?.list || []).map((p) => {
       const usd = parsePrice(p.sellPrice);
       return {
@@ -62,7 +64,7 @@ export async function cjProducts(queryEn) {
         delivery: null,
         source: 'live',
         url: p.pid ? `https://cjdropshipping.com/product/-p-${p.pid}.html` : null,
-        note: `Цена из CJ в $ (${usd ?? '—'}), пересчитана по курсу ${rate}. Склад и срок смотрите в карточке товара.`,
+        note: `Цена из CJ в $ (${usd ?? '—'}), пересчитана по курсу ЕЦБ за ${fx.date}. Склад и срок смотрите в карточке товара.`,
       };
     });
   });

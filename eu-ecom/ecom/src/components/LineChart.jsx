@@ -1,17 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { eur0 } from '../format.js';
+import { useEffect, useId, useRef, useState } from 'react';
 
 const H = 220;
 const PAD = { top: 16, right: 12, bottom: 28, left: 52 };
 
 // Круглый шаг сетки: 1, 2 или 5 на степень десяти.
-function niceStep(max) {
-  const raw = max / 4;
+function niceStep(range) {
+  const raw = range / 4;
   const pow = 10 ** Math.floor(Math.log10(raw));
   return [1, 2, 5, 10].find((m) => m * pow >= raw) * pow;
 }
 
-export default function RevenueChart({ series, falling }) {
+// «2026-12-14» -> «14 дек.», «2026-10» -> «окт. 26 г.»
+function dateLabel(d) {
+  const month = d.length === 7;
+  return new Date(month ? `${d}-01` : d).toLocaleDateString('ru-RU', month ? { month: 'short', year: '2-digit', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+// series: [{ date, value }]
+export default function LineChart({ series, falling, format, label }) {
+  const fill = useId();
   const [hover, setHover] = useState(null);
   // Рисуем в реальной ширине блока, чтобы подписи не растягивались вместе с графиком.
   const [W, setW] = useState(640);
@@ -25,12 +32,18 @@ export default function RevenueChart({ series, falling }) {
   }, [ready]);
   if (!ready) return null;
 
-  const tick = niceStep(Math.max(...series.map((p) => p.value)) || 1);
-  const max = Math.ceil((Math.max(...series.map((p) => p.value)) || 1) / tick) * tick;
+  // Если колебания небольшие, ось начинается не с нуля, иначе линия была бы плоской.
+  const values = series.map((p) => p.value);
+  const top = Math.max(...values) || 1;
+  const low = Math.min(...values);
+  const base = low > top * 0.35 ? low : 0;
+  const tick = niceStep(top - base || top);
+  const min = Math.floor(base / tick) * tick;
+  const max = Math.max(Math.ceil(top / tick) * tick, min + tick);
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
   const x = (i) => PAD.left + (series.length === 1 ? innerW / 2 : (i / (series.length - 1)) * innerW);
-  const y = (v) => PAD.top + innerH - (v / max) * innerH;
+  const y = (v) => PAD.top + innerH - ((v - min) / (max - min)) * innerH;
 
   // Плавная кривая: не выходит выше и ниже соседних точек.
   const line = series
@@ -42,7 +55,7 @@ export default function RevenueChart({ series, falling }) {
     })
     .join(' ');
   const area = `${line} L${x(series.length - 1).toFixed(1)},${PAD.top + innerH} L${x(0).toFixed(1)},${PAD.top + innerH} Z`;
-  const ticks = Array.from({ length: Math.round(max / tick) + 1 }, (_, i) => i * tick);
+  const ticks = Array.from({ length: Math.round((max - min) / tick) + 1 }, (_, i) => min + i * tick);
   const step = Math.ceil(series.length / Math.max(3, Math.floor(innerW / 80)));
 
   function onMove(e) {
@@ -58,12 +71,12 @@ export default function RevenueChart({ series, falling }) {
       className={`chart ${falling ? 'chart-bad' : 'chart-good'}`}
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label="График выручки"
+      aria-label={label}
       onMouseMove={onMove}
       onMouseLeave={() => setHover(null)}
     >
       <defs>
-        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="currentColor" stopOpacity="0.32" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
@@ -72,16 +85,16 @@ export default function RevenueChart({ series, falling }) {
         <g key={t}>
           <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="chart-grid" />
           <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" className="chart-label">
-            {eur0(t)}
+            {format(t)}
           </text>
         </g>
       ))}
-      <path d={area} fill="url(#areaFill)" />
+      <path d={area} fill={`url(#${fill})`} />
       <path d={line} pathLength="1" className="chart-line" />
       {series.map((p, i) =>
         i % step === 0 ? (
           <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="chart-label">
-            {p.label}
+            {dateLabel(p.date)}
           </text>
         ) : null
       )}
@@ -90,12 +103,12 @@ export default function RevenueChart({ series, falling }) {
           <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} className="chart-cursor" />
           <circle cx={x(hover)} cy={y(series[hover].value)} r="4.5" className="chart-dot" />
           <text
-            x={Math.min(Math.max(x(hover), PAD.left + 50), W - PAD.right - 50)}
+            x={Math.min(Math.max(x(hover), PAD.left + 70), W - PAD.right - 70)}
             y={PAD.top + 4}
             textAnchor="middle"
             className="chart-tip"
           >
-            {series[hover].label}: {eur0(series[hover].value)}
+            {dateLabel(series[hover].date)}: {format(series[hover].value)}
           </text>
         </g>
       )}

@@ -13,14 +13,20 @@ export function unitProfit(buy, { price, delivery, commission, vat, ads }) {
   return { parts, costs, profit, margin: (profit / price) * 100 };
 }
 
+export function rankOffers(items, econ) {
+  return (items || [])
+    .map((s) => ({ s, u: unitProfit(s.price, econ) }))
+    .filter((o) => o.u)
+    .sort((a, b) => b.u.profit - a.u.profit);
+}
+
 // Какие расходы пользователь ещё не указал: без них прибыль завышена.
 export function missingCosts({ commission, vat, ads }) {
   return [!commission && 'комиссия площадки', !vat && 'НДС', !ads && 'реклама'].filter(Boolean);
 }
 
-// Цена продажи по умолчанию: медиана площадки, если есть, иначе её средний чек, иначе цена по нише.
+// Цена продажи по умолчанию: живая медиана площадки, если она есть, иначе демо-цена ниши.
 export function platformPrice(platform, suppliers) {
-  if (platform?.median != null) return { value: platform.median, source: 'live' };
-  if (platform?.avgCheck != null) return { value: platform.avgCheck, source: platform.fields?.avgCheck };
-  return { value: suppliers?.sellPrice ?? null, source: suppliers?.sellPriceSource };
+  if (platform?.market?.median != null) return { value: platform.market.median, source: 'live' };
+  return { value: suppliers?.sellPrice ?? null, source: 'demo' };
 }

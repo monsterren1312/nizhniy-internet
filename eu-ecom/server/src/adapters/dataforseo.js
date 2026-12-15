@@ -1,5 +1,5 @@
 // DataForSEO: объём поисковых запросов Google Ads.
-// Германия (location_code 2276), язык de. Один запрос на все ключевые слова сразу,
+// Страна и язык приходят из regions.js. Один запрос на все ключевые слова сразу,
 // результат кэшируется на 24 часа, чтобы не тратить деньги на балансе.
 
 import { cached, DAY } from '../cache.js';
@@ -10,14 +10,14 @@ export function dfsConfigured() {
   return Boolean(process.env.DFS_LOGIN && process.env.DFS_PASSWORD);
 }
 
-export async function searchVolume(keywords) {
+export async function searchVolume(keywords, location, language) {
   const list = [...new Set(keywords.map((k) => k.toLowerCase().trim()))].sort();
-  return cached(`dfs:${list.join('|')}`, DAY, async () => {
+  return cached(`dfs:${location}:${list.join('|')}`, DAY, async () => {
     const basic = Buffer.from(`${process.env.DFS_LOGIN}:${process.env.DFS_PASSWORD}`).toString('base64');
     const res = await fetch(`${BASE()}/v3/keywords_data/google_ads/search_volume/live`, {
       method: 'POST',
       headers: { Authorization: `Basic ${basic}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify([{ keywords: list, location_code: 2276, language_code: 'de' }]),
+      body: JSON.stringify([{ keywords: list, location_code: location, language_code: language }]),
     });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || j.status_code !== 20000) {

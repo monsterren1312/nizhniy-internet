@@ -18,8 +18,8 @@ function sign(params, secret) {
   return crypto.createHmac('sha256', secret).update(base, 'utf8').digest('hex').toUpperCase();
 }
 
-export async function aliexpressProducts(queryEn) {
-  return cached(`ae:${queryEn}`, 6 * HOUR, async () => {
+export async function aliexpressProducts(queryEn, country, countryName) {
+  return cached(`ae:${country}:${queryEn}`, 6 * HOUR, async () => {
     const params = {
       app_key: process.env.ALIEXPRESS_APP_KEY,
       method: 'aliexpress.affiliate.product.query',
@@ -28,7 +28,7 @@ export async function aliexpressProducts(queryEn) {
       keywords: queryEn,
       target_currency: 'EUR',
       target_language: 'EN',
-      ship_to_country: 'DE',
+      ship_to_country: country,
       page_size: '6',
       page_no: '1',
     };
@@ -58,7 +58,7 @@ export async function aliexpressProducts(queryEn) {
       delivery: null,
       source: 'live',
       url: p.promotion_link || p.product_detail_url || null,
-      note: 'Цена со скидкой для доставки в Германию. Срок доставки смотрите на странице товара.',
+      note: `Цена со скидкой, страна доставки: ${countryName}. Срок смотрите на странице товара.`,
     }));
   });
 }

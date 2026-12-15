@@ -4,10 +4,14 @@ import express from 'express';
 import cors from 'cors';
 
 import * as demo from '../ecom/src/mockData.js';
-import { nicheConfig, NICHE_CONFIG } from './src/nicheConfig.js';
+import { nicheConfig, NICHE_IDS } from './src/nicheConfig.js';
+import { REGIONS, regionId, periodDays } from './src/regions.js';
+import { demand, preload, wikimediaError } from './src/adapters/wikimedia.js';
+import { onlineBuyers, onlineRetail } from './src/adapters/eurostat.js';
+import { rates } from './src/adapters/ecb.js';
 import { ebayConfigured, ebaySearch } from './src/adapters/ebay.js';
 import { dfsConfigured, searchVolume, growth3m } from './src/adapters/dataforseo.js';
-import { amazonConfigured, getAmazonMarket } from './src/adapters/amazon.js';
+import { amazonConfigured } from './src/adapters/amazon.js';
 import { cjConfigured, cjProducts } from './src/adapters/cj.js';
 import { aliexpressConfigured, aliexpressProducts } from './src/adapters/aliexpress.js';
 import { alibabaConfigured } from './src/adapters/alibaba.js';
@@ -23,7 +27,19 @@ const wrap = (fn) => (req, res) =>
     res.status(500).json({ error: err.message });
   });
 
-const log = (where, err) => console.warn(`[${where}] ${err.message}`);
+// Источник упал — остальное всё равно показываем, а ошибку отдаём на страницу.
+async function attempt(promise, errors) {
+  try {
+    return await promise;
+  } catch (err) {
+    console.warn(err.message);
+    if (!errors.includes(err.message)) errors.push(err.message);
+    return null;
+  }
+}
+
+const nicheName = (id) => demo.NICHES.find((n) => n.id === id).name;
+const buyersOf = (buyers, cfg, region) => buyers?.groups[cfg.eurostat]?.[region] || null;
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
@@ -38,161 +54,143 @@ app.get('/api/status', (_req, res) =>
   })
 );
 
-// Статистика магазина: магазин пока не подключён, поэтому всегда демо.
-app.get('/api/stats', (req, res) => res.json(demo.stats(String(req.query.period || 'week'))));
+// Запросы Google по всем нишам страны (если есть ключи DataForSEO).
+async function googleByNiche(region) {
+  const { dfs, lang } = REGIONS[region];
+  const rows = await searchVolume(NICHE_IDS.flatMap((id) => nicheConfig(id).keywords[lang]), dfs, lang);
+  const byWord = new Map(rows.map((r) => [r.keyword.toLowerCase(), r]));
+  return Object.fromEntries(
+    NICHE_IDS.map((id) => {
+      const found = nicheConfig(id).keywords[lang].map((k) => byWord.get(k.toLowerCase())).filter((r) => r?.volume != null);
+      if (!found.length) return [id, null];
+      return [id, { volume: found.reduce((s, r) => s + r.volume, 0), growth: growth3m(found.map((r) => r.monthly)), keywords: found.map((r) => ({ keyword: r.keyword, volume: r.volume })) }];
+    })
+  );
+}
 
-// 1. eBay
+// Рынок одной страны: интерес к каждой нише, онлайн-покупатели, оборот онлайн-торговли.
 app.get(
-  '/api/ebay/search',
+  '/api/market',
   wrap(async (req, res) => {
-    if (!ebayConfigured()) {
-      return res.status(503).json({ error: 'Ключи eBay не заданы в server/.env (EBAY_CLIENT_ID, EBAY_CLIENT_SECRET)' });
-    }
-    const q = String(req.query.q || '').trim();
-    if (!q) return res.status(400).json({ error: 'Нужен параметр q' });
-    res.json(await ebaySearch(q));
+    const region = regionId(req.query.region);
+    const period = periodDays(req.query.period);
+    const { name, lang, vat } = REGIONS[region];
+    const errors = [];
+    preload(lang, NICHE_IDS.flatMap((id) => nicheConfig(id).topics[lang]), true);
+    const [buyers, retail, fx, google] = await Promise.all([
+      attempt(onlineBuyers(), errors),
+      attempt(onlineRetail(), errors),
+      attempt(rates(), errors),
+      dfsConfigured() ? attempt(googleByNiche(region), errors) : null,
+    ]);
+    const demands = NICHE_IDS.map((id) => demand(lang, nicheConfig(id).topics[lang], period));
+    if (wikimediaError()) errors.push(wikimediaError());
+    res.json({
+      region: { id: region, name, lang, vat },
+      period,
+      niches: NICHE_IDS.map((id, i) => {
+        const cfg = nicheConfig(id);
+        return { id, name: nicheName(id), demand: demands[i], buyers: buyersOf(buyers, cfg, region), buyersGroup: cfg.eurostatName, google: google?.[id] || null };
+      }),
+      retail: retail?.regions[region] || null,
+      rates: fx && { date: fx.date, perEur: fx.perEur },
+      checkedAt: new Date().toISOString(),
+      errors,
+    });
   })
 );
 
-// 2. Ниши: объём и рост из DataForSEO, маржа пока только демо.
+// Одна ниша во всех странах.
 app.get(
-  '/api/niches',
-  wrap(async (_req, res) => {
-    const base = demo.niches();
-    if (!dfsConfigured()) return res.json(base);
-    try {
-      const all = Object.values(NICHE_CONFIG).flatMap((c) => c.keywordsDe);
-      const rows = await searchVolume(all);
-      const byKw = new Map(rows.map((r) => [r.keyword.toLowerCase(), r]));
-      const items = base.items.map((n) => {
-        const cfg = nicheConfig(n.id);
-        const found = cfg.keywordsDe.map((k) => byKw.get(k.toLowerCase())).filter(Boolean);
-        if (!found.length) return n;
-        const g = growth3m(found.map((r) => r.monthly));
+  '/api/regions',
+  wrap(async (req, res) => {
+    const cfg = nicheConfig(req.query.niche);
+    const period = periodDays(req.query.period);
+    const errors = [];
+    const ids = Object.keys(REGIONS);
+    for (const r of Object.values(REGIONS)) preload(r.lang, cfg.topics[r.lang], false);
+    const [buyers, retail] = await Promise.all([
+      attempt(onlineBuyers(), errors),
+      attempt(onlineRetail(), errors),
+    ]);
+    const demands = ids.map((id) => demand(REGIONS[id].lang, cfg.topics[REGIONS[id].lang], period));
+    res.json({
+      nicheId: cfg.id,
+      period,
+      buyersGroup: cfg.eurostatName,
+      items: ids.map((id, i) => {
+        const r = retail?.regions[id];
         return {
-          ...n,
-          volume: found.reduce((s, r) => s + (r.volume || 0), 0),
-          growth: g ?? n.growth,
-          keywords: found.map((r) => ({ keyword: r.keyword, volume: r.volume })),
-          sources: { volume: 'live', growth: g == null ? 'demo' : 'live', margin: 'demo' },
+          id,
+          name: REGIONS[id].name,
+          vat: REGIONS[id].vat,
+          pending: Boolean(demands[i]?.pending),
+          growth: demands[i]?.growth,
+          growthYear: demands[i]?.growthYear,
+          buyers: buyersOf(buyers, cfg, id),
+          retail: r ? { month: r.month, value: r.value, growthYear: r.growthYear } : null,
         };
-      });
-      res.json({ source: 'mixed', items, note: 'Маржа ниши пока демо: для неё нет источника.' });
-    } catch (err) {
-      log('niches', err);
-      res.json({ ...base, errors: [err.message] });
-    }
+      }),
+      errors,
+    });
   })
 );
 
-// 3. Где продаётся: eBay живой (если есть ключи), Amazon — заглушка, Google Shopping — демо.
+// Площадки страны. Цены и число объявлений есть только у eBay и только с ключами, остальное не выдумываем.
 app.get(
   '/api/platforms',
   wrap(async (req, res) => {
-    const cfg = nicheConfig(String(req.query.niche || ''));
-    const data = demo.platforms(cfg.id);
+    const region = regionId(req.query.region);
+    const cfg = nicheConfig(req.query.niche);
+    const { platforms, ebay, lang } = REGIONS[region];
+    const word = cfg.keywords[lang][0];
     const errors = [];
-
-    if (ebayConfigured()) {
-      try {
-        const e = await ebaySearch(cfg.ebayQuery);
-        data.items = data.items.map((p) =>
-          p.id !== 'ebay'
-            ? p
-            : {
-                ...p,
-                source: 'mixed',
-                listings: e.totalListings,
-                avgCheck: e.avgPrice,
-                median: e.medianPrice,
-                top: e.top,
-                fields: { share: 'demo', avgCheck: 'live', listings: 'live' },
-                note: `Запрос «${e.query}». ${e.note} Выборка: ${e.sampleSize}.`,
-              }
-        );
-      } catch (err) {
-        log('platforms/ebay', err);
-        errors.push(err.message);
-      }
-    }
-
-    try {
-      const a = await getAmazonMarket(cfg); // пока всегда null — см. adapters/amazon.js
-      if (a) {
-        data.items = data.items.map((p) =>
-          p.id === 'amazon' ? { ...p, source: 'mixed', avgCheck: a.avgPrice, fields: { ...p.fields, avgCheck: 'live' } } : p
-        );
-      }
-    } catch (err) {
-      log('platforms/amazon', err);
-      errors.push(err.message);
-    }
-
-    data.source = data.items.some((p) => p.source !== 'demo') ? 'mixed' : 'demo';
-    if (errors.length) data.errors = errors;
-    res.json(data);
+    const e = ebayConfigured() && ebay ? await attempt(ebaySearch(word, ebay), errors) : null;
+    res.json({
+      regionId: region,
+      nicheId: cfg.id,
+      query: word,
+      items: platforms.map((p) => ({
+        id: p.id,
+        name: p.name,
+        url: p.search(word),
+        market:
+          p.id === 'ebay' && e
+            ? { median: e.medianPrice, avg: e.avgPrice, listings: e.totalListings, sampleSize: e.sampleSize, top: e.top, note: e.note, fetchedAt: e.fetchedAt }
+            : null,
+      })),
+      errors,
+    });
   })
 );
 
-// 4. Поставщики: CJ и AliExpress живые при наличии ключей, остальное демо.
+// Поставщики: CJ и AliExpress живые при наличии ключей, остальное демо.
 app.get(
   '/api/suppliers',
   wrap(async (req, res) => {
-    const cfg = nicheConfig(String(req.query.niche || ''));
+    const region = regionId(req.query.region);
+    const cfg = nicheConfig(req.query.niche);
     const data = demo.suppliers(cfg.id);
     const errors = [];
-
-    if (ebayConfigured()) {
-      try {
-        const e = await ebaySearch(cfg.ebayQuery);
-        if (e.medianPrice) {
-          data.sellPrice = e.medianPrice;
-          data.sellPriceSource = 'live';
-        }
-      } catch (err) {
-        log('suppliers/ebay', err);
-        errors.push(err.message);
-      }
-    }
-
-    const live = [];
-    const replace = new Set();
     const sources = [
-      ['CJ Dropshipping', cjConfigured, cjProducts],
-      ['AliExpress', aliexpressConfigured, aliexpressProducts],
-    ];
-    for (const [platform, isOn, fetcher] of sources) {
-      if (!isOn()) continue;
-      try {
-        const list = await fetcher(cfg.queryEn);
-        if (list.length) {
-          live.push(...list);
-          replace.add(platform);
-        }
-      } catch (err) {
-        log(`suppliers/${platform}`, err);
-        errors.push(err.message);
-      }
-    }
-
-    data.items = [...live, ...data.items.filter((s) => !replace.has(s.platform))];
-    data.source = live.length || data.sellPriceSource === 'live' ? 'mixed' : 'demo';
-    if (errors.length) data.errors = errors;
-    res.json(data);
+      ['CJ Dropshipping', cjConfigured, () => cjProducts(cfg.queryEn)],
+      ['AliExpress', aliexpressConfigured, () => aliexpressProducts(cfg.queryEn, region, REGIONS[region].name)],
+    ].filter(([, on]) => on());
+    const lists = await Promise.all(sources.map(([, , fetcher]) => attempt(fetcher(), errors)));
+    const replaced = new Set(sources.filter((_, i) => lists[i]?.length).map(([name]) => name));
+    data.items = [...lists.flatMap((l) => l || []), ...data.items.filter((s) => !replaced.has(s.platform))];
+    res.json({ ...data, regionId: region, source: replaced.size ? 'mixed' : 'demo', errors });
   })
 );
 
 const port = Number(process.env.PORT) || 3001;
 app.listen(port, () => {
+  // Заранее собираем историю по всем странам, чтобы потом переключаться без ожидания.
+  for (const r of Object.values(REGIONS)) preload(r.lang, NICHE_IDS.flatMap((id) => nicheConfig(id).topics[r.lang]), false);
   console.log(`Сервер: http://localhost:${port}`);
-  const on = Object.entries({
-    eBay: ebayConfigured(),
-    DataForSEO: dfsConfigured(),
-    Amazon: amazonConfigured(),
-    CJ: cjConfigured(),
-    AliExpress: aliexpressConfigured(),
-  })
-    .map(([k, v]) => `${k}: ${v ? 'ключи есть' : 'демо'}`)
+  console.log('Без ключей: Wikimedia, Евростат, курсы ЕЦБ');
+  const on = Object.entries({ eBay: ebayConfigured(), DataForSEO: dfsConfigured(), CJ: cjConfigured(), AliExpress: aliexpressConfigured() })
+    .map(([k, v]) => `${k}: ${v ? 'ключи есть' : 'нет ключей'}`)
     .join(', ');
   console.log(on);
 });

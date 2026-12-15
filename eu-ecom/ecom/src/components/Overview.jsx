@@ -1,59 +1,93 @@
-import { int, eur, eur0, pct, signedPct, combineSources } from '../format.js';
-import { missingCosts, unitProfit } from '../economics.js';
+import { eur, int, pct, signedPct } from '../format.js';
+import { missingCosts, rankOffers } from '../economics.js';
+import { PERIODS, REGION_INFO } from '../regions.js';
 import SourceBadge from './SourceBadge.jsx';
-import RevenueChart from './RevenueChart.jsx';
-import { CostBar, CountUp, Icon, Ring, tone } from './Visuals.jsx';
+import LineChart from './LineChart.jsx';
+import { CostBar, CountUp, Growth, Icon, Ring, Wait, money, tone } from './Visuals.jsx';
 
-const money = (x) => (x == null ? '—' : `${x < 0 ? '−' : ''}${eur(Math.abs(x))}`);
-
-export default function Overview({ niches, niche, onNiche, nicheName, platforms, platform, platformId, onPlatform, suppliers, econ, stats, onSupplier }) {
-  const offers = (suppliers?.items || [])
-    .map((s) => ({ s, u: unitProfit(s.price, econ) }))
-    .filter((o) => o.u)
-    .sort((a, b) => b.u.profit - a.u.profit);
+export default function Overview({ region, niche, nicheName, period, market, niches, regions, platform, suppliers, econ, priceSource, failed, onNiche, onRegion, onSupplier }) {
+  const offers = rankOffers(suppliers?.items, econ);
   const best = offers[0];
   const missing = missingCosts(econ);
-  const revenue = stats?.cards?.find((c) => c.key === 'revenue');
-  const source = combineSources([
-    ...(niches?.items || []).flatMap((n) => Object.values(n.sources || {})),
-    ...(platforms?.items || []).flatMap((p) => Object.values(p.fields || {})),
-    ...(suppliers?.items || []).map((s) => s.source),
-  ]);
+  const demand = market?.niches.find((n) => n.id === niche)?.demand;
+  const prev = PERIODS.find((p) => p.days === period).prev;
 
   return (
     <section className="block">
       <div className="block-head">
-        <h1>Что продавать в Германии</h1>
-        <div className="head-right small">
-          <SourceBadge source={source} />
-          <a href="#niches">Сравнить ниши</a>
-        </div>
+        <h1>Что продавать {REGION_INFO[region].where}</h1>
+        <a className="small" href="#niches">
+          Сравнить ниши
+        </a>
       </div>
 
+      {!market && <Wait failed={failed} />}
+      {market && !niches.length && <p className="muted">Под выбранный тренд сейчас не подходит ни одна ниша.</p>}
       <div className="niche-tiles">
-        {(niches?.items || []).map((n) => (
-          <button key={n.id} className={`card tile glow-${tone(n.growth)}`} aria-pressed={n.id === niche} onClick={() => onNiche(n.id)}>
+        {niches.map((n) => (
+          <button key={n.id} className={`card tile glow-${tone(n.demand?.growth)}`} aria-pressed={n.id === niche} onClick={() => onNiche(n.id)}>
             <span className="tile-top">
               <Icon name={n.id} />
-              <span className={`tile-growth ${tone(n.growth)}`}>{signedPct(n.growth)}</span>
+              <span className="tile-growth">
+                <Growth demand={n.demand} format={signedPct} />
+              </span>
             </span>
             <span className="tile-name">{n.name}</span>
-            <span className="muted small">{int(n.volume)} запросов в месяц</span>
+            <span className="muted small">{n.buyers ? `${pct(n.buyers.value)} жителей покупают онлайн` : 'нет данных о покупателях'}</span>
           </button>
         ))}
       </div>
 
       <div className="bento">
+        <div className="card">
+          <div className="card-head">
+            <h2>Интерес: {nicheName}</h2>
+            <a href="#stats">Подробнее</a>
+          </div>
+          {demand?.series ? (
+            <>
+              <div className="stat-value">
+                <Growth demand={demand} format={signedPct} />
+              </div>
+              <p className="muted small">
+                {prev}, в среднем {int(demand.perDay)} просмотров в день
+              </p>
+              <LineChart series={demand.series} falling={demand.growth < 0} format={int} label={`Интерес к нише «${nicheName}»`} />
+            </>
+          ) : (
+            <Growth demand={demand} format={signedPct} />
+          )}
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <h2>Где это покупают онлайн</h2>
+            <a href="#stats">Сравнить</a>
+          </div>
+          <div className="rings">
+            {(regions?.items || []).map((r) => (
+              <button key={r.id} className="ring-btn" aria-pressed={r.id === region} onClick={() => onRegion(r.id)}>
+                <Ring value={r.buyers?.value}>{r.buyers ? `${Math.round(r.buyers.value)}%` : '—'}</Ring>
+                <b>{r.name}</b>
+              </button>
+            ))}
+          </div>
+          {regions && <p className="muted small">Доля жителей, которые купили онлайн за 3 месяца: {regions.buyersGroup}. Евростат, {regions.items[0].buyers?.year}.</p>}
+        </div>
+
         <div className={`card hero glow-${tone(best?.u.profit)}`}>
           {best ? (
             <>
-              <div className="muted">Самый прибыльный товар</div>
+              <div className="card-head hero-head">
+                <span className="muted">Самый прибыльный товар</span>
+                <SourceBadge source={best.s.source === 'live' && priceSource !== 'demo' ? 'live' : best.s.source === 'live' || priceSource === 'live' ? 'mixed' : 'demo'} />
+              </div>
               <h2>{best.s.title}</h2>
               <div className={`hero-value ${tone(best.u.profit)}`}>
                 <CountUp value={best.u.profit} format={money} />
               </div>
               <div className="muted">
-                с одной продажи на {platform.name} за {eur(econ.price)}
+                с одной продажи на {platform?.name} за {eur(econ.price)}
               </div>
               <CostBar unit={best.u} price={econ.price} format={eur} />
               {missing.length > 0 && <p className="warn">Пока не учтены: {missing.join(', ')}.</p>}
@@ -62,25 +96,8 @@ export default function Overview({ niches, niche, onNiche, nicheName, platforms,
               </button>
             </>
           ) : (
-            <div className="muted">{suppliers && platforms ? 'Нет предложений с ценой' : 'Загружаю…'}</div>
+            <Wait failed={failed} />
           )}
-        </div>
-
-        <div className="card">
-          <div className="card-head">
-            <h2>Где продавать</h2>
-            <a href="#platforms">Подробнее</a>
-          </div>
-          <div className="rings">
-            {(platforms?.items || []).map((p) => (
-              <button key={p.id} className="ring-btn" aria-pressed={p.id === platformId} onClick={() => onPlatform(p.id)}>
-                <Ring value={p.share}>{pct(p.share)}</Ring>
-                <b>{p.name}</b>
-                <span className="muted small">чек {eur0(p.avgCheck)}</span>
-              </button>
-            ))}
-          </div>
-          <p className="muted small">Кольцо показывает долю рынка. Нажмите, чтобы посчитать прибыль на площадке.</p>
         </div>
 
         <div className="card">
@@ -99,23 +116,7 @@ export default function Overview({ niches, niche, onNiche, nicheName, platforms,
               </button>
             ))}
           </div>
-        </div>
-
-        <div className="card">
-          <div className="card-head">
-            <h2>Ваш магазин</h2>
-            <a href="#stats">Подробнее</a>
-          </div>
-          {revenue && (
-            <>
-              <div className="stat-value">{eur0(revenue.value)}</div>
-              <div className="small">
-                <span className={tone(revenue.change)}>{signedPct(revenue.change)}</span>{' '}
-                <span className="muted">выручка к прошлому периоду, пример</span>
-              </div>
-            </>
-          )}
-          <RevenueChart series={stats?.series} falling={revenue?.change < 0} />
+          {suppliers && <SourceBadge source={suppliers.source} />}
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { eur } from '../format.js';
 
 const PATHS = {
   overview: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z',
@@ -22,6 +23,7 @@ export function Icon({ name }) {
   );
 }
 
+export const money = (x) => (x == null ? '—' : `${x < 0 ? '−' : ''}${eur(Math.abs(x))}`);
 export const tone = (x) => (x > 0 ? 'up' : x < 0 ? 'down' : '');
 
 // Число плавно переходит к новому значению.
@@ -102,4 +104,31 @@ export function CostBar({ unit, price, format }) {
       </ul>
     </>
   );
+}
+
+export function Select({ label, value, onChange, options }) {
+  return (
+    <label className="filter">
+      <span>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map(([v, text]) => (
+          <option key={v} value={v}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+// Рост с подписью. Пока история грузится, честно показываем, сколько уже есть.
+export function Growth({ demand, field = 'growth', format }) {
+  if (demand?.pending) return <span className="muted loading-text">{demand.loaded == null ? 'загрузка' : `загрузка ${demand.loaded}/${demand.total}`}</span>;
+  if (demand && demand[field] === null) return <span className="muted loading-text">мало данных</span>;
+  if (demand?.[field] == null) return <span className="muted">—</span>;
+  return <span className={tone(demand[field])}>{format(demand[field])}</span>;
+}
+
+export function Wait({ failed }) {
+  return <p className="muted">{failed ? 'Сервер не отвечает. Запустите его командой npm start в папке eu-ecom.' : 'Загружаю…'}</p>;
 }
