@@ -1,29 +1,26 @@
 import { useMemo, useState } from 'react';
-import SourceBadge from './SourceBadge.jsx';
+import SourceBadge, { DemoMark } from './SourceBadge.jsx';
 import { int, eur, pct, combineSources } from '../format.js';
-import { DELIVERY_COST } from '../api.js';
+import { unitProfit } from '../economics.js';
 
-function margin(sell, buy) {
-  if (!sell || buy == null) return null;
-  return ((sell - buy - DELIVERY_COST) / sell) * 100;
-}
-
-export default function Suppliers({ data, nicheName, loading }) {
+export default function Suppliers({ data, nicheName, platform, econ, priceSource, onSelect }) {
   const [country, setCountry] = useState('all');
   const items = data?.items || [];
   const countries = useMemo(() => [...new Set(items.map((s) => s.country))].sort((a, b) => a.localeCompare(b, 'ru')), [items]);
   const shown = country === 'all' || !countries.includes(country) ? items : items.filter((s) => s.country === country);
   const blockSource = combineSources([...items.map((s) => s.source), data?.sellPriceSource]);
-  const sell = data?.sellPrice;
+
+  if (!data || !platform) return <p className="muted">Загружаю…</p>;
 
   return (
     <section className="block">
       <div className="block-head">
         <div>
-          <h2>Где заказать у поставщика: {nicheName}</h2>
+          <h1>Поставщики</h1>
           <p className="muted">
-            Маржа = (цена продажи − закупка − {DELIVERY_COST} € доставка) / цена продажи. Цена продажи: {eur(sell)}{' '}
-            <SourceBadge small source={data?.sellPriceSource} />
+            {nicheName}. Прибыль при продаже на {platform.name} за {eur(econ.price)}
+            <DemoMark source={priceSource === 'custom' ? 'live' : priceSource} block={blockSource} />
+            . <a href="#profit">Изменить расходы</a>
           </p>
         </div>
         <div className="head-right">
@@ -43,42 +40,64 @@ export default function Suppliers({ data, nicheName, loading }) {
       </div>
       {data?.errors?.length > 0 && <p className="warn">{data.errors.join(' · ')}</p>}
 
-      <div className={`grid grid-suppliers${loading ? ' is-loading' : ''}`}>
-        {shown.map((s) => {
-          const m = margin(sell, s.price);
-          return (
-            <div key={s.id} className="glass card supplier">
-              <div className="supplier-top">
-                <span className="chip">{s.platform}</span>
-                <SourceBadge small source={s.source} />
-              </div>
-              <div className="niche-name">
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noreferrer">
-                    {s.title}
-                  </a>
-                ) : (
-                  s.title
-                )}
-              </div>
-              <div className="muted small">
-                {s.supplier} · {s.country}
-              </div>
-              {s.noApi && <div className="note warn-soft">Нет открытого API, данные только демо</div>}
-              {s.note && <div className="note muted">{s.note}</div>}
-              <dl className="kv">
-                <dt>Цена закупки</dt>
-                <dd>{eur(s.price)}</dd>
-                <dt>Минимальный заказ</dt>
-                <dd>{s.moq == null ? 'уточняйте' : `${int(s.moq)} шт.`}</dd>
-                <dt>Срок доставки</dt>
-                <dd>{s.delivery || 'уточняйте'}</dd>
-                <dt>Примерная маржа</dt>
-                <dd className={m > 0 ? 'up' : m < 0 ? 'down' : ''}>{pct(m)}</dd>
-              </dl>
-            </div>
-          );
-        })}
+      <div className="card card-table">
+        <table className="table suppliers">
+          <thead>
+            <tr>
+              <th scope="col">Товар</th>
+              <th scope="col">Где закупать</th>
+              <th scope="col" className="num">Закупка</th>
+              <th scope="col" className="num">Мин. заказ</th>
+              <th scope="col" className="num">Доставка</th>
+              <th scope="col" className="num">Прибыль</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((s) => {
+              const u = unitProfit(s.price, econ);
+              return (
+                <tr key={s.id}>
+                  <td className="cell-main">
+                    <div className="item-name">
+                      {s.url ? (
+                        <a href={s.url} target="_blank" rel="noreferrer">
+                          {s.title}
+                        </a>
+                      ) : (
+                        s.title
+                      )}{' '}
+                      <DemoMark source={s.source} block={blockSource} />
+                    </div>
+                    <div className="muted small">
+                      {s.supplier}, {s.country}
+                    </div>
+                    {s.note && <div className="muted small">{s.note}</div>}
+                  </td>
+                  <td data-label="Где закупать">
+                    <div>
+                      {s.platform}
+                      {s.noApi && <div className="muted small">нет открытого API</div>}
+                    </div>
+                  </td>
+                  <td className="num" data-label="Закупка">{eur(s.price)}</td>
+                  <td className="num" data-label="Мин. заказ">{s.moq == null ? 'уточняйте' : `${int(s.moq)} шт.`}</td>
+                  <td className="num" data-label="Доставка">{s.delivery || 'уточняйте'}</td>
+                  <td className="num" data-label="Прибыль">
+                    {u ? (
+                      <button className={`link-btn ${u.profit < 0 ? 'down' : 'up'}`} onClick={() => onSelect(s.id)}>
+                        {u.profit < 0 ? '−' : ''}
+                        {eur(Math.abs(u.profit))}
+                      </button>
+                    ) : (
+                      '—'
+                    )}
+                    {u && <div className="muted small">маржа {pct(u.margin)}</div>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </section>
   );

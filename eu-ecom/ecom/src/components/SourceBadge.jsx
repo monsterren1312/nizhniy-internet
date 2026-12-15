@@ -4,12 +4,14 @@ const LABELS = {
   demo: 'демо-данные',
 };
 
-export default function SourceBadge({ source = 'demo', title, small }) {
+// Одна пометка на блок.
+export default function SourceBadge({ source = 'demo' }) {
   const key = LABELS[source] ? source : 'demo';
-  return (
-    <span className={`badge badge-${key}${small ? ' badge-small' : ''}`} title={title}>
-      <span className="badge-dot" />
-      {LABELS[key]}
-    </span>
-  );
+  return <span className={`badge badge-${key}`}>{LABELS[key]}</span>;
+}
+
+// Пометка у отдельной цифры нужна, только если в блоке смешаны живые и демо-данные.
+export function DemoMark({ source, block }) {
+  if (block !== 'mixed' || source === 'live') return null;
+  return <span className="demo-mark">демо</span>;
 }

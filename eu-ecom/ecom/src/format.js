@@ -4,8 +4,8 @@ const nf2 = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFr
 
 export const int = (x) => (x == null ? '—' : nf0.format(x));
 export const dec = (x) => (x == null ? '—' : nf1.format(x));
-export const eur = (x) => (x == null ? '—' : `${nf2.format(x)} €`);
-export const eur0 = (x) => (x == null ? '—' : `${nf0.format(x)} €`);
+export const eur = (x) => (x == null ? '—' : `${nf2.format(x)} €`);
+export const eur0 = (x) => (x == null ? '—' : `${nf0.format(x)} €`);
 export const pct = (x) => (x == null ? '—' : `${nf1.format(x)}%`);
 export const signedPct = (x) => (x == null ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf1.format(Math.abs(x))}%`);
 

@@ -19,7 +19,7 @@ export default function StatsPanel({ period, onPeriod, data, loading }) {
     <section className="block">
       <div className="block-head">
         <div>
-          <h2>Статистика магазина</h2>
+          <h1>Ваш магазин</h1>
           {data?.note && <p className="muted">{data.note}</p>}
         </div>
         <div className="head-right">
@@ -30,7 +30,7 @@ export default function StatsPanel({ period, onPeriod, data, loading }) {
                 key={p.id}
                 role="tab"
                 aria-selected={period === p.id}
-                className={`glass-btn${period === p.id ? ' active' : ''}`}
+                className={`seg-btn${period === p.id ? ' active' : ''}`}
                 onClick={() => onPeriod(p.id)}
               >
                 {p.label}
@@ -40,21 +40,23 @@ export default function StatsPanel({ period, onPeriod, data, loading }) {
         </div>
       </div>
 
-      <div className={`grid grid-stats${loading ? ' is-loading' : ''}`}>
-        {(data?.cards || []).map((c) => (
-          <div key={c.key} className="glass card stat">
-            <div className="muted">{c.label}</div>
-            <div className="stat-value">{fmt(c)}</div>
-            <div className={`delta ${c.change > 0 ? 'up' : c.change < 0 ? 'down' : ''}`}>
-              {signedPct(c.change)} <span className="muted">к прошлому периоду</span>
+      <div className={`card store${loading ? ' is-loading' : ''}`}>
+        <div className="stats">
+          {(data?.cards || []).map((c) => (
+            <div key={c.key} className="stat">
+              <div className="muted small">{c.label}</div>
+              <div className="stat-value">{fmt(c)}</div>
+              <div className="small">
+                <span className={c.change > 0 ? 'up' : c.change < 0 ? 'down' : ''}>{signedPct(c.change)}</span>{' '}
+                <span className="muted">к прошлому периоду</span>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="glass card chart-card">
-        <div className="muted">Выручка, €</div>
-        <RevenueChart series={data?.series} />
+          ))}
+        </div>
+        <div className="chart-wrap">
+          <div className="muted small">Выручка, €</div>
+          <RevenueChart series={data?.series} falling={data?.cards?.find((c) => c.key === 'revenue')?.change < 0} />
+        </div>
       </div>
     </section>
   );
