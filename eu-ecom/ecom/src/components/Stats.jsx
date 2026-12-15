@@ -1,11 +1,12 @@
 import { dec, int, pct, signedPct } from '../format.js';
 import { PERIODS, REGION_INFO } from '../regions.js';
 import LineChart from './LineChart.jsx';
-import { Growth, Wait, tone } from './Visuals.jsx';
+import { monthName } from '../recommend.js';
+import { Growth, SubChips, Wait, tone } from './Visuals.jsx';
 
 const month = (d) => new Date(`${d}-01`).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export default function Stats({ region, niche, nicheName, period, market, regions, failed, onRegion }) {
+export default function Stats({ region, niche, nicheName, period, market, regions, failed, onRegion, onNiche }) {
   if (!market) return <Wait failed={failed} />;
   const { demand, buyers, buyersGroup, google } = market.niches.find((n) => n.id === niche);
   const { retail } = market;
@@ -20,6 +21,8 @@ export default function Stats({ region, niche, nicheName, period, market, region
           <p className="muted">Рынок {REGION_INFO[region].where}</p>
         </div>
       </div>
+
+      <SubChips niche={niche} market={market} onNiche={onNiche} />
 
       <div className="card store">
         <div className="stats">
@@ -44,6 +47,18 @@ export default function Stats({ region, niche, nicheName, period, market, region
               {delta != null && <span className={tone(delta)}>{`${delta > 0 ? '+' : delta < 0 ? '−' : ''}${dec(Math.abs(delta))} п. п.`}</span>} <span className="muted">за год, {buyers?.year}</span>
             </div>
           </div>
+          <div>
+            <div className="muted small">Ближайшие 2 месяца</div>
+            <div className="stat-value">
+              <Growth demand={demand} field="next" format={signedPct} />
+            </div>
+            <div className="muted small">если повторится прошлый год</div>
+          </div>
+          <div>
+            <div className="muted small">Сильный месяц</div>
+            <div className="stat-value">{demand?.peak ? monthName(demand.peak) : '—'}</div>
+            <div className="muted small">{demand?.seasonal == null ? '' : demand.seasonal ? 'сезонный спрос' : 'ровно круглый год'}</div>
+          </div>
           {google ? (
             <div>
               <div className="muted small">Запросов в Google</div>
@@ -62,7 +77,7 @@ export default function Stats({ region, niche, nicheName, period, market, region
         </div>
         {demand?.series && <LineChart series={demand.series} falling={demand.growth < 0} format={int} label={`Интерес к нише «${nicheName}»`} />}
         <p className="muted small">
-          График: просмотры статей Википедии по теме, среднее за 7 дней, с поправкой на общую посещаемость Википедии. Это интерес, а не продажи. Покупатели: опрос Евростата, {buyersGroup}.
+          График: просмотры статей Википедии по теме, среднее за 7 дней, с поправкой на общую посещаемость Википедии и без разовых всплесков. Это интерес, а не продажи. Покупатели: опрос Евростата, {buyersGroup}.
         </p>
       </div>
 

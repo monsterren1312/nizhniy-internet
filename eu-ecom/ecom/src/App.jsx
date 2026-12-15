@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { getMarket, getRegions, getPlatforms, getSuppliers, getStatus, DELIVERY_COST } from './api.js';
+import { getIdeas, getMarket, getRegions, getPlatforms, getSuppliers, getStatus, DELIVERY_COST } from './api.js';
 import { platformPrice } from './economics.js';
-import { NICHES } from './mockData.js';
+import { CATEGORIES, NODES } from './catalog.js';
+import { FILTERS, GOALS, NO_FILTERS, passes } from './recommend.js';
 import { PERIODS, REGION_INFO } from './regions.js';
 import Sources from './components/Sources.jsx';
 import Filters from './components/Filters.jsx';
 import Overview from './components/Overview.jsx';
 import { Icon } from './components/Visuals.jsx';
+import Ideas from './components/Ideas.jsx';
 import Wizard from './components/Wizard.jsx';
 import Niches from './components/Niches.jsx';
 import Platforms from './components/Platforms.jsx';
@@ -16,13 +18,17 @@ import Stats from './components/Stats.jsx';
 
 const SECTIONS = [
   { id: 'overview', label: 'Обзор' },
+  { id: 'ideas', label: 'Идеи' },
   { id: 'start', label: 'Подбор' },
-  { id: 'suppliers', label: 'Поставщики' },
+  { id: 'suppliers', label: 'Закупка' },
   { id: 'profit', label: 'Прибыль' },
-  { id: 'stats', label: 'Статистика' },
+  { id: 'stats', label: 'Рынок' },
 ];
 // Эти разделы открываются по ссылкам, в меню их нет.
 const ROUTES = [...SECTIONS.map((s) => s.id), 'niches', 'platforms'];
+
+// Где показан список ниш и есть что фильтровать.
+const WITH_MORE = ['overview', 'ideas', 'start', 'niches'];
 
 const REFRESH_MS = 60000;
 const PENDING_MS = 7000; // пока грузится история, спрашиваем чаще
@@ -85,10 +91,11 @@ function readSaved() {
   }
   return {
     region: Object.hasOwn(REGION_INFO, s.region) ? s.region : 'DE',
-    niche: NICHES.some((n) => n.id === s.niche) ? s.niche : 'pets',
+    niche: Object.hasOwn(NODES, s.niche) ? s.niche : CATEGORIES[0].id,
     period: PERIODS.some((p) => p.days === s.period) ? s.period : 90,
     platformId: typeof s.platformId === 'string' ? s.platformId : 'amazon',
-    trend: ['up', 'down'].includes(s.trend) ? s.trend : 'all',
+    goal: Object.hasOwn(GOALS, s.goal) ? s.goal : 'balance',
+    filters: Object.fromEntries(Object.entries(NO_FILTERS).map(([k, v]) => [k, FILTERS[k][1].some(([o]) => o === s.filters?.[k]) ? s.filters[k] : v])),
     costs: { delivery: DELIVERY_COST, ads: 0, commission: {}, vat: {}, ...s.costs },
   };
 }
@@ -100,7 +107,7 @@ const go = (id) => {
 export default function App() {
   const section = useSection();
   const [saved, setSaved] = useState(readSaved);
-  const { region, niche, period, platformId, trend, costs } = saved;
+  const { region, niche, period, platformId, filters, goal, costs } = saved;
   const patch = (p) => setSaved((s) => ({ ...s, ...p }));
   useEffect(() => {
     try {
@@ -117,7 +124,8 @@ export default function App() {
   const [pending, setPending] = useState(false);
   const [tick, refresh] = useTick(pending ? PENDING_MS : REFRESH_MS);
   const status = useLoader(getStatus, [tick]);
-  const marketState = useLoader(() => getMarket(region, period), [region, period, tick]);
+  const marketState = useLoader(() => getMarket(region, niche, period), [region, period, tick]);
+  const ideasState = useLoader(() => getIdeas(period), [period, tick]);
   const regionsState = useLoader(() => getRegions(niche, period), [niche, period, tick]);
   const platformsState = useLoader(() => getPlatforms(region, niche), [region, niche, tick]);
   const suppliersState = useLoader(() => getSuppliers(region, niche), [region, niche, tick]);
@@ -129,14 +137,16 @@ export default function App() {
   const platforms = match(platformsState.data, { regionId: region, nicheId: niche });
   const suppliers = match(suppliersState.data, { regionId: region, nicheId: niche });
 
-  const isPending = Boolean(market?.niches.some((n) => n.demand?.pending) || regions?.items.some((r) => r.pending));
+  const ideas = match(ideasState.data, { period });
+  const isPending = Boolean(market?.niches.some((n) => n.demand?.pending));
   useEffect(() => setPending(isPending), [isPending]);
 
-  const nicheName = NICHES.find((n) => n.id === niche).name;
+  const nicheName = NODES[niche].name;
   // В новой стране может не быть прежней площадки: тогда берём первую.
   const platform = platforms?.items.find((p) => p.id === platformId) || platforms?.items[0] || null;
   const commissionKey = `${region}:${platform?.id}`;
-  const basePrice = platformPrice(platform, suppliers);
+  // У целой категории одной цены нет: у каждого товара берётся цена его подкатегории.
+  const basePrice = NODES[niche].parent ? platformPrice(platform, suppliers) : { value: null, source: 'demo' };
   const econ = {
     price: customPrice ?? basePrice.value,
     delivery: costs.delivery,
@@ -161,18 +171,27 @@ export default function App() {
         vat: vat == null ? s.costs.vat : { ...s.costs.vat, [region]: vat },
       },
     }));
-  const openProfit = (id) => {
-    setSupplierId(id);
+  // Товар всегда открываем в его подкатегории: там понятна цена продажи.
+  const pickSupplier = (s) => {
+    if (s.nicheId !== niche) pick({ niche: s.nicheId });
+    setSupplierId(s.id);
+  };
+  const openProfit = (s) => {
+    pickSupplier(s);
     go('profit');
+  };
+  const openIdea = (idea, where) => {
+    pick({ region: idea.region, niche: idea.niche });
+    go(where);
   };
 
   const onNiche = (id) => pick({ niche: id });
   const onRegion = (id) => pick({ region: id });
   const onPlatform = (id) => pick({ platformId: id });
   const failed = marketState.failed;
-  const shown = (market?.niches || []).filter((n) => trend === 'all' || (trend === 'up' ? n.demand?.growth > 0 : n.demand?.growth < 0));
-  const errors = [...new Set([market, platforms, suppliers].flatMap((d) => d?.errors || []))];
-  const shared = { region, niche, nicheName, period, market, niches: shown, regions, platforms, platform, suppliers, econ, priceSource, failed, onNiche, onRegion, onPlatform, onSupplier: openProfit };
+  const shown = (market?.niches || []).filter((n) => passes({ ...n.demand, buyers: n.buyers?.value }, filters));
+  const errors = [...new Set([market, platforms, suppliers, ideas].flatMap((d) => d?.errors || []))];
+  const shared = { region, niche, nicheName, period, market, niches: shown, regions, platforms, platform, suppliers, econ, priceSource, failed, ideas, filters, goal, onOpen: openIdea, onNiche, onRegion, onPlatform, onSupplier: openProfit };
 
   return (
     <div className="app">
@@ -190,16 +209,17 @@ export default function App() {
       </header>
 
       <main className="main">
-        <Filters {...shared} trend={trend} onTrend={(v) => patch({ trend: v })} onPeriod={(v) => patch({ period: v })} at={marketState.at} loading={marketState.loading} onRefresh={refresh} />
+        <Filters {...shared} withMore={WITH_MORE.includes(section)} onlyPeriod={section === 'ideas'} onFilters={(v) => patch({ filters: v })} onPeriod={(v) => patch({ period: v })} at={marketState.at} loading={marketState.loading} onRefresh={refresh} />
         {errors.length > 0 && <p className="warn">Не все источники ответили: {errors.join('; ')}. Попробуем ещё раз автоматически.</p>}
 
         <div className="page" key={section}>
           {section === 'overview' && <Overview {...shared} />}
+          {section === 'ideas' && <Ideas {...shared} onGoal={(v) => patch({ goal: v })} />}
           {section === 'start' && <Wizard {...shared} step={step} onStep={setStep} />}
           {section === 'niches' && <Niches {...shared} />}
           {section === 'platforms' && <Platforms {...shared} />}
           {section === 'suppliers' && <Suppliers {...shared} />}
-          {section === 'profit' && <Profit {...shared} supplierId={supplierId} onSupplier={setSupplierId} onPrice={setCustomPrice} onCosts={setCost} />}
+          {section === 'profit' && <Profit {...shared} supplierId={supplierId} onSupplier={pickSupplier} onPrice={setCustomPrice} onCosts={setCost} />}
           {section === 'stats' && <Stats {...shared} />}
         </div>
       </main>

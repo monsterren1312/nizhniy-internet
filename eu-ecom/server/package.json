@@ -4,10 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "main": "index.js",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "topics": "node scripts/build-topics.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

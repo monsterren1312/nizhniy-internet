@@ -17,7 +17,8 @@ async function get(path, params = {}) {
 }
 
 export const getStatus = () => get('/api/status');
-export const getMarket = (region, period) => get('/api/market', { region, period });
+export const getMarket = (region, niche, period) => get('/api/market', { region, niche, period });
+export const getIdeas = (period) => get('/api/ideas', { period });
 export const getRegions = (niche, period) => get('/api/regions', { niche, period });
 export const getPlatforms = (region, niche) => get('/api/platforms', { region, niche });
 export const getSuppliers = (region, niche) => get('/api/suppliers', { region, niche });

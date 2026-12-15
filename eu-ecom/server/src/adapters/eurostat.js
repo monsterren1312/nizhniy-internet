@@ -5,7 +5,7 @@
 import { cached, HOUR } from '../cache.js';
 import { getJson } from '../http.js';
 import { REGIONS } from '../regions.js';
-import { NICHE_CONFIG } from '../nicheConfig.js';
+import { EUROSTAT } from '../nicheConfig.js';
 
 const BASE = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data';
 const GEO = Object.keys(REGIONS);
@@ -55,7 +55,7 @@ export function onlineRetail() {
 
 export function onlineBuyers() {
   return cached('eurostat:buyers', 6 * HOUR, async () => {
-    const codes = [...new Set(Object.values(NICHE_CONFIG).map((n) => n.eurostat))];
+    const codes = Object.values(EUROSTAT).map(([code]) => code);
     const all = await load('isoc_ec_ibgs', { geo: GEO, ind_type: 'IND_TOTAL', unit: 'PC_IND', indic_is: codes, sinceTimePeriod: '2020' });
     const groups = {};
     for (const code of codes) {

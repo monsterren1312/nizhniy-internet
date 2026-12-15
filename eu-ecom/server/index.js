@@ -4,7 +4,8 @@ import express from 'express';
 import cors from 'cors';
 
 import * as demo from '../ecom/src/mockData.js';
-import { nicheConfig, NICHE_IDS } from './src/nicheConfig.js';
+import { CATEGORIES, NODES, SUB_IDS } from '../ecom/src/catalog.js';
+import { nicheConfig } from './src/nicheConfig.js';
 import { REGIONS, regionId, periodDays } from './src/regions.js';
 import { demand, preload, wikimediaError } from './src/adapters/wikimedia.js';
 import { onlineBuyers, onlineRetail } from './src/adapters/eurostat.js';
@@ -38,7 +39,9 @@ async function attempt(promise, errors) {
   }
 }
 
-const nicheName = (id) => demo.NICHES.find((n) => n.id === id).name;
+const NODE_IDS = Object.keys(NODES);
+const ALL = Object.fromEntries(NODE_IDS.map((id) => [id, nicheConfig(id)]));
+const allTopics = (lang) => CATEGORIES.flatMap((c) => ALL[c.id].topics(lang));
 const buyersOf = (buyers, cfg, region) => buyers?.groups[cfg.eurostat]?.[region] || null;
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -54,21 +57,21 @@ app.get('/api/status', (_req, res) =>
   })
 );
 
-// Запросы Google по всем нишам страны (если есть ключи DataForSEO).
+// Запросы Google по всем подкатегориям страны (если есть ключи DataForSEO).
 async function googleByNiche(region) {
   const { dfs, lang } = REGIONS[region];
-  const rows = await searchVolume(NICHE_IDS.flatMap((id) => nicheConfig(id).keywords[lang]), dfs, lang);
+  const rows = await searchVolume([...new Set(CATEGORIES.flatMap((c) => ALL[c.id].keywords(lang)))], dfs, lang);
   const byWord = new Map(rows.map((r) => [r.keyword.toLowerCase(), r]));
   return Object.fromEntries(
-    NICHE_IDS.map((id) => {
-      const found = nicheConfig(id).keywords[lang].map((k) => byWord.get(k.toLowerCase())).filter((r) => r?.volume != null);
+    NODE_IDS.map((id) => {
+      const found = ALL[id].keywords(lang).map((k) => byWord.get(k.toLowerCase())).filter((r) => r?.volume != null);
       if (!found.length) return [id, null];
-      return [id, { volume: found.reduce((s, r) => s + r.volume, 0), growth: growth3m(found.map((r) => r.monthly)), keywords: found.map((r) => ({ keyword: r.keyword, volume: r.volume })) }];
+      return [id, { volume: found.reduce((s, r) => s + r.volume, 0), growth: growth3m(found.map((r) => r.monthly)) }];
     })
   );
 }
 
-// Рынок одной страны: интерес к каждой нише, онлайн-покупатели, оборот онлайн-торговли.
+// Рынок одной страны: интерес к каждой категории и подкатегории, онлайн-покупатели, оборот онлайн-торговли.
 app.get(
   '/api/market',
   wrap(async (req, res) => {
@@ -76,22 +79,29 @@ app.get(
     const period = periodDays(req.query.period);
     const { name, lang, vat } = REGIONS[region];
     const errors = [];
-    preload(lang, NICHE_IDS.flatMap((id) => nicheConfig(id).topics[lang]), true);
+    preload(lang, allTopics(lang), true);
+    // Выбранная категория идёт самой первой.
+    preload(lang, ALL[nicheConfig(req.query.niche).category].topics(lang), true);
     const [buyers, retail, fx, google] = await Promise.all([
       attempt(onlineBuyers(), errors),
       attempt(onlineRetail(), errors),
       attempt(rates(), errors),
       dfsConfigured() ? attempt(googleByNiche(region), errors) : null,
     ]);
-    const demands = NICHE_IDS.map((id) => demand(lang, nicheConfig(id).topics[lang], period));
     if (wikimediaError()) errors.push(wikimediaError());
     res.json({
       region: { id: region, name, lang, vat },
       period,
-      niches: NICHE_IDS.map((id, i) => {
-        const cfg = nicheConfig(id);
-        return { id, name: nicheName(id), demand: demands[i], buyers: buyersOf(buyers, cfg, region), buyersGroup: cfg.eurostatName, google: google?.[id] || null };
-      }),
+      niches: NODE_IDS.map((id) => ({
+        id,
+        name: NODES[id].name,
+        category: NODES[id].category,
+        parent: NODES[id].parent,
+        demand: demand(lang, ALL[id].topics(lang), period),
+        buyers: buyersOf(buyers, ALL[id], region),
+        buyersGroup: ALL[id].eurostatName,
+        google: google?.[id] || null,
+      })),
       retail: retail?.regions[region] || null,
       rates: fx && { date: fx.date, perEur: fx.perEur },
       checkedAt: new Date().toISOString(),
@@ -100,39 +110,48 @@ app.get(
   })
 );
 
-// Одна ниша во всех странах.
+// Одна категория или подкатегория во всех странах.
 app.get(
   '/api/regions',
   wrap(async (req, res) => {
     const cfg = nicheConfig(req.query.niche);
     const period = periodDays(req.query.period);
     const errors = [];
-    const ids = Object.keys(REGIONS);
-    for (const r of Object.values(REGIONS)) preload(r.lang, cfg.topics[r.lang], false);
-    const [buyers, retail] = await Promise.all([
-      attempt(onlineBuyers(), errors),
-      attempt(onlineRetail(), errors),
-    ]);
-    const demands = ids.map((id) => demand(REGIONS[id].lang, cfg.topics[REGIONS[id].lang], period));
+    for (const r of Object.values(REGIONS)) preload(r.lang, cfg.topics(r.lang), false);
+    const [buyers, retail] = await Promise.all([attempt(onlineBuyers(), errors), attempt(onlineRetail(), errors)]);
     res.json({
       nicheId: cfg.id,
       period,
       buyersGroup: cfg.eurostatName,
-      items: ids.map((id, i) => {
-        const r = retail?.regions[id];
-        return {
-          id,
-          name: REGIONS[id].name,
-          vat: REGIONS[id].vat,
-          pending: Boolean(demands[i]?.pending),
-          growth: demands[i]?.growth,
-          growthYear: demands[i]?.growthYear,
-          buyers: buyersOf(buyers, cfg, id),
-          retail: r ? { month: r.month, value: r.value, growthYear: r.growthYear } : null,
-        };
+      items: Object.entries(REGIONS).map(([id, r]) => {
+        const { series: _series, topics: _topics, ...d } = demand(r.lang, cfg.topics(r.lang), period) || { growth: null, growthYear: null };
+        const shop = retail?.regions[id];
+        return { id, name: r.name, vat: r.vat, ...d, buyers: buyersOf(buyers, cfg, id), retail: shop ? { month: shop.month, value: shop.value, growthYear: shop.growthYear } : null };
       }),
       errors,
     });
+  })
+);
+
+// Все подкатегории во всех странах: сырьё для рекомендаций. Баллы считает сайт, см. ecom/src/recommend.js.
+app.get(
+  '/api/ideas',
+  wrap(async (req, res) => {
+    const period = periodDays(req.query.period);
+    const errors = [];
+    const [buyers, retail] = await Promise.all([attempt(onlineBuyers(), errors), attempt(onlineRetail(), errors)]);
+    const byLang = {};
+    const items = Object.entries(REGIONS).flatMap(([region, { lang }]) => {
+      byLang[lang] ??= SUB_IDS.map((id) => demand(lang, ALL[id].topics(lang), period));
+      return SUB_IDS.map((niche, i) => {
+        const d = byLang[lang][i];
+        const base = { region, niche };
+        if (!d || d.pending) return { ...base, pending: Boolean(d) };
+        const { growth, growthYear, perDay, next, peak, seasonal } = d;
+        return { ...base, growth, growthYear, perDay, next, peak, seasonal, buyers: buyersOf(buyers, ALL[niche], region)?.value ?? null, retail: retail?.regions[region]?.growthYear ?? null };
+      });
+    });
+    res.json({ period, items, errors });
   })
 );
 
@@ -143,7 +162,7 @@ app.get(
     const region = regionId(req.query.region);
     const cfg = nicheConfig(req.query.niche);
     const { platforms, ebay, lang } = REGIONS[region];
-    const word = cfg.keywords[lang][0];
+    const word = cfg.keywords(lang)[0];
     const errors = [];
     const e = ebayConfigured() && ebay ? await attempt(ebaySearch(word, ebay), errors) : null;
     res.json({
@@ -178,7 +197,8 @@ app.get(
     ].filter(([, on]) => on());
     const lists = await Promise.all(sources.map(([, , fetcher]) => attempt(fetcher(), errors)));
     const replaced = new Set(sources.filter((_, i) => lists[i]?.length).map(([name]) => name));
-    data.items = [...lists.flatMap((l) => l || []), ...data.items.filter((s) => !replaced.has(s.platform))];
+    const live = lists.flatMap((l) => l || []).map((s) => ({ ...s, nicheId: cfg.mainSub, sellPrice: NODES[cfg.mainSub].price }));
+    data.items = [...live, ...data.items.filter((s) => !replaced.has(s.platform))];
     res.json({ ...data, regionId: region, source: replaced.size ? 'mixed' : 'demo', errors });
   })
 );
@@ -186,7 +206,7 @@ app.get(
 const port = Number(process.env.PORT) || 3001;
 app.listen(port, () => {
   // Заранее собираем историю по всем странам, чтобы потом переключаться без ожидания.
-  for (const r of Object.values(REGIONS)) preload(r.lang, NICHE_IDS.flatMap((id) => nicheConfig(id).topics[r.lang]), false);
+  for (const r of Object.values(REGIONS)) preload(r.lang, allTopics(r.lang), false);
   console.log(`Сервер: http://localhost:${port}`);
   console.log('Без ключей: Wikimedia, Евростат, курсы ЕЦБ');
   const on = Object.entries({ eBay: ebayConfigured(), DataForSEO: dfsConfigured(), CJ: cjConfigured(), AliExpress: aliexpressConfigured() })

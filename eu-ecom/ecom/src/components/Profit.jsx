@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { int, eur, pct, combineSources } from '../format.js';
 import { missingCosts, rankOffers } from '../economics.js';
 import SourceBadge from './SourceBadge.jsx';
+import { NODES } from '../catalog.js';
 import { REGION_INFO } from '../regions.js';
 import { CostBar, CountUp, Wait } from './Visuals.jsx';
 
@@ -35,22 +36,29 @@ function NumField({ label, unit, value, max, onChange }) {
   );
 }
 
-export default function Profit({ suppliers: data, region, nicheName, platform, econ, priceSource, failed, supplierId, onSupplier, onPrice, onCosts }) {
+export default function Profit({ suppliers: data, region, platform, econ: base, priceSource, failed, supplierId, onSupplier, onPrice, onCosts }) {
   if (!data || !platform) return <Wait failed={failed} />;
 
-  const offers = rankOffers(data.items, econ);
+  const offers = rankOffers(data.items, base);
   const current = offers.find((o) => o.s.id === supplierId) || offers[0];
   if (!current) {
     return (
       <section className="block">
         <h1>Прибыль</h1>
         <p className="muted">Нет цены продажи или закупки, считать не из чего.</p>
-        <NumField label="Цена продажи" unit="€" value={econ.price} onChange={onPrice} />
+        <NumField label="Цена продажи" unit="€" value={base.price} onChange={onPrice} />
       </section>
     );
   }
 
   const { s, u } = current;
+  const econ = { ...base, price: current.price };
+  const nicheName = NODES[s.nicheId].name;
+  // Цену меняют для конкретного товара, поэтому из категории переходим в его подкатегорию.
+  const changePrice = (v) => {
+    onSupplier(s);
+    onPrice(v);
+  };
   const loss = u.profit < 0;
   const missing = missingCosts(econ);
 
@@ -100,7 +108,7 @@ export default function Profit({ suppliers: data, region, nicheName, platform, e
 
         <div className="card profit-form">
           <h2>Ваши расходы</h2>
-          <NumField label="Цена продажи" unit="€" value={econ.price} onChange={onPrice} />
+          <NumField label="Цена продажи" unit="€" value={econ.price} onChange={changePrice} />
           <NumField label="Доставка покупателю" unit="€" value={econ.delivery} onChange={(v) => onCosts({ delivery: v })} />
           <NumField label="Комиссия площадки" unit="%" max={100} value={econ.commission} onChange={(v) => onCosts({ commission: v })} />
           <NumField label="НДС в цене" unit="%" max={100} value={econ.vat} onChange={(v) => onCosts({ vat: v })} />
@@ -114,11 +122,12 @@ export default function Profit({ suppliers: data, region, nicheName, platform, e
       <div className="card offers">
         {offers
           .filter((o) => o.s.id !== s.id)
+          .slice(0, 12)
           .map((o) => (
             <button
               key={o.s.id}
               onClick={() => {
-                onSupplier(o.s.id);
+                onSupplier(o.s);
                 window.scrollTo(0, 0);
               }}
             >

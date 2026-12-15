@@ -13,9 +13,15 @@ export function unitProfit(buy, { price, delivery, commission, vat, ads }) {
   return { parts, costs, profit, margin: (profit / price) * 100 };
 }
 
+// В категории нет общей цены: тогда берём цену подкатегории, к которой относится товар.
+export function offer(s, econ) {
+  const price = econ.price ?? s.sellPrice;
+  return { s, price, u: unitProfit(s.price, { ...econ, price }) };
+}
+
 export function rankOffers(items, econ) {
   return (items || [])
-    .map((s) => ({ s, u: unitProfit(s.price, econ) }))
+    .map((s) => offer(s, econ))
     .filter((o) => o.u)
     .sort((a, b) => b.u.profit - a.u.profit);
 }

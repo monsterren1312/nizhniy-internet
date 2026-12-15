@@ -1,12 +1,13 @@
 import { int, eur, pct, signedPct, combineSources } from '../format.js';
 import { rankOffers } from '../economics.js';
+import { NODES } from '../catalog.js';
 import { PERIODS, REGION_INFO } from '../regions.js';
 import SourceBadge from './SourceBadge.jsx';
 import { Growth, Icon, Wait, money, tone } from './Visuals.jsx';
 
-const STEPS = ['Ниша', 'Страна', 'Площадка', 'Поставщик'];
-const TITLES = ['Что будете продавать?', 'В какой стране?', 'На какой площадке?', 'У кого закупать?'];
-const NEXT = ['Дальше: страна', 'Дальше: площадка', 'Дальше: поставщик'];
+const STEPS = ['Категория', 'Подкатегория', 'Страна', 'Площадка', 'Поставщик'];
+const TITLES = ['Что будете продавать?', 'Что именно?', 'В какой стране?', 'На какой площадке?', 'У кого закупать?'];
+const NEXT = ['Дальше: подкатегория', 'Дальше: страна', 'Дальше: площадка', 'Дальше: поставщик'];
 
 function Choice({ active, title, big, bigTone = '', glow = bigTone, icon, lines, onClick }) {
   return (
@@ -28,7 +29,9 @@ export default function Wizard(props) {
   const prev = PERIODS.find((p) => p.days === period).prev;
   // На последнем шаге самые прибыльные предложения, остальные есть в «Поставщиках».
   const offers = rankOffers(suppliers?.items, econ).slice(0, 6);
-  const ready = [market, regions, platforms, suppliers && platforms][step - 1];
+  const { category } = NODES[niche];
+  const choices = niches.filter((n) => (step === 1 ? !n.parent : n.parent === category));
+  const ready = [market, market, regions, platforms, suppliers && platforms][step - 1];
 
   return (
     <section className="wizard">
@@ -42,25 +45,25 @@ export default function Wizard(props) {
             </li>
           ))}
         </ol>
-        {step === 4 && <SourceBadge source={combineSources([...offers.map((o) => o.s.source), priceSource === 'custom' ? null : priceSource])} />}
+        {step === 5 && <SourceBadge source={combineSources([...offers.map((o) => o.s.source), priceSource === 'custom' ? null : priceSource])} />}
       </div>
 
       <h1>{TITLES[step - 1]}</h1>
       <p className="wizard-sub">
-        {step === 1 && `Крупно показан рост интереса ${REGION_INFO[region].where} ${prev}.`}
-        {step === 2 && `${nicheName}. Крупно показано, сколько жителей покупают такое онлайн.`}
-        {step === 3 && `${nicheName}, ${REGION_INFO[region].name}.`}
-        {step === 4 && `${nicheName}, ${platform?.name || ''}. Крупно показано, сколько остаётся с одной продажи за ${eur(econ.price)}.`}
+        {step <= 2 && `Крупно показан рост интереса ${REGION_INFO[region].where} ${prev}.`}
+        {step === 3 && `${nicheName}. Крупно показано, сколько жителей покупают такое онлайн.`}
+        {step === 4 && `${nicheName}, ${REGION_INFO[region].name}.`}
+        {step === 5 && `${nicheName}, ${platform?.name || ''}. Крупно показано, сколько остаётся с одной продажи${econ.price == null ? '' : ` за ${eur(econ.price)}`}.`}
       </p>
 
       <div className="choices">
         {!ready && <Wait failed={failed} />}
-        {ready && step === 1 && !niches.length && <p>Под выбранный тренд сейчас не подходит ни одна ниша.</p>}
-        {ready && step === 1 &&
-          niches.map((n) => (
+        {ready && step <= 2 && !choices.length && <p>Под эти фильтры ничего не подходит.</p>}
+        {ready && step <= 2 &&
+          choices.map((n) => (
             <Choice
               key={n.id}
-              active={n.id === niche}
+              active={n.id === niche || n.id === category}
               title={n.name}
               icon={n.id}
               glow={tone(n.demand?.growth)}
@@ -69,7 +72,7 @@ export default function Wizard(props) {
               onClick={() => onNiche(n.id)}
             />
           ))}
-        {ready && step === 2 &&
+        {ready && step === 3 &&
           regions.items.map((r) => (
             <Choice
               key={r.id}
@@ -81,7 +84,7 @@ export default function Wizard(props) {
               onClick={() => onRegion(r.id)}
             />
           ))}
-        {ready && step === 3 &&
+        {ready && step === 4 &&
           platforms.items.map((p) => (
             <Choice
               key={p.id}
@@ -92,7 +95,7 @@ export default function Wizard(props) {
               onClick={() => onPlatform(p.id)}
             />
           ))}
-        {ready && step === 4 &&
+        {ready && step === 5 &&
           offers.map(({ s, u }) => (
             <Choice
               key={s.id}
@@ -105,10 +108,10 @@ export default function Wizard(props) {
                 `закупка ${eur(s.price)}, от ${s.moq == null ? '?' : int(s.moq)} шт.`,
                 s.delivery ? `доставка ${s.delivery}` : 'срок доставки уточняйте',
               ]}
-              onClick={() => onSupplier(s.id)}
+              onClick={() => onSupplier(s)}
             />
           ))}
-        {ready && step === 4 && !offers.length && <p>Для этой ниши нет предложений с ценой.</p>}
+        {ready && step === 5 && !offers.length && <p>Для этой ниши нет предложений с ценой.</p>}
       </div>
 
       <div className="wizard-nav">
@@ -119,7 +122,7 @@ export default function Wizard(props) {
         ) : (
           <span />
         )}
-        {step < 4 ? (
+        {step < 5 ? (
           <button className="btn btn-main" onClick={() => onStep(step + 1)}>
             {NEXT[step - 1]}
           </button>

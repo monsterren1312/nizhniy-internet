@@ -3,11 +3,15 @@ import { missingCosts, rankOffers } from '../economics.js';
 import { PERIODS, REGION_INFO } from '../regions.js';
 import SourceBadge from './SourceBadge.jsx';
 import LineChart from './LineChart.jsx';
-import { CostBar, CountUp, Growth, Icon, Ring, Wait, money, tone } from './Visuals.jsx';
+import { IdeaCard, rankIdeas } from './Ideas.jsx';
+import { CostBar, CountUp, Growth, Icon, Ring, SubChips, Wait, money, tone } from './Visuals.jsx';
+import { NODES } from '../catalog.js';
 
-export default function Overview({ region, niche, nicheName, period, market, niches, regions, platform, suppliers, econ, priceSource, failed, onNiche, onRegion, onSupplier }) {
+export default function Overview({ region, niche, nicheName, period, market, niches, regions, platform, suppliers, econ, priceSource, failed, ideas, filters, goal, onOpen, onNiche, onRegion, onSupplier }) {
   const offers = rankOffers(suppliers?.items, econ);
   const best = offers[0];
+  const tips = rankIdeas(ideas, filters, goal).filter((d) => d.region === region).slice(0, 3);
+  const categories = niches.filter((n) => !n.parent);
   const missing = missingCosts(econ);
   const demand = market?.niches.find((n) => n.id === niche)?.demand;
   const prev = PERIODS.find((p) => p.days === period).prev;
@@ -16,16 +20,31 @@ export default function Overview({ region, niche, nicheName, period, market, nic
     <section className="block">
       <div className="block-head">
         <h1>Что продавать {REGION_INFO[region].where}</h1>
+        <a className="small" href="#ideas">
+          Все рекомендации
+        </a>
+      </div>
+
+      {tips.length > 0 && (
+        <div className="ideas">
+          {tips.map((d) => (
+            <IdeaCard key={d.niche} idea={d} period={period} onOpen={onOpen} />
+          ))}
+        </div>
+      )}
+
+      <div className="block-head">
+        <h2>Категории</h2>
         <a className="small" href="#niches">
-          Сравнить ниши
+          Сравнить в таблице
         </a>
       </div>
 
       {!market && <Wait failed={failed} />}
-      {market && !niches.length && <p className="muted">Под выбранный тренд сейчас не подходит ни одна ниша.</p>}
+      {market && !categories.length && <p className="muted">Под эти фильтры не подходит ни одна категория.</p>}
       <div className="niche-tiles">
-        {niches.map((n) => (
-          <button key={n.id} className={`card tile glow-${tone(n.demand?.growth)}`} aria-pressed={n.id === niche} onClick={() => onNiche(n.id)}>
+        {categories.map((n) => (
+          <button key={n.id} className={`card tile glow-${tone(n.demand?.growth)}`} aria-pressed={n.id === NODES[niche].category} onClick={() => onNiche(n.id)}>
             <span className="tile-top">
               <Icon name={n.id} />
               <span className="tile-growth">
@@ -37,6 +56,8 @@ export default function Overview({ region, niche, nicheName, period, market, nic
           </button>
         ))}
       </div>
+
+      {market && <SubChips niche={niche} market={market} onNiche={onNiche} />}
 
       <div className="bento">
         <div className="card">
@@ -87,11 +108,11 @@ export default function Overview({ region, niche, nicheName, period, market, nic
                 <CountUp value={best.u.profit} format={money} />
               </div>
               <div className="muted">
-                с одной продажи на {platform?.name} за {eur(econ.price)}
+                с одной продажи на {platform?.name} за {eur(best.price)}
               </div>
-              <CostBar unit={best.u} price={econ.price} format={eur} />
+              <CostBar unit={best.u} price={best.price} format={eur} />
               {missing.length > 0 && <p className="warn">Пока не учтены: {missing.join(', ')}.</p>}
-              <button className="btn btn-main" onClick={() => onSupplier(best.s.id)}>
+              <button className="btn btn-main" onClick={() => onSupplier(best.s)}>
                 Открыть расчёт
               </button>
             </>
@@ -107,7 +128,7 @@ export default function Overview({ region, niche, nicheName, period, market, nic
           </div>
           <div className="offers">
             {offers.slice(0, 5).map(({ s, u }) => (
-              <button key={s.id} onClick={() => onSupplier(s.id)}>
+              <button key={s.id} onClick={() => onSupplier(s)}>
                 <span>
                   <b>{s.platform}</b>
                   <span className="muted small">{s.title}</span>

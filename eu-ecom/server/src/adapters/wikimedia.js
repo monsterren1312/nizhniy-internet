@@ -13,7 +13,7 @@ import { getJson } from '../http.js';
 
 const DAYS = 735; // год, ещё год для сравнения и запас
 const DAY_MS = 86400000;
-const FRESH_MS = 6 * 3600 * 1000;
+const FRESH_MS = 12 * 3600 * 1000; // данные выходят раз в сутки
 const PER_MINUTE = 9;
 
 // Посещаемость всей Википедии меняется (за 2026 год упала на 10–16%). Чтобы это не
@@ -98,23 +98,48 @@ function want(keys, urgent) {
   run();
 }
 
-// Меньше тысячи просмотров за период: проценты скачут случайно, рост не считаем.
-const MIN_VIEWS = 1000;
+// Меньше 500 просмотров за период: проценты скачут случайно, рост не считаем.
+const MIN_VIEWS = 500;
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const avg = (a) => sum(a) / a.length;
 const change = (now, before) => (sum(before) > 0 ? Math.round((sum(now) / sum(before) - 1) * 1000) / 10 : null);
 
 // values: по дням, последний день в конце.
+// Скачок больше чем в 3 раза почти всегда значит, что статью переименовали или её читали боты.
+const JUMP = 3;
+const jumped = (now, before) => before > 0 && (now / before > JUMP || now / before < 1 / JUMP);
+const reliable = (views) => {
+  const n = views.length;
+  return views.slice(0, 30).some((v) => v > 0) && !jumped(sum(views.slice(n - 90)), sum(views.slice(n - 455, n - 365)));
+};
+
 function summary(values, fair, period) {
   const n = values.length;
   const part = (shift) => (n - shift - period >= 0 ? [n - shift - period, n - shift] : null);
   const enough = (p) => p && sum(values.slice(...p)) >= MIN_VIEWS;
   const now = part(0);
-  const growth = (p) => (enough(now) && enough(p) ? change(fair.slice(...now), fair.slice(...p)) : null);
+  const growth = (p) => (enough(now) && enough(p) && !jumped(sum(values.slice(...now)), sum(values.slice(...p))) ? change(fair.slice(...now), fair.slice(...p)) : null);
   return {
     perDay: Math.round(avg(values.slice(...now))),
     growth: growth(part(period)),
     growthYear: growth(part(365)),
+  };
+}
+
+// Сезон: самый сильный месяц за последний год и что было год назад в следующие два месяца.
+function season(values, fair, last) {
+  const n = fair.length;
+  if (sum(values.slice(n - 365)) < MIN_VIEWS * 4 || !reliable(values)) return { next: null, peak: null, seasonal: null };
+  const months = new Map();
+  for (let i = n - 365; i < n; i += 1) {
+    const m = Number(iso(Date.parse(last) - (n - 1 - i) * DAY_MS).slice(5, 7));
+    months.set(m, [...(months.get(m) || []), fair[i]]);
+  }
+  const [peak, best] = [...months].map(([m, v]) => [m, avg(v)]).sort((a, b) => b[1] - a[1])[0];
+  return {
+    next: change(fair.slice(n - 365, n - 305).map((x) => x / 60), fair.slice(n - 395, n - 365).map((x) => x / 30)),
+    peak,
+    seasonal: best >= 1.3 * avg(fair.slice(n - 365)),
   };
 }
 
@@ -131,7 +156,9 @@ export function demand(lang, titles, period) {
   const loaded = all.filter((a) => a.at).length;
   if (loaded < all.length) return { pending: true, loaded, total: all.length };
   const [site, ...articles] = all;
-  const ok = articles.filter((a) => !a.gone);
+  const found = articles.filter((a) => !a.gone);
+  const good = found.filter((a) => reliable(a.views));
+  const ok = good.length ? good : found;
   if (!ok.length || site.gone) return null;
 
   // Последний день, который уже посчитан у всех статей. Ряды выравниваем по нему.
@@ -144,8 +171,14 @@ export function demand(lang, titles, period) {
   const siteViews = cut(site);
   const usual = avg(siteViews.slice(-period));
   const adjust = (values) => values.map((v, i) => (siteViews[i] ? (v * usual) / siteViews[i] : v));
+  // Разовый всплеск из-за новости или ботов обрезаем до четырёх обычных дней.
+  const calm = (values) => {
+    const limit = [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] * 4;
+    return limit > 0 ? values.map((v) => Math.min(v, limit)) : values;
+  };
+  const fairTopics = perTopic.map((v) => calm(adjust(v)));
   const total = Array.from({ length: n }, (_, i) => perTopic.reduce((s, v) => s + v[i], 0));
-  const fair = adjust(total);
+  const fair = Array.from({ length: n }, (_, i) => fairTopics.reduce((s, v) => s + v[i], 0));
 
   // На графике среднее за 7 дней: без него видны только будни и выходные.
   const step = period === 365 ? 7 : 1;
@@ -154,12 +187,13 @@ export function demand(lang, titles, period) {
 
   return {
     ...summary(total, fair, period),
+    ...season(total, fair, last),
     series,
     asOf: last,
     topics: ok.map((a, i) => ({
       title: a.title,
       url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(a.title.replaceAll(' ', '_'))}`,
-      ...summary(perTopic[i], adjust(perTopic[i]), period),
+      ...summary(perTopic[i], fairTopics[i], period),
     })),
   };
 }

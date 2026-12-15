@@ -1,0 +1,1549 @@
+{
+ "pets.dogs": {
+  "de": [
+   "Haushund"
+  ],
+  "fr": [
+   "Chien"
+  ],
+  "it": [
+   "Canis lupus familiaris"
+  ],
+  "es": [
+   "Canis familiaris"
+  ],
+  "nl": [
+   "Hond"
+  ],
+  "pl": [
+   "Pies domowy"
+  ],
+  "sv": [
+   "Hund"
+  ]
+ },
+ "pets.cats": {
+  "de": [
+   "Hauskatze"
+  ],
+  "fr": [
+   "Chat"
+  ],
+  "it": [
+   "Felis silvestris catus"
+  ],
+  "es": [
+   "Felis catus"
+  ],
+  "nl": [
+   "Kat (dier)"
+  ],
+  "pl": [
+   "Kot domowy"
+  ],
+  "sv": [
+   "Katt"
+  ]
+ },
+ "pets.aquarium": {
+  "de": [
+   "Aquarium"
+  ],
+  "fr": [
+   "Aquarium"
+  ],
+  "it": [
+   "Acquario (contenitore)"
+  ],
+  "es": [
+   "Acuario (recipiente)"
+  ],
+  "nl": [
+   "Aquarium"
+  ],
+  "pl": [
+   "Akwarium"
+  ],
+  "sv": [
+   "Akvarium"
+  ]
+ },
+ "pets.birds": {
+  "de": [
+   "Wellensittich"
+  ],
+  "fr": [
+   "Perruche ondulée",
+   "Psittaciformes"
+  ],
+  "it": [
+   "Melopsittacus undulatus",
+   "Psittaciformes"
+  ],
+  "es": [
+   "Melopsittacus undulatus"
+  ],
+  "nl": [
+   "Grasparkiet",
+   "Papegaaiachtigen"
+  ],
+  "pl": [
+   "Papużka falista",
+   "Papugowe"
+  ],
+  "sv": [
+   "Undulat",
+   "Papegojfåglar"
+  ]
+ },
+ "pets.rodents": {
+  "de": [
+   "Hausmeerschweinchen"
+  ],
+  "fr": [
+   "Cavia porcellus"
+  ],
+  "it": [
+   "Cavia porcellus"
+  ],
+  "es": [
+   "Cavia porcellus"
+  ],
+  "nl": [
+   "Huiscavia",
+   "Hamsters"
+  ],
+  "pl": [
+   "Kawia domowa"
+  ],
+  "sv": [
+   "Marsvin",
+   "Hamstrar"
+  ]
+ },
+ "sport.strength": {
+  "de": [
+   "Krafttraining",
+   "Hantel"
+  ],
+  "fr": [
+   "Haltère"
+  ],
+  "it": [
+   "Allenamento contro resistenza",
+   "Manubrio (pesistica)"
+  ],
+  "es": [
+   "Entrenamiento de fuerza",
+   "Mancuerna"
+  ],
+  "nl": [
+   "Krachttraining",
+   "Dumbbell"
+  ],
+  "pl": [
+   "Hantle"
+  ],
+  "sv": [
+   "Styrketräning"
+  ]
+ },
+ "sport.yoga": {
+  "de": [
+   "Yoga"
+  ],
+  "fr": [
+   "Yoga"
+  ],
+  "it": [
+   "Yoga"
+  ],
+  "es": [
+   "Yoga"
+  ],
+  "nl": [
+   "Pilates"
+  ],
+  "pl": [
+   "Joga"
+  ],
+  "sv": [
+   "Yoga",
+   "Pilates"
+  ]
+ },
+ "sport.running": {
+  "de": [
+   "Marathonlauf"
+  ],
+  "fr": [
+   "Course à pied",
+   "Marathon (sport)"
+  ],
+  "it": [
+   "Corsa (sport)",
+   "Maratona (atletica leggera)"
+  ],
+  "es": [
+   "Carrera a pie",
+   "Maratón"
+  ],
+  "nl": [
+   "Hardlopen",
+   "Marathon (atletiek)"
+  ],
+  "pl": [
+   "Bieg maratoński"
+  ],
+  "sv": [
+   "Löpning",
+   "Maraton"
+  ]
+ },
+ "sport.camping": {
+  "de": [
+   "Camping",
+   "Zelt"
+  ],
+  "fr": [
+   "Camping",
+   "Tente"
+  ],
+  "it": [
+   "Campeggio",
+   "Tenda (abitazione)"
+  ],
+  "es": [
+   "Acampada",
+   "Tienda de campaña"
+  ],
+  "nl": [
+   "Kamperen",
+   "Tent"
+  ],
+  "pl": [
+   "Namiot"
+  ],
+  "sv": [
+   "Camping",
+   "Tält"
+  ]
+ },
+ "sport.hiking": {
+  "de": [
+   "Wandern",
+   "Wanderstock"
+  ],
+  "fr": [
+   "Randonnée pédestre"
+  ],
+  "it": [
+   "Escursionismo",
+   "Bastoncino da escursionismo"
+  ],
+  "es": [
+   "Senderismo",
+   "Bastón de caminata"
+  ],
+  "nl": [
+   "Wandelen"
+  ],
+  "pl": [
+   "Hiking"
+  ],
+  "sv": [
+   "Vandring"
+  ]
+ },
+ "electronics.smarthome": {
+  "de": [
+   "Smart Speaker"
+  ],
+  "fr": [
+   "Domotique"
+  ],
+  "it": [
+   "Domotica",
+   "Altoparlante intelligente"
+  ],
+  "es": [
+   "Domótica",
+   "Altavoz inteligente"
+  ],
+  "nl": [
+   "Domotica"
+  ],
+  "pl": [
+   "Automatyka domowa"
+  ],
+  "sv": []
+ },
+ "electronics.audio": {
+  "de": [
+   "Kopfhörer",
+   "Lautsprecher"
+  ],
+  "fr": [
+   "Casque audio",
+   "Haut-parleur"
+  ],
+  "it": [
+   "Auricolari",
+   "Altoparlante"
+  ],
+  "es": [
+   "Auricular",
+   "Altavoz"
+  ],
+  "nl": [
+   "Hoofdtelefoon",
+   "Luidspreker"
+  ],
+  "pl": [
+   "Słuchawki",
+   "Głośnik"
+  ],
+  "sv": [
+   "Högtalare"
+  ]
+ },
+ "electronics.coffee": {
+  "de": [
+   "Kaffeemaschine",
+   "Espressomaschine"
+  ],
+  "fr": [
+   "Machine à café",
+   "Machine à expresso",
+   "Moka (cafetière)"
+  ],
+  "it": [
+   "Macchina da caffè espresso",
+   "Moka"
+  ],
+  "es": [
+   "Cafetera",
+   "Cafetera expreso",
+   "Cafetera moka"
+  ],
+  "nl": [
+   "Koffiezetapparaat",
+   "Espressomachine",
+   "Mokkapot"
+  ],
+  "pl": [
+   "Ekspres do kawy",
+   "Makinetka"
+  ],
+  "sv": [
+   "Espressobryggare",
+   "Mokabryggare"
+  ]
+ },
+ "electronics.airfryer": {
+  "de": [
+   "Fritteuse",
+   "Konvektomat"
+  ],
+  "fr": [
+   "Friteuse"
+  ],
+  "it": [
+   "Friggitrice"
+  ],
+  "es": [
+   "Freidora",
+   "Horno eléctrico"
+  ],
+  "nl": [
+   "Frituurpan",
+   "Heteluchtoven"
+  ],
+  "pl": [
+   "Frytkownica",
+   "Kombiwar"
+  ],
+  "sv": [
+   "Varmluftsugn"
+  ]
+ },
+ "electronics.vacuum": {
+  "de": [
+   "Staubsaugerroboter",
+   "Staubsauger"
+  ],
+  "fr": [
+   "Robot aspirateur",
+   "Aspirateur"
+  ],
+  "it": [
+   "Aspirapolvere"
+  ],
+  "es": [
+   "Aspirador robótico",
+   "Aspiradora"
+  ],
+  "nl": [
+   "Robotstofzuiger",
+   "Stofzuiger"
+  ],
+  "pl": [
+   "Robot sprzątający",
+   "Odkurzacz"
+  ],
+  "sv": [
+   "Robotdammsugare",
+   "Dammsugare"
+  ]
+ },
+ "devices.charging": {
+  "de": [
+   "USB-C"
+  ],
+  "fr": [
+   "USB Type-C"
+  ],
+  "it": [
+   "USB-C",
+   "Caricabatterie"
+  ],
+  "es": [
+   "USB-C",
+   "Cargador de batería"
+  ],
+  "nl": [
+   "USB-C",
+   "Batterijlader"
+  ],
+  "pl": [
+   "USB-C",
+   "Ładowarka akumulatorów"
+  ],
+  "sv": [
+   "USB"
+  ]
+ },
+ "devices.watches": {
+  "de": [
+   "Smartwatch",
+   "Activity Tracker"
+  ],
+  "fr": [
+   "Smartwatch",
+   "Moniteur d'activité physique"
+  ],
+  "it": [
+   "Smartwatch"
+  ],
+  "es": [
+   "Reloj inteligente",
+   "Seguidor de actividad"
+  ],
+  "nl": [
+   "Smartwatch"
+  ],
+  "pl": [
+   "Smartwatch",
+   "Smartband"
+  ],
+  "sv": [
+   "Smartklocka",
+   "Aktivitetsarmband"
+  ]
+ },
+ "devices.keyboards": {
+  "de": [
+   "Tastatur"
+  ],
+  "fr": [
+   "Clavier d'ordinateur"
+  ],
+  "it": [
+   "Tastiera (informatica)",
+   "Mouse"
+  ],
+  "es": [
+   "Teclado (informática)"
+  ],
+  "nl": [
+   "Toetsenbord (computer)",
+   "Muis (computer)"
+  ],
+  "pl": [
+   "Klawiatura komputerowa",
+   "Mysz komputerowa"
+  ],
+  "sv": [
+   "Tangentbord",
+   "Datormus"
+  ]
+ },
+ "devices.gaming": {
+  "de": [
+   "Spielkonsole"
+  ],
+  "fr": [
+   "Console de jeux vidéo"
+  ],
+  "it": [
+   "Console (videogiochi)",
+   "Controller (videogiochi)"
+  ],
+  "es": [
+   "Videoconsola"
+  ],
+  "nl": [
+   "Spelcomputer"
+  ],
+  "pl": [
+   "Konsola gier wideo",
+   "Kontroler gier"
+  ],
+  "sv": [
+   "Spelkonsol"
+  ]
+ },
+ "beauty.skincare": {
+  "de": [
+   "Hyaluronsäure"
+  ],
+  "fr": [
+   "Acide hyaluronique"
+  ],
+  "it": [
+   "Acido ialuronico"
+  ],
+  "es": [
+   "Ácido hialurónico"
+  ],
+  "nl": [
+   "Hyaluronan",
+   "Retinol"
+  ],
+  "pl": [
+   "Kwas hialuronowy",
+   "Retinol"
+  ],
+  "sv": [
+   "Hyaluronan",
+   "Retinol"
+  ]
+ },
+ "beauty.hair": {
+  "de": [
+   "Frisur",
+   "Haarwaschmittel"
+  ],
+  "fr": [
+   "Coiffure",
+   "Shampooing"
+  ],
+  "it": [
+   "Acconciatura",
+   "Shampoo"
+  ],
+  "es": [
+   "Peinado",
+   "Champú"
+  ],
+  "nl": [
+   "Kapsel (haardracht)",
+   "Shampoo"
+  ],
+  "pl": [
+   "Fryzura",
+   "Szampon"
+  ],
+  "sv": [
+   "Frisyr",
+   "Schampo"
+  ]
+ },
+ "beauty.makeup": {
+  "de": [
+   "Kosmetik",
+   "Lippenstift"
+  ],
+  "fr": [
+   "Cosmétique",
+   "Rouge à lèvres"
+  ],
+  "it": [
+   "Cosmesi",
+   "Rossetto"
+  ],
+  "es": [
+   "Cosmético",
+   "Lápiz labial"
+  ],
+  "nl": [
+   "Cosmetica",
+   "Lippenstift"
+  ],
+  "pl": [
+   "Kosmetyki",
+   "Szminka"
+  ],
+  "sv": [
+   "Kosmetika",
+   "Läppstift"
+  ]
+ },
+ "beauty.perfume": {
+  "de": [
+   "Parfüm"
+  ],
+  "fr": [
+   "Parfum",
+   "Eau de Cologne"
+  ],
+  "it": [
+   "Profumo",
+   "Acqua di Colonia"
+  ],
+  "es": [
+   "Perfume",
+   "Agua de Colonia"
+  ],
+  "nl": [
+   "Parfum",
+   "Eau de cologne"
+  ],
+  "pl": [
+   "Perfumy",
+   "Woda kolońska"
+  ],
+  "sv": [
+   "Parfym",
+   "Eau de Cologne"
+  ]
+ },
+ "beauty.nails": {
+  "de": [
+   "Nagellack",
+   "Maniküre"
+  ],
+  "fr": [
+   "Vernis à ongles",
+   "Manucure"
+  ],
+  "it": [
+   "Smalto per unghie",
+   "Manicure"
+  ],
+  "es": [
+   "Esmalte de uñas",
+   "Manicura (actividad)"
+  ],
+  "nl": [
+   "Nagellak",
+   "Manicure"
+  ],
+  "pl": [
+   "Lakier do paznokci",
+   "Manicure"
+  ],
+  "sv": [
+   "Nagellack",
+   "Manikyr"
+  ]
+ },
+ "home.lighting": {
+  "de": [
+   "LED-Leuchtmittel",
+   "Leuchte"
+  ],
+  "fr": [
+   "Lampe à diode électroluminescente",
+   "Luminaire"
+  ],
+  "it": [
+   "Lampada a LED",
+   "Lampada"
+  ],
+  "es": [
+   "Lámpara led"
+  ],
+  "nl": [
+   "Ledlamp",
+   "Armatuur"
+  ],
+  "pl": [
+   "Lampa LED",
+   "Oprawa oświetleniowa"
+  ],
+  "sv": [
+   "Diodlampa",
+   "Belysningsarmatur"
+  ]
+ },
+ "home.garden": {
+  "de": [
+   "Garten",
+   "Gartenbau"
+  ],
+  "fr": [
+   "Jardin",
+   "Jardinage"
+  ],
+  "it": [
+   "Giardino",
+   "Giardinaggio"
+  ],
+  "es": [
+   "Jardín",
+   "Jardinería"
+  ],
+  "nl": [
+   "Tuin"
+  ],
+  "pl": [
+   "Ogród",
+   "Ogrodnictwo"
+  ],
+  "sv": [
+   "Trädgård"
+  ]
+ },
+ "home.plants": {
+  "de": [
+   "Zimmerpflanze",
+   "Köstliches Fensterblatt"
+  ],
+  "fr": [
+   "Plante d'intérieur",
+   "Faux philodendron"
+  ],
+  "it": [
+   "Pianta da appartamento",
+   "Monstera deliciosa"
+  ],
+  "es": [
+   "Planta de interior",
+   "Monstera deliciosa"
+  ],
+  "nl": [
+   "Kamerplant",
+   "Gatenplant"
+  ],
+  "pl": [
+   "Rośliny pokojowe",
+   "Monstera dziurawa"
+  ],
+  "sv": [
+   "Krukväxt",
+   "Monstera"
+  ]
+ },
+ "home.furniture": {
+  "de": [
+   "Möbel",
+   "Stuhl (Möbel)"
+  ],
+  "fr": [
+   "Meuble",
+   "Chaise"
+  ],
+  "it": [
+   "Mobile (arredamento)",
+   "Sedia"
+  ],
+  "es": [
+   "Mobiliario",
+   "Silla"
+  ],
+  "nl": [
+   "Meubilair",
+   "Stoel"
+  ],
+  "pl": [
+   "Mebel",
+   "Krzesło"
+  ],
+  "sv": [
+   "Möbel",
+   "Stol"
+  ]
+ },
+ "home.sleep": {
+  "de": [
+   "Matratze",
+   "Kissen"
+  ],
+  "fr": [
+   "Matelas",
+   "Oreiller"
+  ],
+  "it": [
+   "Materasso",
+   "Cuscino"
+  ],
+  "es": [
+   "Colchón",
+   "Almohada"
+  ],
+  "nl": [
+   "Matras",
+   "Kussen"
+  ],
+  "pl": [
+   "Materac",
+   "Poduszka"
+  ],
+  "sv": [
+   "Madrass",
+   "Kudde"
+  ]
+ },
+ "home.kitchen": {
+  "de": [
+   "Pfanne",
+   "Kochgeschirr"
+  ],
+  "fr": [
+   "Poêle (cuisine)",
+   "Ustensile de cuisine"
+  ],
+  "it": [
+   "Padella"
+  ],
+  "es": [
+   "Sartén",
+   "Batería de cocina"
+  ],
+  "nl": [
+   "Koekenpan"
+  ],
+  "pl": [
+   "Patelnia",
+   "Naczynie kuchenne"
+  ],
+  "sv": [
+   "Stekpanna"
+  ]
+ },
+ "fashion.shoes": {
+  "de": [
+   "Sneaker",
+   "Schuh"
+  ],
+  "fr": [
+   "Sneakers",
+   "Chaussure"
+  ],
+  "it": [
+   "Scarpa"
+  ],
+  "es": [
+   "Zapatillas de deporte",
+   "Zapato"
+  ],
+  "nl": [
+   "Schoen"
+  ],
+  "pl": [
+   "Trampki",
+   "Buty"
+  ],
+  "sv": [
+   "Gymnastiksko",
+   "Sko"
+  ]
+ },
+ "fashion.bags": {
+  "de": [
+   "Handtasche",
+   "Rucksack"
+  ],
+  "fr": [
+   "Sac à main",
+   "Sac à dos"
+  ],
+  "it": [
+   "Borsa (accessorio)",
+   "Zaino"
+  ],
+  "es": [
+   "Bolso",
+   "Mochila"
+  ],
+  "nl": [
+   "Handtas",
+   "Rugzak"
+  ],
+  "pl": [
+   "Torebka (przedmiot)",
+   "Plecak"
+  ],
+  "sv": [
+   "Ryggsäck"
+  ]
+ },
+ "fashion.jewelry": {
+  "de": [
+   "Schmuck",
+   "Ohrring"
+  ],
+  "fr": [
+   "Joaillerie",
+   "Boucle d'oreille"
+  ],
+  "it": [
+   "Gioielleria",
+   "Orecchino"
+  ],
+  "es": [
+   "Joyería",
+   "Pendiente (indumentaria)"
+  ],
+  "nl": [
+   "Sieraad",
+   "Oorbel"
+  ],
+  "pl": [
+   "Kolczyk"
+  ],
+  "sv": [
+   "Smycke",
+   "Örhängen"
+  ]
+ },
+ "fashion.sunglasses": {
+  "de": [
+   "Sonnenbrille"
+  ],
+  "fr": [
+   "Lunettes de soleil"
+  ],
+  "it": [
+   "Occhiali da sole"
+  ],
+  "es": [
+   "Gafas de sol"
+  ],
+  "nl": [
+   "Zonnebril"
+  ],
+  "pl": [
+   "Okulary przeciwsłoneczne"
+  ],
+  "sv": [
+   "Solglasögon"
+  ]
+ },
+ "fashion.watches": {
+  "de": [],
+  "fr": [
+   "Montre (horlogerie)"
+  ],
+  "it": [],
+  "es": [
+   "Reloj (complemento)"
+  ],
+  "nl": [
+   "Horloge"
+  ],
+  "pl": [
+   "Zegarek"
+  ],
+  "sv": []
+ },
+ "kids.blocks": {
+  "de": [
+   "Baukasten"
+  ],
+  "fr": [
+   "Lego"
+  ],
+  "it": [
+   "Gioco di costruzione"
+  ],
+  "es": [
+   "Lego (juguete)"
+  ],
+  "nl": [
+   "LEGO"
+  ],
+  "pl": [],
+  "sv": [
+   "Lego"
+  ]
+ },
+ "kids.boardgames": {
+  "de": [
+   "Brettspiel",
+   "Kartenspiel"
+  ],
+  "fr": [
+   "Jeu de société",
+   "Jeu de cartes"
+  ],
+  "it": [
+   "Gioco da tavolo",
+   "Gioco di carte"
+  ],
+  "es": [
+   "Juego de tablero",
+   "Juego de naipes"
+  ],
+  "nl": [
+   "Bordspel",
+   "Kaartspel"
+  ],
+  "pl": [
+   "Gra planszowa",
+   "Gra karciana"
+  ],
+  "sv": [
+   "Brädspel",
+   "Kortspel"
+  ]
+ },
+ "kids.plush": {
+  "de": [
+   "Kuscheltier",
+   "Puppe"
+  ],
+  "fr": [
+   "Doudou (peluche)",
+   "Poupée"
+  ],
+  "it": [
+   "Bambola"
+  ],
+  "es": [
+   "Peluche",
+   "Muñeca"
+  ],
+  "nl": [
+   "Knuffelbeest",
+   "Pop (speelgoed)"
+  ],
+  "pl": [
+   "Lalka (figurka)"
+  ],
+  "sv": [
+   "Kramdjur",
+   "Docka"
+  ]
+ },
+ "kids.baby": {
+  "de": [
+   "Säugling"
+  ],
+  "fr": [
+   "Nourrisson"
+  ],
+  "it": [
+   "Neonato"
+  ],
+  "es": [
+   "Bebé"
+  ],
+  "nl": [
+   "Baby"
+  ],
+  "pl": [
+   "Niemowlę"
+  ],
+  "sv": [
+   "Spädbarn"
+  ]
+ },
+ "kids.learning": {
+  "de": [
+   "Montessoripädagogik"
+  ],
+  "fr": [
+   "Pédagogie Montessori"
+  ],
+  "it": [
+   "Metodo Montessori"
+  ],
+  "es": [
+   "Método Montessori"
+  ],
+  "nl": [
+   "Montessorionderwijs",
+   "Speelgoed"
+  ],
+  "pl": [
+   "Metoda Montessori",
+   "Zabawka"
+  ],
+  "sv": [
+   "Montessoripedagogik",
+   "Leksak"
+  ]
+ },
+ "health.vitamins": {
+  "de": [
+   "Vitamin D"
+  ],
+  "fr": [
+   "Vitamine D"
+  ],
+  "it": [
+   "Vitamina D",
+   "Integratore alimentare"
+  ],
+  "es": [
+   "Vitamina D"
+  ],
+  "nl": [
+   "Vitamine D",
+   "Voedingssupplement"
+  ],
+  "pl": [
+   "Witamina D",
+   "Suplement diety"
+  ],
+  "sv": [
+   "D-vitamin",
+   "Kosttillskott"
+  ]
+ },
+ "health.protein": {
+  "de": [
+   "Kreatin"
+  ],
+  "fr": [
+   "Créatine"
+  ],
+  "it": [
+   "Creatina"
+  ],
+  "es": [
+   "Creatina"
+  ],
+  "nl": [
+   "Creatine"
+  ],
+  "pl": [
+   "Kreatyna"
+  ],
+  "sv": [
+   "Kreatin"
+  ]
+ },
+ "health.minerals": {
+  "de": [
+   "Magnesium"
+  ],
+  "fr": [
+   "Magnésium"
+  ],
+  "it": [
+   "Magnesio",
+   "Zinco"
+  ],
+  "es": [
+   "Magnesio"
+  ],
+  "nl": [
+   "Magnesium",
+   "Zink (element)"
+  ],
+  "pl": [
+   "Magnez",
+   "Cynk"
+  ],
+  "sv": [
+   "Magnesium",
+   "Zink"
+  ]
+ },
+ "health.massage": {
+  "de": [
+   "Massage"
+  ],
+  "fr": [
+   "Massage"
+  ],
+  "it": [
+   "Massaggio",
+   "Digitopressione (medicina alternativa)"
+  ],
+  "es": [
+   "Masaje",
+   "Acupresión"
+  ],
+  "nl": [
+   "Massage"
+  ],
+  "pl": [
+   "Masaż",
+   "Akupresura"
+  ],
+  "sv": [
+   "Massage",
+   "Akupressur"
+  ]
+ },
+ "health.sleep": {
+  "de": [
+   "Schlaf"
+  ],
+  "fr": [
+   "Sommeil"
+  ],
+  "it": [
+   "Sonno",
+   "Insonnia"
+  ],
+  "es": [
+   "Sueño"
+  ],
+  "nl": [
+   "Slaap (rust)",
+   "Slapeloosheid"
+  ],
+  "pl": [
+   "Sen",
+   "Bezsenność"
+  ],
+  "sv": [
+   "Sömn",
+   "Sömnlöshet"
+  ]
+ },
+ "care.eco": {
+  "de": [
+   "Zero Waste",
+   "Bienenwachs"
+  ],
+  "fr": [
+   "Zéro déchet",
+   "Cire d'abeille"
+  ],
+  "it": [
+   "Rifiuti Zero",
+   "Cera d'api"
+  ],
+  "es": [
+   "Anexo:Materiales de apicultura"
+  ],
+  "nl": [
+   "Bijenwas"
+  ],
+  "pl": [
+   "Zero waste",
+   "Wosk pszczeli"
+  ],
+  "sv": [
+   "Bivax"
+  ]
+ },
+ "care.dental": {
+  "de": [
+   "Zahnbürste"
+  ],
+  "fr": [
+   "Brosse à dents",
+   "Brosse à dents électrique"
+  ],
+  "it": [
+   "Spazzolino da denti"
+  ],
+  "es": [
+   "Cepillo de dientes",
+   "Cepillo dental eléctrico"
+  ],
+  "nl": [
+   "Tandenborstel",
+   "Elektrische tandenborstel"
+  ],
+  "pl": [
+   "Szczoteczka do zębów"
+  ],
+  "sv": [
+   "Tandborste",
+   "Eltandborste"
+  ]
+ },
+ "care.shaving": {
+  "de": [
+   "Rasur",
+   "Bart"
+  ],
+  "fr": [
+   "Rasage",
+   "Rasoir",
+   "Barbe"
+  ],
+  "it": [
+   "Rasatura",
+   "Rasoio",
+   "Barba"
+  ],
+  "es": [
+   "Afeitado",
+   "Barba"
+  ],
+  "nl": [
+   "Scheren",
+   "Scheermes",
+   "Baard (haargroei)"
+  ],
+  "pl": [
+   "Broda (zarost)"
+  ],
+  "sv": [
+   "Rakning",
+   "Skägg"
+  ]
+ },
+ "care.laundry": {
+  "de": [
+   "Waschmittel",
+   "Waschmaschine"
+  ],
+  "fr": [
+   "Lessive (détergent)",
+   "Lave-linge"
+  ],
+  "it": [
+   "Lavatrice"
+  ],
+  "es": [
+   "Lavadora"
+  ],
+  "nl": [
+   "Wasmiddel",
+   "Wasmachine"
+  ],
+  "pl": [
+   "Proszek do prania",
+   "Pralka"
+  ],
+  "sv": [
+   "Tvättmedel",
+   "Tvättmaskin"
+  ]
+ },
+ "care.soap": {
+  "de": [
+   "Seife"
+  ],
+  "fr": [
+   "Savon"
+  ],
+  "it": [
+   "Sapone"
+  ],
+  "es": [
+   "Jabón"
+  ],
+  "nl": [
+   "Zeep"
+  ],
+  "pl": [
+   "Mydła"
+  ],
+  "sv": [
+   "Tvål"
+  ]
+ },
+ "food.coffee": {
+  "de": [
+   "Kaffee"
+  ],
+  "fr": [
+   "Café"
+  ],
+  "it": [
+   "Caffè"
+  ],
+  "es": [
+   "Café"
+  ],
+  "nl": [
+   "Koffie (drank)"
+  ],
+  "pl": [
+   "Kawa"
+  ],
+  "sv": [
+   "Kaffe"
+  ]
+ },
+ "food.tea": {
+  "de": [
+   "Matcha"
+  ],
+  "fr": [
+   "Matcha"
+  ],
+  "it": [
+   "Matcha"
+  ],
+  "es": [
+   "Té matcha"
+  ],
+  "nl": [
+   "Matcha"
+  ],
+  "pl": [
+   "Matcha"
+  ],
+  "sv": [
+   "Matcha"
+  ]
+ },
+ "food.sweets": {
+  "de": [
+   "Schokolade"
+  ],
+  "fr": [
+   "Chocolat"
+  ],
+  "it": [
+   "Cioccolato"
+  ],
+  "es": [
+   "Chocolate"
+  ],
+  "nl": [
+   "Chocolade"
+  ],
+  "pl": [
+   "Czekolada"
+  ],
+  "sv": [
+   "Choklad"
+  ]
+ },
+ "food.oil": {
+  "de": [
+   "Olivenöl"
+  ],
+  "fr": [
+   "Huile d'olive"
+  ],
+  "it": [
+   "Olio di oliva"
+  ],
+  "es": [
+   "Aceite de oliva"
+  ],
+  "nl": [
+   "Olijfolie",
+   "Specerij"
+  ],
+  "pl": [
+   "Olej oliwkowy",
+   "Przyprawa"
+  ],
+  "sv": [
+   "Olivolja",
+   "Krydda"
+  ]
+ },
+ "auto.ebike": {
+  "de": [
+   "E-Bike"
+  ],
+  "fr": [
+   "Vélo électrique",
+   "Vélo à assistance électrique"
+  ],
+  "it": [
+   "Bicicletta a pedalata assistita"
+  ],
+  "es": [
+   "Bicicleta eléctrica"
+  ],
+  "nl": [
+   "Elektrische fiets"
+  ],
+  "pl": [
+   "Rower elektryczny"
+  ],
+  "sv": [
+   "Elcykel"
+  ]
+ },
+ "auto.bike": {
+  "de": [
+   "Fahrrad"
+  ],
+  "fr": [
+   "Vélo"
+  ],
+  "it": [
+   "Bicicletta",
+   "Ciclismo"
+  ],
+  "es": [
+   "Bicicleta"
+  ],
+  "nl": [
+   "Fiets",
+   "Fietsverkeer"
+  ],
+  "pl": [
+   "Rower",
+   "Jazda na rowerze"
+  ],
+  "sv": [
+   "Cykel",
+   "Cykelsport"
+  ]
+ },
+ "auto.car": {
+  "de": [
+   "Dashcam",
+   "Automobil"
+  ],
+  "fr": [
+   "Dashcam",
+   "Automobile"
+  ],
+  "it": [
+   "Dash cam",
+   "Autovettura"
+  ],
+  "es": [
+   "Dashcam",
+   "Automóvil"
+  ],
+  "nl": [
+   "Auto",
+   "Luchtband"
+  ],
+  "pl": [
+   "Samochód",
+   "Opona pneumatyczna"
+  ],
+  "sv": [
+   "Bilkamera",
+   "Bil",
+   "Däck (hjul)"
+  ]
+ },
+ "auto.moto": {
+  "de": [
+   "Motorrad"
+  ],
+  "fr": [
+   "Moto"
+  ],
+  "it": [
+   "Motocicletta",
+   "Casco (motociclismo)"
+  ],
+  "es": [
+   "Motocicleta"
+  ],
+  "nl": [
+   "Motorfiets",
+   "Motorhelm"
+  ],
+  "pl": [
+   "Motocykl"
+  ],
+  "sv": [
+   "Motorcykel"
+  ]
+ }
+}
