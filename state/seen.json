@@ -1,8 +1,5 @@
 {
   "seen_hashes": [
-    "ad3f24c9228b269a881b8235843eac41b35ea82f74bfb5af1beca197841e7a04",
-    "463069b3482221d2bfac7ed7b79646786f14bbc8a20ce2a4ef67f8669f476a9e",
-    "239c6df9bfd6709f3f6ae1aa552760cdd7f21f9b9e33967c8005c70a8310b55b",
     "221f7e806c26fa5bedc4712e596bb4c0e28b3ee5b8fd582fe8f675f0cffcf8c6",
     "44304be36f4785220df778e9f1ebd8e6d670bc9aa4bc6c43ec9763641a70f5af",
     "84dbe1f786b962699141ac49a463107d630148c93aa43540f5ba49053aa266e3",
@@ -499,12 +496,12 @@
     "b79ba88bcecc2b5dda3cc60976e6c1d21db82fb326facd049a65624ffd6d0633",
     "83667c4ee7558bcd3e8440945e687af0437d15f862bf6610c228be90a5d6f487",
     "868f67dcd4ce4aba9a15dbee1e31d611014fd04b86919b4020cd2b1fc16e8611",
-    "b878465ccb9b0d5bf3e8e3fcc3fdf0d114a7f23ab0498ec499f024d41c079c59"
+    "b878465ccb9b0d5bf3e8e3fcc3fdf0d114a7f23ab0498ec499f024d41c079c59",
+    "28d2ba7f83f2c254fb7532f8711ec5b1745ddd9ea1f20d1d2bf7850cd6def855",
+    "1fca79838168b5e69d3e9526c6702c6d9cb6271b58412e201fc91b2a7ea21047",
+    "120731eeabf8256edc1bd5994d296e123cdc8064e879b732f261574c4b55f5f8"
   ],
   "seen_links": [
-    "https://t.me/mir_gta6/197",
-    "https://t.me/mir_gta6/198",
-    "https://t.me/gta6deluxe/1566",
     "https://t.me/mir_gta6/218",
     "https://t.me/mir_gta6/220",
     "https://t.me/gta6deluxe/1568",
@@ -1001,7 +998,10 @@
     "https://t.me/gta6deluxe/2775",
     "https://t.me/gta6deluxe/2774",
     "https://t.me/gta6deluxe/2770",
-    "https://t.me/gta6deluxe/2776"
+    "https://t.me/gta6deluxe/2776",
+    "https://t.me/gta6deluxe/2781",
+    "https://t.me/gta6deluxe/2780",
+    "https://t.me/gta6deluxe/2778"
   ],
   "next_post_not_before": 1792528233.0049431,
   "recent_texts": [
